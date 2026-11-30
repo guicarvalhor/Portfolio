@@ -4,17 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guilherme Rodrigues — Designer UI/UX Sênior</title>
-  <meta name="description" content="Portfólio de Guilherme Rodrigues, Designer UI/UX Sênior com mais de 6 anos de experiência em produtos digitais, pesquisa, prototipagem e Design Systems." />
-  <meta property="og:title" content="Guilherme Rodrigues — Designer UI/UX Sênior" />
-  <meta property="og:description" content="Cases selecionados, trajetória profissional e atuação em comunidades de UX e design em Brasília." />
+  <title>Guilherme Rodrigues — Designer UX/UI Sênior</title>
+  <meta name="description" content="Portfólio de Guilherme Rodrigues, Designer UX/UI Sênior com mais de 6 anos de experiência simplificando produtos digitais, fluxos complexos e Design Systems." />
+  <meta property="og:title" content="Guilherme Rodrigues — Designer UX/UI Sênior" />
+  <meta property="og:description" content="Cases selecionados, trajetória em produtos de grande escala e atuação em comunidades de UX e design em Brasília." />
   <link rel="shortcut icon" href="/assets/logo.ico" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        var theme = saved === "dark" || saved === "light" ? saved : "light";
         document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {}
     })();
@@ -38,8 +37,9 @@
     <div class="header-inner">
       <a href="/index.html" class="brand-mark">Guilherme Rodrigues</a>
 
-      <ul class="nav-menu" id="primary-nav">
+      <ul class="nav-menu" id="primary-nav" aria-label="Navegação principal">
         <li class="close-menu">
+          <span class="mobile-menu-title">Navegação</span>
           <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
@@ -51,7 +51,22 @@
         <li><a href="#contact">Contato</a></li>
         <li class="mobile-only-cta">
           <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            Baixar Currículo
+            <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+            Baixar Currículo (PDF)
+          </a>
+        </li>
+        <li class="mobile-only-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="mobile-social-link" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="mobile-social-link" aria-label="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="mobile-social-link" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/5561999467864" target="_blank" rel="noopener noreferrer" class="mobile-social-link" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
           </a>
         </li>
       </ul>
@@ -94,49 +109,31 @@
         <div class="hero-copy">
           <div>
             <h1 class="hero-title">
-              Transformando ideias em <span>produtos digitais</span> memoráveis.
+              Desenho <span class="hero-accent">produtos digitais</span> mais claros, humanos e fáceis de usar.
             </h1>
 
             <p class="hero-lead">
-              Sou Designer UX/UI Sênior, com mais de 6 anos de jornada, especializado em criar produtos digitais que as pessoas amam usar — unindo pesquisa, prototipagem, Design Systems e execução cuidadosa.
+              Oi, eu sou o Guilherme. Há mais de 6 anos ajudo times a transformar fluxos complexos em experiências simples — unindo pesquisa com usuários, Design Systems e parceria próxima com engenharia em projetos de bancos, previdência e setor público.
             </p>
 
             <div class="hero-actions">
-              <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <a href="#work" class="btn-primary">
+                Explorar projetos
+              </a>
+              <a href="#contact" class="btn-secondary">
                 Vamos conversar
               </a>
-              <a href="#work" class="btn-secondary">
-                Explorar cases
-              </a>
             </div>
-          </div>
-
-          <div class="social-row">
-            <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="social-link">
-              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="social-link">
-              <i class="fa-brands fa-behance" aria-hidden="true"></i>
-              <span>Behance</span>
-            </a>
-            <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="social-link">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              <span>Instagram</span>
-            </a>
-            <a href="mailto:carvalho.guilhermer@gmail.com" class="social-link">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-              <span>E-mail</span>
-            </a>
           </div>
         </div>
 
         <div class="hero-portrait-frame">
-          <img src="/assets/framer/guilherme-hero.jpg" alt="Retrato de Guilherme Rodrigues, Designer UI/UX Sênior" loading="lazy" decoding="async" />
+          <img src="/assets/framer/guilherme-hero.jpg" alt="Retrato de Guilherme Rodrigues, Designer UX/UI Sênior" fetchpriority="high" decoding="async" />
         </div>
       </div>
 
-      <div class="logos-marquee" aria-label="Empresas e instituições">
+      <div class="logos-band">
+        <div class="logos-marquee" aria-label="Empresas, instituições e projetos">
         <div class="logos-track">
           <div class="logos-group">
             <div class="logo-item" title="Fóton">
@@ -245,6 +242,7 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 01. Cases Selecionados -->
@@ -254,15 +252,15 @@
           <span class="section-index">01</span>
           <h2 class="section-title" id="work-heading">Cases selecionados</h2>
           <p class="section-subtitle">
-            Projetos que combinam pesquisa com usuários, arquitetura de informação, sistemas visuais escaláveis e protótipos validados.
+            Um recorte de problemas reais que ajudei a resolver — do entendimento com usuários à entrega de interfaces e sistemas.
           </p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filtrar projetos por categoria">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
-          <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">App Mobile</button>
-          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Design</button>
-          <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">Design System</button>
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos <span class="filter-count">8</span></button>
+          <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">App Mobile <span class="filter-count">2</span></button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Design <span class="filter-count">4</span></button>
+          <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">Sistemas <span class="filter-count">2</span></button>
         </div>
       </div>
 
@@ -280,7 +278,7 @@
                 <div class="case-meta-line">
                   <span>App Mobile</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Pesquisa &amp; Protótipo Interativo</span>
+                  <span>Pesquisa &amp; Protótipo</span>
                   <span class="sep" aria-hidden="true">·</span>
                   <span>3 meses</span>
                 </div>
@@ -294,10 +292,10 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Aplicativo mobile para adoção de cães que conecta abrigos e adotantes através de um mapa interativo local, reduzindo atritos e burocracia no processo de adoção.
+                  Para reduzir o atrito na adoção de cães, estruturei um fluxo centrado em mapa local que aproxima abrigos e adotantes com mais clareza e confiança.
                 </p>
               </div>
-              <span class="case-footer-note">Ver estudo de caso e protótipo Figma</span>
+              <span class="case-footer-note">Explorar case e protótipo</span>
             </div>
           </a>
         </article>
@@ -313,7 +311,7 @@
                 <div class="case-meta-line">
                   <span>Web Design</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Responsivo</span>
+                  <span>Site Responsivo</span>
                   <span class="sep" aria-hidden="true">·</span>
                   <span>4 semanas</span>
                 </div>
@@ -327,10 +325,10 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Criação completa do site responsivo da comunidade UX Brasília, reunindo propósito, agenda de eventos, voluntariado e canais oficiais com foco em acessibilidade.
+                  Estruturei do zero o portal da comunidade UX Brasília para centralizar propósito, agenda, voluntariado e canais oficiais com navegação acessível.
                 </p>
               </div>
-              <span class="case-footer-note">Ver estudo de caso e prévia ao vivo</span>
+              <span class="case-footer-note">Ver case e site no ar</span>
             </div>
           </a>
         </article>
@@ -349,7 +347,7 @@
                 <div class="case-meta-line">
                   <span>Web Design</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Responsivo</span>
+                  <span>Site Responsivo</span>
                   <span class="sep" aria-hidden="true">·</span>
                   <span>4 semanas</span>
                 </div>
@@ -363,10 +361,10 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Site completo e responsivo criado para o MUTA, plataforma cultural de Brasília voltada para artistas, designers, instituições e pesquisadores.
+                  Criei a presença digital responsiva da plataforma cultural MUTA, organizando programação e curadoria para artistas, designers e pesquisadores.
                 </p>
               </div>
-              <span class="case-footer-note">Ver estudo de caso e prévia ao vivo</span>
+              <span class="case-footer-note">Ver case e site no ar</span>
             </div>
           </a>
         </article>
@@ -382,7 +380,9 @@
                 <div class="case-meta-line">
                   <span>App Mobile</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>UX/UI Design</span>
+                  <span>Conceito &amp; Protótipo</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Estudo autoral</span>
                 </div>
                 <div class="case-title-row">
                   <h3 class="case-title">CFC para estudantes</h3>
@@ -394,15 +394,15 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Aplicativo mobile conceito para estudantes de Ciências Contábeis, com foco em preparação, organização de conteúdo e protótipo navegável.
+                  Organizei conteúdos e jornadas de estudo em um aplicativo pensado para tornar a preparação de estudantes de Ciências Contábeis mais leve e direta.
                 </p>
               </div>
-              <span class="case-footer-note">Ver case completo</span>
+              <span class="case-footer-note">Explorar case e protótipo</span>
             </div>
           </a>
         </article>
 
-        <!-- 3. Daniel Jacaré (Novo case do Framer!) -->
+        <!-- 5. Daniel Jacaré -->
         <article class="case-card" data-category="web">
           <a href="/daniel-jacare.html" class="case-card-link">
             <div class="case-media">
@@ -413,7 +413,9 @@
                 <div class="case-meta-line">
                   <span>Web Design</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Desktop &amp; Mobile</span>
+                  <span>Site Responsivo</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Portfólio editorial</span>
                 </div>
                 <div class="case-title-row">
                   <h3 class="case-title">Daniel Jacaré</h3>
@@ -425,15 +427,15 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Site responsivo para profissional das artes visuais, valorizando portfólio de obras, acervo disponível e presença editorial em desktop e mobile.
+                  Projetei um site responsivo para um artista visual, dando protagonismo às obras, ao acervo disponível e à leitura fluida em desktop e mobile.
                 </p>
               </div>
-              <span class="case-footer-note">Ver estudo de interface</span>
+              <span class="case-footer-note">Ler estudo de caso</span>
             </div>
           </a>
         </article>
 
-        <!-- 4. Meu Móvel -->
+        <!-- 6. Meu Móvel -->
         <article class="case-card" data-category="web">
           <a href="/meumovel.html" class="case-card-link">
             <div class="case-media">
@@ -444,7 +446,9 @@
                 <div class="case-meta-line">
                   <span>Web Design</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Mobile &amp; Desktop</span>
+                  <span>Site Responsivo</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Proposta visual</span>
                 </div>
                 <div class="case-title-row">
                   <h3 class="case-title">Meu Móvel</h3>
@@ -456,16 +460,16 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Site nas versões mobile e desktop desenvolvido como proposta visual e de navegação para empresa do setor moveleiro.
+                  Desenvolvi a proposta de interface e navegação mobile e desktop para uma marca do setor moveleiro, facilitando a descoberta do catálogo.
                 </p>
               </div>
-              <span class="case-footer-note">Ver telas do projeto</span>
+              <span class="case-footer-note">Ler estudo de caso</span>
             </div>
           </a>
         </article>
 
-        <!-- 5. Intranet IPEDF -->
-        <article class="case-card" data-category="system web">
+        <!-- 7. Intranet IPEDF -->
+        <article class="case-card" data-category="system">
           <a href="/intranet.html" class="case-card-link">
             <div class="case-media">
               <img src="/assets/capas-home/intra.png" alt="Capa do projeto Intranet IPEDF" loading="lazy" decoding="async" />
@@ -473,9 +477,11 @@
             <div class="case-body">
               <div>
                 <div class="case-meta-line">
-                  <span>Design System</span>
+                  <span>Sistemas</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Redesign Web</span>
+                  <span>Design System &amp; Redesign</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Setor público</span>
                 </div>
                 <div class="case-title-row">
                   <h3 class="case-title">Intranet IPEDF</h3>
@@ -487,16 +493,16 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Estudo de caso de redesign da plataforma open source HumHub para a intranet do IPEDF, com criação de Design System e comparativo antes/depois.
+                  Redesenhei a intranet open source (HumHub) do IPEDF com um novo Design System para tornar a comunicação interna mais clara e consistente.
                 </p>
               </div>
-              <span class="case-footer-note">Ver estudo de caso</span>
+              <span class="case-footer-note">Ler estudo de caso</span>
             </div>
           </a>
         </article>
 
-        <!-- 6. Redesign Questionários LimeSurvey -->
-        <article class="case-card" data-category="system web">
+        <!-- 8. Redesign Questionários LimeSurvey -->
+        <article class="case-card" data-category="system">
           <a href="/limesurvey.html" class="case-card-link">
             <div class="case-media">
               <img src="/assets/capas-home/questionarios.png" alt="Capa do projeto Redesign Questionários LimeSurvey" loading="lazy" decoding="async" />
@@ -504,9 +510,11 @@
             <div class="case-body">
               <div>
                 <div class="case-meta-line">
-                  <span>Redesign</span>
+                  <span>Sistemas</span>
                   <span class="sep" aria-hidden="true">·</span>
-                  <span>Sistema Web</span>
+                  <span>Redesign &amp; Usabilidade</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Setor público</span>
                 </div>
                 <div class="case-title-row">
                   <h3 class="case-title">Redesign Questionários</h3>
@@ -518,10 +526,10 @@
                   </span>
                 </div>
                 <p class="case-desc">
-                  Redesign da plataforma open source LimeSurvey com nova tipografia, sistema de cores e melhoria de legibilidade para preenchimento de pesquisas.
+                  Simplifiquei a experiência de preenchimento do LimeSurvey com nova tipografia, hierarquia visual e contraste para reduzir fadiga em pesquisas.
                 </p>
               </div>
-              <span class="case-footer-note">Ver redesign completo</span>
+              <span class="case-footer-note">Ler estudo de caso</span>
             </div>
           </a>
         </article>
@@ -544,10 +552,10 @@
 
         <div class="about-prose">
           <p class="about-lead">
-            Sou Designer UX/UI Sênior, com mais de 6 anos de jornada, especializado em criar produtos digitais que as pessoas amam usar.
+            Comecei pela tecnologia, me apaixonei por pessoas e encontrei no design de produto o ponto exato entre os dois.
           </p>
           <p class="about-text">
-            Minha abordagem é centrada no usuário, utilizando pesquisa, prototipagem e testes para garantir que cada detalhe do design contribua para uma experiência coesa e eficiente. Ao longo da minha carreira, atuei em instituições financeiras, previdência, setor público e projetos autorais, sempre conectando clareza visual a resultados reais de negócio.
+            Minha base em Informática e Computação, somada à formação em Design Digital, me ajuda a construir uma ponte natural entre produto, negócio e engenharia. No dia a dia, gosto de ouvir pessoas usuárias, simplificar problemas complexos com protótipos rápidos e cuidar da consistência visual para que cada entrega chegue redonda em produção.
           </p>
 
           <div class="education-block">
@@ -597,38 +605,58 @@
           <span class="section-index">03</span>
           <h2 class="section-title" id="exp-heading">Experiências</h2>
           <p class="section-subtitle">
-            Trajetória recente atuando com design de interfaces, produtos digitais e sistemas de larga escala.
+            Lugares onde pude aprender, colaborar com times multidisciplinares e evoluir produtos em produção.
           </p>
         </div>
       </div>
 
       <div class="experience-list">
         <div class="experience-row is-current">
-          <h3 class="experience-role">Designer UI</h3>
+          <div class="experience-main">
+            <h3 class="experience-role">Designer UI</h3>
+            <p class="experience-summary">
+              Evolução de interfaces, padrões visuais e fluxos digitais em soluções financeiras de alta escala.
+            </p>
+          </div>
           <div class="experience-meta">
             <p class="experience-org">Fóton para Caixa Econômica</p>
-            <span class="experience-period">Setembro de 2025 – Atual</span>
+            <span class="experience-period">Set 2025 – Atual</span>
           </div>
         </div>
 
         <div class="experience-row">
-          <h3 class="experience-role">Designer UX/UI Sênior</h3>
+          <div class="experience-main">
+            <h3 class="experience-role">Designer UX/UI Sênior</h3>
+            <p class="experience-summary">
+              Descoberta, prototipagem e melhoria contínua da experiência digital para participantes e assistidos.
+            </p>
+          </div>
           <div class="experience-meta">
             <p class="experience-org">Postalis Previdência</p>
-            <span class="experience-period">Fevereiro de 2025 – Setembro de 2025</span>
+            <span class="experience-period">Fev 2025 – Set 2025</span>
           </div>
         </div>
 
         <div class="experience-row">
-          <h3 class="experience-role">Designer UX/UI Pleno</h3>
+          <div class="experience-main">
+            <h3 class="experience-role">Designer UX/UI Pleno</h3>
+            <p class="experience-summary">
+              Redesign de plataformas internas, criação de Design System e melhoria de usabilidade em sistemas públicos.
+            </p>
+          </div>
           <div class="experience-meta">
             <p class="experience-org">IPEDF</p>
-            <span class="experience-period">Janeiro de 2024 – Fevereiro de 2025</span>
+            <span class="experience-period">Jan 2024 – Fev 2025</span>
           </div>
         </div>
 
         <div class="experience-row">
-          <h3 class="experience-role">Professor de Robótica e Programação</h3>
+          <div class="experience-main">
+            <h3 class="experience-role">Professor de Robótica e Programação</h3>
+            <p class="experience-summary">
+              Ensino de lógica, robótica e programação — experiência que fortaleceu minha didática e facilitação em grupo.
+            </p>
+          </div>
           <div class="experience-meta">
             <p class="experience-org">Colégio Objetivo</p>
             <span class="experience-period">2021 – 2023</span>
@@ -636,9 +664,14 @@
         </div>
 
         <div class="experience-row">
-          <h3 class="experience-role">Designer UX/UI Júnior</h3>
+          <div class="experience-main">
+            <h3 class="experience-role">Designer UX/UI Júnior</h3>
+            <p class="experience-summary">
+              Primeiros anos projetando interfaces digitais, fluxos web e materiais interativos para projetos educacionais.
+            </p>
+          </div>
           <div class="experience-meta">
-            <p class="experience-org">Sesi / Unesco</p>
+            <p class="experience-org">SESI / UNESCO</p>
             <span class="experience-period">2019 – 2021</span>
           </div>
         </div>
@@ -652,13 +685,13 @@
           <span class="section-index">04</span>
           <h2 class="section-title" id="communities-heading">Comunidades e iniciativas</h2>
           <p class="section-subtitle">
-            Atuação em comunidades e projetos autorais que fortalecem o ecossistema de UX, UI e design em língua portuguesa.
+            Comunidades e projetos autorais onde compartilho conhecimento, organizo encontros e ajudo a fortalecer o ecossistema de design em português.
           </p>
         </div>
       </div>
 
       <div class="community-grid">
-        <a href="http://uxbrasilia.com.br/" target="_blank" rel="noopener noreferrer" class="community-card">
+        <a href="https://uxbrasilia.com.br/" target="_blank" rel="noopener noreferrer" class="community-card">
           <div class="community-card-content">
             <div>
               <div class="case-meta-line">
@@ -668,11 +701,11 @@
               </div>
               <h3 class="community-title">UX Brasília</h3>
               <p class="community-desc">
-                Coordenação geral de uma das principais comunidades de UX e produto do Distrito Federal, promovendo encontros, conteúdos e conexões entre profissionais de design.
+                Coordenação geral de uma das principais comunidades de UX e produto do Distrito Federal, aproximando profissionais por meio de encontros, conteúdos e trocas reais.
               </p>
             </div>
             <div class="community-card-footer">
-              <span class="community-url">uxbrasilia.com.br</span>
+              <span class="community-url">Visitar uxbrasilia.com.br</span>
               <span class="case-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
                   <path d="M7 17 17 7" />
@@ -698,11 +731,11 @@
               </div>
               <h3 class="community-title">Friends of Figma Brasília</h3>
               <p class="community-desc">
-                Liderança local do capítulo oficial da comunidade Figma em Brasília, aproximando designers por meio de eventos presenciais, workshops e troca de boas práticas com foco em Figma.
+                Liderança local do capítulo oficial de Brasília, aproximando designers por meio de encontros presenciais, workshops e troca de boas práticas com foco em Figma.
               </p>
             </div>
             <div class="community-card-footer">
-              <span class="community-url">friends.figma.com/brasilia</span>
+              <span class="community-url">Ver capítulo · friends.figma.com/brasilia</span>
               <span class="case-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
                   <path d="M7 17 17 7" />
@@ -728,11 +761,11 @@
               </div>
               <h3 class="community-title">30 Dias de UI</h3>
               <p class="community-desc">
-                Iniciativa autoral criada para levar conteúdos e desafios práticos de UI Design em língua portuguesa, ajudando iniciantes a desenvolverem repertório e prática diária.
+                Iniciativa autoral criada para levar conteúdos e desafios práticos de UI Design em português, ajudando iniciantes a construir repertório com constância.
               </p>
             </div>
             <div class="community-card-footer">
-              <span class="community-url">desafio-ui.vercel.app</span>
+              <span class="community-url">Acessar desafio-ui.vercel.app</span>
               <span class="case-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
                   <path d="M7 17 17 7" />
@@ -750,85 +783,106 @@
       </div>
     </section>
 
-    <!-- Contato -->
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-panel">
-        <div>
-          <h2 class="contact-title" id="contact-heading">
-            Vamos conversar sobre o seu <span>próximo projeto</span>?
-          </h2>
-          <p class="contact-copy">
-            Disponível para projetos selecionados, consultorias de produto e conversas sobre design de interfaces.
-          </p>
-          <div class="contact-actions">
-            <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="btn-light">
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              Chamar no WhatsApp
-            </a>
-            <a href="mailto:carvalho.guilhermer@gmail.com" class="btn-outline-light">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-              carvalho.guilhermer@gmail.com
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-channels">
-          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="channel-link">
-            <span>LinkedIn</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="channel-link">
-            <span>Behance</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="channel-link">
-            <span>Instagram (@uicomgui)</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="channel-link">
-            <span>Baixar Currículo (PDF)</span>
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>© 2026 Guilherme Rodrigues · Designer UI/UX Sênior · Brasília - DF</p>
-      <div class="footer-right">
-        <div class="footer-links">
-          <a href="#work">Projetos</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#experiencias">Experiências</a>
-          <a href="#contact">Contato</a>
+  <!-- Contato & Rodapé Unificados -->
+  <footer class="contact-footer" id="contact" aria-labelledby="contact-heading">
+    <div class="page-container">
+      <div class="contact-panel">
+        <div class="contact-panel-main">
+          <div class="contact-intro">
+            <h2 class="contact-title" id="contact-heading">
+              Bora conversar sobre o próximo desafio de <span>produto</span>?
+            </h2>
+            <p class="contact-copy">
+              Se você busca um Designer UX/UI Sênior para somar ao seu time, quer conhecer melhor algum case ou simplesmente trocar uma ideia sobre design e comunidade, vai ser um prazer falar com você.
+            </p>
+            <div class="contact-actions">
+              <a href="https://wa.me/5561999467864" target="_blank" rel="noopener noreferrer" class="btn-light">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                Chamar no WhatsApp
+              </a>
+              <button type="button" class="btn-outline-light copy-email-btn" data-email="carvalho.guilhermer@gmail.com">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="copy-email-label">Copiar e-mail</span>
+              </button>
+              <span class="sr-only" aria-live="polite" id="copy-email-status"></span>
+            </div>
+          </div>
+
+          <nav class="contact-bento" aria-label="Canais e links diretos">
+            <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="bento-link bento-span-4">
+              <div class="bento-link-head">
+                <i class="fa-brands fa-linkedin bento-icon" aria-hidden="true"></i>
+                <svg class="bento-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </div>
+              <div class="bento-link-body">
+                <span class="bento-label">LinkedIn</span>
+                <span class="bento-meta">Trajetória e recomendações</span>
+              </div>
+            </a>
+
+            <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="bento-link bento-span-2">
+              <div class="bento-link-head">
+                <i class="fa-brands fa-behance bento-icon" aria-hidden="true"></i>
+                <svg class="bento-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </div>
+              <div class="bento-link-body">
+                <span class="bento-label">Behance</span>
+                <span class="bento-meta">Estudos visuais</span>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="bento-link bento-span-3">
+              <div class="bento-link-head">
+                <i class="fa-brands fa-instagram bento-icon" aria-hidden="true"></i>
+                <svg class="bento-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </div>
+              <div class="bento-link-body">
+                <span class="bento-label">Instagram</span>
+                <span class="bento-meta">@uicomgui</span>
+              </div>
+            </a>
+
+            <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="bento-link bento-span-3 bento-link-accent">
+              <div class="bento-link-head">
+                <i class="fa-regular fa-file-lines bento-icon" aria-hidden="true"></i>
+                <i class="fa-solid fa-arrow-down bento-arrow bento-arrow-down" aria-hidden="true"></i>
+              </div>
+              <div class="bento-link-body">
+                <span class="bento-label">Currículo</span>
+                <span class="bento-meta">Abrir em PDF</span>
+              </div>
+            </a>
+
+            <a href="mailto:carvalho.guilhermer@gmail.com" class="bento-link bento-span-6 bento-link-wide">
+              <div class="bento-wide-left">
+                <i class="fa-regular fa-envelope bento-icon" aria-hidden="true"></i>
+                <div class="bento-link-body">
+                  <span class="bento-label">E-mail direto</span>
+                  <span class="bento-meta">carvalho.guilhermer@gmail.com</span>
+                </div>
+              </div>
+              <svg class="bento-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </nav>
         </div>
-        <div class="footer-social" aria-label="Redes sociais">
-          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
-            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-          </a>
-          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
-            <i class="fa-brands fa-behance" aria-hidden="true"></i>
-          </a>
-          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
-            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-          </a>
-          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-          </a>
-          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
-            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-          </a>
+
+        <div class="contact-panel-footer">
+          <p>© 2026 Guilherme Rodrigues · Designer UX/UI Sênior</p>
+          <p class="contact-footer-location">Brasília - DF</p>
         </div>
       </div>
     </div>

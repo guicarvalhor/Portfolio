@@ -79,6 +79,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .case-hero-media {
@@ -512,6 +513,14 @@
 }
 
 @media (max-width: 900px) {
+  .case-main {
+    padding: 28px 0 64px;
+  }
+
+  .case-hero-media {
+    margin-bottom: 40px;
+  }
+
   .case-meta-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -526,11 +535,126 @@
   .case-list {
     grid-template-columns: 1fr;
   }
+
+  .case-embed-wrap iframe {
+    height: 520px;
+  }
+
+  .live-preview-frame {
+    height: 560px;
+  }
 }
 
 @media (max-width: 600px) {
+  .case-main {
+    padding: 20px 0 52px;
+  }
+
+  .back-link {
+    margin-bottom: 20px;
+  }
+
+  .case-hero {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+
+  .case-hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
   .case-meta-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+    padding-top: 20px;
+  }
+
+  .case-hero-media {
+    margin-bottom: 28px;
+    border-radius: var(--radius-md);
+  }
+
+  .case-hero-muta {
+    padding: 28px 20px;
+  }
+
+  .muta-showcase-logo {
+    max-width: 240px;
+  }
+
+  .muta-showcase-tagline {
+    font-size: 0.96875rem;
+  }
+
+  .muta-showcase-art img {
+    max-height: 200px;
+  }
+
+  .case-section {
+    padding: 32px 0;
+    gap: 20px;
+  }
+
+  .case-section-label h2 {
+    font-size: 1.3rem;
+  }
+
+  .case-accordion summary {
+    font-size: 1rem;
+  }
+
+  .case-gallery-2col,
+  .case-gallery-stack {
+    gap: 16px;
+    padding: 16px 0 28px;
+  }
+
+  .case-embed-wrap {
+    margin: 16px 0 28px;
+  }
+
+  .case-embed-caption {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .live-preview-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .case-embed-wrap iframe {
+    height: 420px;
+  }
+
+  .live-preview-frame {
+    height: 500px;
+  }
+
+  .live-preview-stage[data-mode="mobile"] {
+    padding: 16px 10px;
+  }
+
+  .next-project-bar {
+    margin-top: 40px;
+    padding-top: 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .next-project-link {
+    font-size: 1.25rem;
+  }
+
+  .modal {
+    padding: 16px;
+  }
+
+  .close-modal {
+    top: 14px;
+    right: 14px;
   }
 }

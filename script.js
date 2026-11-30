@@ -16,11 +16,7 @@ function getStoredTheme() {
   }
 }
 
-function getSystemTheme() {
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
+const DEFAULT_THEME = "light";
 
 function syncThemeToggleButtons(theme) {
   const isDark = theme === "dark";
@@ -56,51 +52,72 @@ function toggleTheme() {
   }
 }
 
-// Mobile navigation menu toggle
+// Mobile navigation drawer toggle & backdrop scrim
+let mobileMenuBackdrop = null;
+
+function ensureMobileMenuBackdrop() {
+  if (mobileMenuBackdrop && document.body.contains(mobileMenuBackdrop)) {
+    return mobileMenuBackdrop;
+  }
+  mobileMenuBackdrop = document.createElement("div");
+  mobileMenuBackdrop.className = "mobile-menu-backdrop";
+  mobileMenuBackdrop.setAttribute("aria-hidden", "true");
+  mobileMenuBackdrop.addEventListener("click", closeMenu);
+  document.body.appendChild(mobileMenuBackdrop);
+  return mobileMenuBackdrop;
+}
+
 function toggleMenu() {
   const navMenu = document.querySelector(".nav-menu");
   const hamburger = document.querySelector(".hamburger");
   if (!navMenu) return;
 
+  const backdrop = ensureMobileMenuBackdrop();
   const isOpen = navMenu.classList.toggle("active");
+  backdrop.classList.toggle("active", isOpen);
+
   if (hamburger) {
     hamburger.classList.toggle("active", isOpen);
     hamburger.setAttribute("aria-expanded", String(isOpen));
+    hamburger.setAttribute("aria-label", isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação");
   }
   document.body.style.overflow = isOpen ? "hidden" : "";
+
+  if (isOpen) {
+    const closeBtn = navMenu.querySelector(".close-menu-btn");
+    if (closeBtn) {
+      window.setTimeout(() => closeBtn.focus(), 60);
+    }
+  }
 }
 
 function closeMenu() {
   const navMenu = document.querySelector(".nav-menu");
   const hamburger = document.querySelector(".hamburger");
+  const wasOpen = navMenu && navMenu.classList.contains("active");
+
   if (navMenu) navMenu.classList.remove("active");
+  if (mobileMenuBackdrop) mobileMenuBackdrop.classList.remove("active");
   if (hamburger) {
     hamburger.classList.remove("active");
     hamburger.setAttribute("aria-expanded", "false");
+    hamburger.setAttribute("aria-label", "Abrir menu de navegação");
   }
   document.body.style.overflow = "";
+
+  if (wasOpen && hamburger && window.innerWidth <= 860) {
+    hamburger.focus();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Initialize theme state and bind toggle buttons
-  const initialTheme = getStoredTheme() || document.documentElement.getAttribute("data-theme") || getSystemTheme();
+  // Initialize theme state (defaults to light unless user explicitly chose dark)
+  const initialTheme = getStoredTheme() || DEFAULT_THEME;
   applyTheme(initialTheme);
 
   document.querySelectorAll(".theme-toggle").forEach((btn) => {
     btn.addEventListener("click", toggleTheme);
   });
-
-  if (window.matchMedia) {
-    const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemThemeChange = (event) => {
-      if (!getStoredTheme()) {
-        applyTheme(event.matches ? "dark" : "light", { animate: true });
-      }
-    };
-    if (typeof colorSchemeQuery.addEventListener === "function") {
-      colorSchemeQuery.addEventListener("change", handleSystemThemeChange);
-    }
-  }
 
   // Guarantee page starts at top when loaded without an explicit hash
   if (!window.location.hash) {
@@ -114,9 +131,15 @@ document.addEventListener("DOMContentLoaded", () => {
     item.addEventListener("click", closeMenu);
   });
 
-  // Close mobile menu on Escape
+  // Close mobile menu on Escape or when resizing to desktop width
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 860) {
       closeMenu();
     }
   });
@@ -126,28 +149,60 @@ document.addEventListener("DOMContentLoaded", () => {
   const caseCards = document.querySelectorAll(".case-card");
 
   if (filterButtons.length > 0 && caseCards.length > 0) {
+    const syncCaseGridSymmetry = () => {
+      const visibleRegularCards = Array.from(caseCards).filter(
+        (card) => !card.classList.contains("is-hidden") && !card.classList.contains("is-featured")
+      );
+      caseCards.forEach((card) => card.classList.remove("is-spanning"));
+      if (visibleRegularCards.length > 0 && visibleRegularCards.length % 2 === 1) {
+        visibleRegularCards[visibleRegularCards.length - 1].classList.add("is-spanning");
+      }
+    };
+
+    syncCaseGridSymmetry();
+
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const selected = btn.getAttribute("data-filter") || "all";
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         filterButtons.forEach((b) => {
           b.classList.toggle("is-active", b === btn);
           b.setAttribute("aria-pressed", String(b === btn));
         });
 
+        let visibleIndex = 0;
         caseCards.forEach((card) => {
           const categories = (card.getAttribute("data-category") || "").split(" ");
           const visible = selected === "all" || categories.includes(selected);
           card.classList.toggle("is-hidden", !visible);
+          card.classList.remove("is-filter-entering");
+          card.style.removeProperty("--filter-delay");
 
-          if (visible && card.classList.contains("reveal-on-scroll")) {
-            card.style.setProperty("--reveal-delay", "0ms");
-            requestAnimationFrame(() => {
-              card.classList.add("is-visible");
-            });
+          if (visible) {
+            if (card.classList.contains("case-reveal")) {
+              card.classList.remove("case-reveal", "is-visible");
+              card.style.removeProperty("--reveal-delay");
+            }
+            if (!reducedMotion) {
+              const delay = Math.min(visibleIndex, 4) * 55;
+              card.style.setProperty("--filter-delay", `${delay}ms`);
+              void card.offsetWidth;
+              card.classList.add("is-filter-entering");
+              card.addEventListener(
+                "animationend",
+                () => {
+                  card.classList.remove("is-filter-entering");
+                  card.style.removeProperty("--filter-delay");
+                },
+                { once: true }
+              );
+            }
+            visibleIndex += 1;
           }
         });
 
+        syncCaseGridSymmetry();
         window.dispatchEvent(new CustomEvent("portfolio:layoutchange"));
       });
     });
@@ -163,9 +218,65 @@ document.addEventListener("DOMContentLoaded", () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
+    // Dedicated scroll fade-in observer for project case cards with row-aware stagger
+    const projectCards = Array.from(document.querySelectorAll(".cases-grid .case-card"));
+    if (projectCards.length > 0) {
+      let regularPairIndex = 0;
+      projectCards.forEach((card) => {
+        const isFullWidth =
+          card.classList.contains("is-featured") || card.classList.contains("is-spanning");
+        const step = isFullWidth ? 0 : (regularPairIndex % 2) * 110;
+        if (!isFullWidth) regularPairIndex += 1;
+        card.style.setProperty("--reveal-delay", `${step}ms`);
+      });
+
+      const caseObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const card = entry.target;
+            obs.unobserve(card);
+            card.classList.add("is-visible");
+
+            let cleaned = false;
+            const finishReveal = () => {
+              if (cleaned) return;
+              cleaned = true;
+              card.classList.remove("case-reveal", "is-visible");
+              card.style.removeProperty("--reveal-delay");
+            };
+
+            card.addEventListener(
+              "transitionend",
+              (ev) => {
+                if (ev.target === card && ev.propertyName === "opacity") {
+                  finishReveal();
+                }
+              }
+            );
+            window.setTimeout(finishReveal, 1100);
+          });
+        },
+        {
+          threshold: 0.14,
+          rootMargin: "0px 0px -60px 0px",
+        }
+      );
+
+      projectCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+          card.style.removeProperty("--reveal-delay");
+          return;
+        }
+        card.classList.add("case-reveal");
+        caseObserver.observe(card);
+      });
+    }
+
     const revealSelectors = [
       ".section-header",
-      ".case-card",
       ".about-photo-frame",
       ".about-prose",
       ".experience-row",
@@ -186,7 +297,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (revealElements.length === 0) return;
 
     const staggerGroups = [
-      ".cases-grid .case-card",
       ".experience-list .experience-row",
       ".community-grid .community-card",
       ".case-gallery-2col img",
@@ -250,6 +360,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Lazy loading for videos (deferred source hydration + pause when offscreen) and images
   initLazyMedia();
+
+  // Interactive per-letter geometric shape morph on the hero headline
+  initHeroGeometricHover();
+
+  // One-click copy email button with immediate feedback
+  initCopyEmailButtons();
 });
 
 function initLivePreviewSwitchers() {
@@ -272,10 +388,208 @@ function initLivePreviewSwitchers() {
   });
 }
 
+function initHeroGeometricHover() {
+  const title = document.querySelector(".hero-title");
+  if (!title || title.dataset.geometricInit === "true") return;
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const supportsFineHover =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (prefersReducedMotion || !supportsFineHover) return;
+
+  const shapes = [
+    // Circle
+    { svg: '<circle cx="12" cy="12" r="9.5" />', rotatable: false },
+    // Square
+    { svg: '<rect x="3" y="3" width="18" height="18" rx="1.5" />', rotatable: false },
+    // Triangle
+    { svg: '<polygon points="12,2.5 22,20.5 2,20.5" />', rotatable: true },
+    // Diamond
+    { svg: '<polygon points="12,2 22,12 12,22 2,12" />', rotatable: false },
+    // Semicircle
+    { svg: '<path d="M2.5 16.5a9.5 9.5 0 0 1 19 0Z" />', rotatable: true },
+    // Quarter-circle
+    { svg: '<path d="M4 20V4a16 16 0 0 1 16 16Z" />', rotatable: true },
+    // Geometric cross
+    { svg: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" />', rotatable: false },
+    // Bauhaus arch
+    { svg: '<path d="M4 21V11a8 8 0 0 1 16 0v10Z" />', rotatable: true },
+  ];
+
+  const rotations = [0, 90, 180, 270];
+
+  const fullText = (title.textContent || "").replace(/\s+/g, " ").trim();
+  if (!fullText) return;
+
+  title.setAttribute("aria-label", fullText);
+  title.dataset.geometricInit = "true";
+
+  const createCharSlot = (char) => {
+    const slot = document.createElement("span");
+    slot.className = "hero-char";
+    slot.setAttribute("aria-hidden", "true");
+
+    const glyph = document.createElement("span");
+    glyph.className = "hero-char-glyph";
+    glyph.textContent = char;
+
+    const shapeBox = document.createElement("span");
+    shapeBox.className = "hero-char-shape";
+
+    slot.appendChild(glyph);
+    slot.appendChild(shapeBox);
+
+    let lastShapeIndex = -1;
+
+    slot.addEventListener("pointerenter", () => {
+      let nextIndex = Math.floor(Math.random() * shapes.length);
+      if (shapes.length > 1 && nextIndex === lastShapeIndex) {
+        nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (shapes.length - 1))) % shapes.length;
+      }
+      lastShapeIndex = nextIndex;
+
+      const picked = shapes[nextIndex];
+      const deg = picked.rotatable
+        ? rotations[Math.floor(Math.random() * rotations.length)]
+        : 0;
+
+      shapeBox.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform: rotate(${deg}deg)">${picked.svg}</svg>`;
+      slot.classList.add("is-morphed");
+    });
+
+    slot.addEventListener("pointerleave", () => {
+      slot.classList.remove("is-morphed");
+    });
+
+    return slot;
+  };
+
+  const tokenizeText = (text) => {
+    const frag = document.createDocumentFragment();
+    const parts = text.replace(/\s+/g, " ").split(/( )/);
+
+    parts.forEach((part) => {
+      if (!part) return;
+      if (part === " ") {
+        frag.appendChild(document.createTextNode(" "));
+        return;
+      }
+
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "hero-word";
+      wordSpan.setAttribute("aria-hidden", "true");
+
+      Array.from(part).forEach((char) => {
+        wordSpan.appendChild(createCharSlot(char));
+      });
+
+      frag.appendChild(wordSpan);
+    });
+
+    return frag;
+  };
+
+  const originalNodes = Array.from(title.childNodes);
+  const rebuilt = document.createDocumentFragment();
+
+  originalNodes.forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const normalized = (node.textContent || "").replace(/\s+/g, " ");
+      if (normalized) {
+        rebuilt.appendChild(tokenizeText(normalized));
+      }
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const wrapper = document.createElement(node.tagName.toLowerCase());
+      wrapper.className = node.className || "hero-accent";
+      wrapper.setAttribute("aria-hidden", "true");
+      wrapper.appendChild(tokenizeText((node.textContent || "").replace(/\s+/g, " ")));
+      rebuilt.appendChild(wrapper);
+    }
+  });
+
+  title.textContent = "";
+  title.appendChild(rebuilt);
+
+  // Defensive reset if pointer exits the entire headline rapidly
+  title.addEventListener("pointerleave", () => {
+    title.querySelectorAll(".hero-char.is-morphed").forEach((el) => {
+      el.classList.remove("is-morphed");
+    });
+  });
+}
+
+function initCopyEmailButtons() {
+  const buttons = document.querySelectorAll(".copy-email-btn");
+  if (buttons.length === 0) return;
+
+  const statusRegion = document.getElementById("copy-email-status");
+
+  const copyFallback = (text) => {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.setAttribute("readonly", "");
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(temp);
+    return ok;
+  };
+
+  buttons.forEach((btn) => {
+    let resetTimer = null;
+    const labelEl = btn.querySelector(".copy-email-label");
+    const iconEl = btn.querySelector("i");
+    const defaultLabel = labelEl ? labelEl.textContent : "Copiar e-mail";
+
+    btn.addEventListener("click", async () => {
+      const email = btn.getAttribute("data-email") || "carvalho.guilhermer@gmail.com";
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = copyFallback(email);
+        }
+      } else {
+        copied = copyFallback(email);
+      }
+
+      if (!copied) {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+
+      btn.classList.add("is-copied");
+      if (labelEl) labelEl.textContent = "E-mail copiado!";
+      if (iconEl) iconEl.className = "fa-solid fa-check";
+      if (statusRegion) statusRegion.textContent = `Endereço ${email} copiado para a área de transferência.`;
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        btn.classList.remove("is-copied");
+        if (labelEl) labelEl.textContent = defaultLabel;
+        if (iconEl) iconEl.className = "fa-regular fa-copy";
+        if (statusRegion) statusRegion.textContent = "";
+      }, 2200);
+    });
+  });
+}
+
 function initLazyMedia() {
-  // Ensure every image uses native lazy loading and async decoding
+  // Ensure below-the-fold images use native lazy loading while keeping LCP hero image eager
   document.querySelectorAll("img").forEach((img) => {
-    if (!img.hasAttribute("loading")) {
+    if (!img.hasAttribute("loading") && img.getAttribute("fetchpriority") !== "high") {
       img.setAttribute("loading", "lazy");
     }
     if (!img.hasAttribute("decoding")) {
