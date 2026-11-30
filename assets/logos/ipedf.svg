@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" fill="none" role="img" aria-label="IPEDF">
+  <rect x="2" y="4" width="16" height="16" rx="3.5" fill="#0D4C92" />
+  <rect x="21" y="4" width="16" height="16" rx="3.5" fill="#00A859" />
+  <rect x="2" y="23" width="16" height="16" rx="3.5" fill="#1D71B8" />
+  <rect x="21" y="23" width="16" height="16" rx="3.5" fill="#6EC97E" />
+  <text x="48" y="33" fill="#0D4C92" font-family="'Plus Jakarta Sans', 'DM Sans', Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.03em">IPEDF</text>
+</svg>

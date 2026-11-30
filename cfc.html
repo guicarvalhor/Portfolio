@@ -1,72 +1,208 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guilherme Rodrigues</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="extra.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-  </head>
-    <header>
-      <nav>
-        <a id="logo" href="index.html">
-          <span>GR.</span>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFC para estudantes — Guilherme Rodrigues</title>
+  <meta name="description" content="Aplicativo mobile conceito para estudantes de Ciências Contábeis, com protótipo interativo no Figma." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark">Guilherme Rodrigues</a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
         </a>
-        <!-- Ícone do menu hambúrguer -->
-        <div class="hamburger" onclick="toggleMenu()">
-          <div></div>
-          <div></div>
-          <div></div>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Estudo de Caso UX/UI · App Mobile</span>
+      <h1>CFC para estudantes</h1>
+      <p class="case-hero-subtitle">
+        Aplicativo mobile conceito desenvolvido para estudantes de Ciências Contábeis, focado em preparação para o exame, acompanhamento de estudos e navegação simplificada.
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Função</span>
+          <span class="meta-value">Designer UX/UI</span>
         </div>
+        <div class="meta-item">
+          <span class="meta-label">Plataforma</span>
+          <span class="meta-value">App Mobile</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Público</span>
+          <span class="meta-value">Estudantes de Contabilidade</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Behance</span>
+          <span class="meta-value">
+            <a href="https://www.behance.net/gallery/217566807/CFC-PARA-ESTUDANTES-APP-DESIGN-UXUI" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Ver publicação ↗</a>
+          </span>
+        </div>
+      </div>
+    </section>
 
-        <!-- Menu de navegação -->
-        <ul class="nav-menu">
-          <li><a href="index.html">Início</a></li>
-          <li class="active"><a href="/index.html#portfolio">Projetos</a></li>
-        </ul>
-        <a
-          href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf"
-          target="_blank"
-          class="curriculo-button"
-        >
-          <button>Baixar Currículo</button>
+    <div class="case-hero-media">
+      <img src="/assets/capas-home/cfc.png" alt="Capa do aplicativo CFC para estudantes" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="case-gallery-stack">
+      <img src="/assets/cfc/img2.png" alt="Apresentação do aplicativo CFC — Tela 2" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img3.png" alt="Apresentação do aplicativo CFC — Tela 3" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img4.png" alt="Apresentação do aplicativo CFC — Tela 4" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img5.png" alt="Apresentação do aplicativo CFC — Tela 5" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img6.png" alt="Apresentação do aplicativo CFC — Tela 6" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img7.png" alt="Apresentação do aplicativo CFC — Tela 7" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img8.png" alt="Apresentação do aplicativo CFC — Tela 8" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img9.png" alt="Apresentação do aplicativo CFC — Tela 9" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img10.png" alt="Apresentação do aplicativo CFC — Tela 10" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img11.png" alt="Apresentação do aplicativo CFC — Tela 11" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img12.png" alt="Apresentação do aplicativo CFC — Tela 12" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="case-embed-wrap">
+      <div class="case-embed-caption">
+        <span>Protótipo interativo · Figma</span>
+        <a href="https://www.behance.net/gallery/217566807/CFC-PARA-ESTUDANTES-APP-DESIGN-UXUI" target="_blank" rel="noopener noreferrer">
+          Ver projeto no Behance ↗
         </a>
-      </nav>
-    </header>
-
-  <body class="container"><section class="case">
-  <div class="case-header">
-    <span class="company-name highlight">CFC para Estudantes</span>
-    <span class="case-title"> - Aplicativo Mobile</span>
-  </div>
-    <div class="conteudo">
-
-      <img id="top-image" src="/assets/cfc/img1.png" />
-      <img src="/assets/cfc/img2.png" />
-      <img src="/assets/cfc/img3.png" />
-      <img src="/assets/cfc/img4.png" />
-      <img src="/assets/cfc/img5.png" />
-      <img src="/assets/cfc/img6.png" />
-      <img src="/assets/cfc/img7.png" />
-      <img src="/assets/cfc/img8.png" />
-      <img src="/assets/cfc/img9.png" />
-      <img src="/assets/cfc/img10.png" />
-      <img src="/assets/cfc/img11.png" />
-      <img src="/assets/cfc/img12.png" />
+      </div>
       <iframe
-        style="border: 1px solid rgba(0, 0, 0, 0.1)"
-        width="100%"
-        height="850"
+        height="780"
         src="https://embed.figma.com/proto/HIJyxj8FuqmCgfWHlnTEwQ/CFC---Prot%C3%B3tipo?page-id=0%3A1&amp;node-id=1-8&amp;viewport=432%2C570%2C0.17&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=150%3A1631&amp;show-proto-sidebar=1&amp;embed-host=share"
         allowfullscreen
+        loading="lazy"
         sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups"
+        title="Protótipo interativo CFC para estudantes no Figma"
       ></iframe>
-      <img src="/assets/cfc/img13.png" />
-      <img id="bottom-image" src="/assets/cfc/img14.png" />
     </div>
-  </body>
+
+    <div class="case-gallery-stack">
+      <img src="/assets/cfc/img13.png" alt="Apresentação do aplicativo CFC — Tela 13" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/cfc/img14.png" alt="Apresentação do aplicativo CFC — Tela 14" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/muta.html" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Anterior: Site MUTA
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/daniel-jacare.html" class="next-project-link">
+          Daniel Jacaré
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button type="button" class="close-modal" aria-label="Fechar visualização">&times;</button>
+    <img class="modal-content" id="modalImage" alt="" loading="lazy" decoding="async" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UI/UX Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/modal.js"></script>
+</body>
+
 </html>

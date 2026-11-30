@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Brasília — Guilherme Rodrigues</title>
+  <meta name="description" content="Case de UX/UI e Web Design responsivo do site oficial da comunidade UX Brasília, desenvolvido em 4 semanas." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark">Guilherme Rodrigues</a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
+        </a>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Estudo de Caso UX/UI · Web Design Responsivo</span>
+      <h1>Site UX Brasília</h1>
+      <p class="case-hero-subtitle">
+        Criação completa do site responsivo da comunidade UX Brasília — espaço aberto e colaborativo que conecta profissionais, estudantes e entusiastas de UX/UI e Product Design no Distrito Federal.
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Função</span>
+          <span class="meta-value">Designer UX/UI &amp; Criação Web</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Plataforma</span>
+          <span class="meta-value">Site Desktop &amp; Mobile</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Duração</span>
+          <span class="meta-value">4 semanas</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Site no ar</span>
+          <span class="meta-value">
+            <a href="https://uxbrasilia.com.br/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">uxbrasilia.com.br ↗</a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-hero-media case-hero-uxbrasilia">
+      <img src="/assets/aistudio/image_353dc95e.png" alt="Tela inicial do site responsivo da comunidade UX Brasília" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">01</span>
+        <h2>Contexto e objetivo</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Um ponto de encontro digital para a comunidade de UX no DF</h3>
+        <p>
+          A comunidade UX Brasília precisava de um portal oficial que traduzisse seu espírito acolhedor e colaborativo, centralizando informações sobre a iniciativa, agenda de eventos, formas de participação como voluntário e canais de contato em um único endereço acessível.
+        </p>
+        <p>
+          O projeto foi conduzido do zero em cerca de 4 semanas — desde a estruturação da arquitetura de informação e direção visual até a entrega do site completo e responsivo para desktop e dispositivos móveis.
+        </p>
+        <ul class="case-list">
+          <li>Arquitetura de informação e navegação clara</li>
+          <li>Design de interface com identidade vibrante e acessível</li>
+          <li>Layout 100% responsivo (Desktop, Tablet e Mobile)</li>
+          <li>Fluxo direto para eventos, voluntariado e comunidade</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">02</span>
+        <h2>Processo em 4 semanas</h2>
+      </div>
+      <div class="case-section-body">
+        <div class="case-accordion">
+          <details open>
+            <summary>Semana 1 — Descoberta e arquitetura de informação</summary>
+            <div class="details-body">
+              <p>
+                Mapeamento das principais jornadas de quem chega à comunidade: entender o propósito do UX Brasília, acompanhar próximos encontros, se inscrever no programa de voluntariado e entrar nos canais oficiais.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Semana 2 — Direção visual e sistema de componentes</summary>
+            <div class="details-body">
+              <p>
+                Definição da linguagem visual inspirada na colaboratividade em ferramentas de design (cursores de membros, paleta verde institucional e contrastes nítidos), combinada com uma barra de navegação limpa e tipografia expressiva.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Semana 3 — Design responsivo (Desktop e Mobile)</summary>
+            <div class="details-body">
+              <p>
+                Adaptação criteriosa de grids, espaçamentos, hierarquia tipográfica e menu móvel, garantindo leitura fluida e toques confortáveis principalmente para acessos vindos de redes sociais e links de eventos no celular.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Semana 4 — Refinamento, testes e publicação</summary>
+            <div class="details-body">
+              <p>
+                Validação visual em múltiplos tamanhos de tela, revisão de contrastes, metadados de compartilhamento (Open Graph) e lançamento em produção no domínio oficial uxbrasilia.com.br.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">03</span>
+        <h2>Prévia interativa responsiva</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Explore o site publicado diretamente abaixo e alterne entre as visualizações Desktop e Mobile para testar a responsividade em tempo real.
+        </p>
+
+        <div class="case-embed-wrap live-preview-wrap">
+          <div class="case-embed-caption live-preview-toolbar">
+            <span>Site ao vivo · uxbrasilia.com.br</span>
+            <div class="live-preview-controls">
+              <div class="viewport-switcher" role="group" aria-label="Alternar visualização do site">
+                <button type="button" class="viewport-btn is-active" data-viewport="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="viewport-btn" data-viewport="mobile" aria-pressed="false">Mobile</button>
+              </div>
+              <a href="https://uxbrasilia.com.br/" target="_blank" rel="noopener noreferrer">
+                Visitar site ↗
+              </a>
+            </div>
+          </div>
+          <div class="live-preview-stage" data-mode="desktop">
+            <iframe
+              class="live-preview-frame"
+              src="https://uxbrasilia.com.br/"
+              height="680"
+              loading="lazy"
+              title="Prévia interativa do site UX Brasília"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/petperto.html" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Anterior: PetPerto
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/muta.html" class="next-project-link">
+          Site MUTA
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button type="button" class="close-modal" aria-label="Fechar visualização">&times;</button>
+    <img class="modal-content" id="modalImage" alt="" loading="lazy" decoding="async" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UI/UX Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/modal.js"></script>
+</body>
+
+</html>

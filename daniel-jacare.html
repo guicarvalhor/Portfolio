@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Jacaré — Guilherme Rodrigues</title>
+  <meta name="description" content="Case de UI/Web Design responsivo para Daniel Jacaré, profissional das artes visuais." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark">Guilherme Rodrigues</a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
+        </a>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Case de Interface · Web Design</span>
+      <h1>Daniel Jacaré</h1>
+      <p class="case-hero-subtitle">
+        Site responsivo desenvolvido nas versões desktop e mobile para profissional das artes visuais, destacando acervo, trajetória artística e obras disponíveis com direção editorial limpa.
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Função</span>
+          <span class="meta-value">Designer UI</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Plataforma</span>
+          <span class="meta-value">Site Desktop &amp; Mobile</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Segmento</span>
+          <span class="meta-value">Artes Visuais</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Publicação</span>
+          <span class="meta-value">Behance · 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-hero-media">
+      <img src="/assets/capas-home/daniel-jacare.png" alt="Capa do projeto Daniel Jacaré — Site Desktop e Mobile" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">01</span>
+        <h2>Visão geral</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          O projeto propõe uma experiência web autoral e responsiva para apresentar a obra do artista visual Daniel Jacaré. A arquitetura de informação foi organizada em seções diretas — Início, O artista, Portfólio, Obras disponíveis, Produtos e Contato — garantindo foco total nas ilustrações e fotografias.
+        </p>
+        <p>
+          O equilíbrio entre cores quentes de destaque, tipografia minimalista e respiro visual assegura uma leitura fluida tanto em telas amplas de desktop quanto em dispositivos móveis.
+        </p>
+        <ul class="case-list">
+          <li>Direção de arte e UI Design</li>
+          <li>Layout responsivo (Desktop e Mobile)</li>
+          <li>Arquitetura de navegação editorial</li>
+          <li>Vitrine de obras disponíveis e produtos</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">02</span>
+        <h2>Apresentação completa</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Explore o estudo completo publicado originalmente no Behance, com o detalhamento das telas desktop, versão mobile e sistema visual.
+        </p>
+        <div class="case-embed-wrap">
+          <div class="case-embed-caption">
+            <span>Behance · Daniel Jacaré Site Design (UI)</span>
+            <a href="https://www.behance.net/gallery/252723827/DANIEL-JACARE-SITE-DESIGN-UI" target="_blank" rel="noopener noreferrer">
+              Abrir no Behance ↗
+            </a>
+          </div>
+          <iframe
+            src="https://www.behance.net/embed/project/252723827?ilo0=1"
+            height="620"
+            allowfullscreen
+            loading="lazy"
+            allow="clipboard-write"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Apresentação do projeto Daniel Jacaré no Behance"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/cfc.html" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Anterior: CFC para estudantes
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/meumovel.html" class="next-project-link">
+          Meu Móvel
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button type="button" class="close-modal" aria-label="Fechar visualização">&times;</button>
+    <img class="modal-content" id="modalImage" alt="" loading="lazy" decoding="async" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UI/UX Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/modal.js"></script>
+</body>
+
+</html>

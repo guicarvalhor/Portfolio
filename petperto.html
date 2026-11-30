@@ -2,328 +2,356 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guilherme Rodrigues</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="extra.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetPerto — Guilherme Rodrigues</title>
+  <meta name="description" content="Estudo de caso UX/UI do aplicativo mobile PetPerto para adoção de cães com mapa interativo e protótipo navegável no Figma." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
-<header>
-    <nav>
-        <a id="logo" href="index.html">
-            <span>GR.</span>
-        </a>
-        <!-- Ícone do menu hambúrguer -->
-        <div class="hamburger" onclick="toggleMenu()">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
 
-        <!-- Menu de navegação -->
-        <ul class="nav-menu">
-            <li><a href="index.html">Início</a></li>
-            <li class="active"><a href="/index.html#portfolio">Projetos</a></li>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark">Guilherme Rodrigues</a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
+        </a>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Estudo de Caso UX/UI · App Mobile</span>
+      <h1>PetPerto</h1>
+      <p class="case-hero-subtitle">
+        Conectando lares e corações — aplicativo mobile para adoção de cães projetado a partir de pesquisa qualitativa, persona, fluxos e prototipagem validada.
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Função</span>
+          <span class="meta-value">Designer UX/UI</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Plataforma</span>
+          <span class="meta-value">App Mobile</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Duração</span>
+          <span class="meta-value">3 meses</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Entregas</span>
+          <span class="meta-value">Pesquisa, UI &amp; Protótipo Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-hero-media">
+      <video loop muted playsinline preload="none" data-lazy-video poster="/assets/pet/etapa1.png">
+        <source data-src="/assets/videos/pet-perto.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Visão Geral -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">01</span>
+        <h2>Visão geral</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Em um projeto de três meses, liderei o desafio de criar uma solução digital para um problema real e sensível: o grande número de animais abandonados. Meu objetivo era claro: usar o design para construir uma ponte entre pets que precisam de um lar e pessoas dispostas a oferecer amor e cuidado.
+        </p>
+        <ul class="case-list">
+          <li>Pesquisa qualitativa</li>
+          <li>Análise de dados</li>
+          <li>Criação de persona</li>
+          <li>Mapeamento de jornada e fluxos</li>
+          <li>Prototipação em baixa e alta fidelidade</li>
+          <li>Visual design e storytelling</li>
         </ul>
-        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" class="curriculo-button">
-            <button>Baixar Currículo</button>
-        </a>
-    </nav>
-</header>
-
-<body class="container">
-    <section>
-        <main class="container">
-            <section class="project-header">
-                <div class="header-text">
-                    <p class="subtitle">Conectando lares e corações</p>
-                    <h1>PetPerto</h1>
-                </div>
-                <div class="project-meta">
-                    <div class="meta-item">
-                        <span class="meta-title">Categoria</span>
-                        <p>Aplicativo Mobile</p>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-title">Cliente</span>
-                        <p>PetPerto</p>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-title">Data</span>
-                        <p>13 Agosto 2023</p>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-title">Designer</span>
-                        <p>Guilherme R.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="project-banner">
-                <video autoplay loop muted playsinline>
-                    <source src="/assets/videos/pet-perto.mp4" type="video/mp4">
-                    Seu navegador não suporta a tag de vídeo.
-                </video>
-            </section>
-
-            <section class="project-overview">
-                <h2>Visão geral</h2>
-                <div class="overview-content">
-                    <p>
-                        Em um projeto de três meses, liderei o desafio de criar uma solução digital para um problema
-                        real e sensível: o grande número de animais abandonados.
-                        Meu objetivo era claro: usar o design para construir uma ponte entre pets que precisam de um lar
-                        e pessoas dispostas a oferecer amor e cuidado.
-                    </p>
-                    <div class="accordion">
-                        <details open>
-                            <summary>Minha atuação</summary>
-                            <div class="details-content">
-                                <p>Designer UX/UI Sênior - Freelancer</p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Ferramentas</summary>
-                            <div class="details-content">
-                                <ul>
-                                    <li>Pesquisa qualitativa</li>
-                                    <li>Análise de dados</li>
-                                    <li>Criação de persona</li>
-                                    <li>Mapeamento de jornada e estudos de fluxo</li>
-                                    <li>Prototipação em baixa e alta fidelidade</li>
-                                    <li>Visual design e construção de storytelling</li>
-                                </ul>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Metodologia utilizada</summary>
-                            <div class="details-content">
-                                <p>Imerção e empatia</p>
-                                <p>Definição e Ideação</p>
-                                <p>Prototipação e validação</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </section>
-            <section class="project-overview">
-                <h2>Etapa 1</h2>
-
-                <div class="overview-content">
-                    <h3>Imersão e Empatia — Entendendo o Cenário</h3>
-                    <p>
-                        Antes de desenhar qualquer tela, mergulhei no universo da adoção. A pesquisa foi a base de tudo.
-                    </p>
-                    <div class="accordion">
-                        <details open>
-                            <summary>A grande questão</summary>
-                            <div class="details-content">
-                                <p>Dados da OMS mostram um cenário alarmante no Brasil com mais de 30 milhões de animais
-                                    abandonados. Mas números não contam a história toda.</p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Conversando com pessoas</summary>
-                            <div class="details-content">
-                                <p>Realizei entrevistas com potenciais adotantes e ouvi suas dores: "Não sei por onde
-                                    começar", "Tenho medo de processos burocráticos" e, a mais importante, "Gostaria de
-                                    encontrar um pet perto de mim, de alguém em quem eu possa confiar".</p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Decisão de design #1 </summary>
-                            <div class="details-content">
-                                <p><b>O mapa é o coração do app</b></p>
-                                <p>A principal dor era a distância e a falta de conexão local. Por isso, decidi que a
-                                    experiência principal não seria uma lista infinita, mas sim um mapa interativo. O
-                                    usuário abriria o app e veria imediatamente os pets disponíveis em sua vizinhança.
-                                    Isso
-                                    quebra a primeira barreira, tornando a adoção mais tangível e pessoal.'</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </section>
-
-            <section class="project-overview">
-                <h2>Etapa 2</h2>
-
-                <div class="overview-content">
-                    <h3>Definição e Ideação — Dando um rosto ao usuário</h3>
-                    <p>
-                        Com os insights da pesquisa, era hora de focar. Para isso, criamos a Mariana, nossa persona. Ela
-                        representa todos que buscam um companheiro, mas se sentem perdidos e inseguros. Mapear a jornada
-                        da
-                        Mariana nos ajudou a identificar os pontos de maior frustração e onde o app poderia brilhar.
-                    </p>
-                    <div class="accordion">
-                        <details open>
-                            <summary>Preocupações frequentes</summary>
-                            <div class="details-content">
-                                <p>A insegurança era um tema recorrente. Como confiar no processo? Como saber se o pet é
-                                    o
-                                    certo para mim?</p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Decisão de design #2 </summary>
-                            <div class="details-content">
-                                <p>Realizei entrevistas com potenciais adotantes e ouvi suas dores: "Não sei por onde
-                                    começar", "Tenho medo de processos burocráticos" e, a mais importante, "Gostaria de
-                                    encontrar um pet perto de mim, de alguém em quem eu possa confiar".</p>
-                            </div>
-                        </details>
-                    </div>
-
-            </section>
-
-            <section class="project-gallery">
-                <img src="/assets/pet/mariana.png" alt="Imagem 1 do projeto" />
-                <img src="/assets/pet/Problemas.png" alt="Imagem 2 do projeto" />
-                </div>
-            </section>
-
-            <section class="project-overview">
-                <h2>Etapa 3</h2>
-
-                <div class="overview-content">
-                    <h3>Prototipação e Validação — Dando vida às ideias</h3>
-                    <p>
-                        Com a estratégia definida, começamos a desenhar a solução, dos rabiscos iniciais aos protótipos
-                        de
-                        alta fidelidade.
-                    </p>
-                    <div class="accordion">
-                        <details open>
-                            <summary>Wireframes</summary>
-                            <div class="details-content">
-                                <p>Criei a estrutura base do aplicativo em wireframes de baixa fidelidade para validar o
-                                    layout, a hierarquia das informações e as funcionalidades principais antes de
-                                    aplicar
-                                    qualquer elemento visual. Isso garantiu que a usabilidade fosse o foco desde o
-                                    início.
-                                </p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Fluxo de Navegação</summary>
-                            <div class="details-content">
-                                <p>O caminho do usuário foi projetado para ser intuitivo e sem atritos. O fluxo
-                                    principal é:
-                                </p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Identidade Visual </summary>
-                            <div class="details-content">
-                                <p>Realizei entrevistas com potenciais adotantes e ouvi suas dores: "Não sei por onde
-                                    começar", "Tenho medo de processos burocráticos" e, a mais importante, "Gostaria de
-                                    encontrar um pet perto de mim, de alguém em quem eu possa confiar".</p>
-                            </div>
-                        </details>
-                    </div>
-
-            </section>
-            <section class="project-gallery">
-                <img src="/assets/pet/wireframe.png" alt="Imagem 1 do projeto" class="gallery-image" />
-                <img src="/assets/pet/fluxo.png" alt="Imagem 2 do projeto" class="gallery-image" />
-                </div>
-            </section>
-            <section class="project-overview">
-                <h2>Etapa 4</h2>
-
-                <div class="overview-content">
-                    <h3>Prototipação e Validação — Dando vida às ideias</h3>
-                    <p>
-                        Com a estratégia definida, começamos a desenhar a solução, dos rabiscos iniciais aos protótipos
-                        de
-                        alta fidelidade.
-                    </p>
-                    <div class="accordion">
-                        <details open>
-                            <summary>Wireframes</summary>
-                            <div class="details-content">
-                                <p>Criei a estrutura base do aplicativo em wireframes de baixa fidelidade para validar o
-                                    layout, a hierarquia das informações e as funcionalidades principais antes de
-                                    aplicar
-                                    qualquer elemento visual. Isso garantiu que a usabilidade fosse o foco desde o
-                                    início.
-                                </p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Fluxo de Navegação</summary>
-                            <div class="details-content">
-                                <p>O caminho do usuário foi projetado para ser intuitivo e sem atritos. O fluxo
-                                    principal é mostrada nas imagens abaixo.
-                                </p>
-                            </div>
-                        </details>
-                        <details open>
-                            <summary>Identidade Visual </summary>
-                            <div class="details-content">
-                                <p>A escolha das cores e da tipografia foi intencional. Usei uma paleta com tons de laranja e branco para transmitir acolhimento, energia e ação, combinada com uma fonte limpa e amigável para garantir legibilidade e uma sensação de leveza.</p>
-                            </div>
-                        </details>
-                    </div>
-
-            </section>
+      </div>
     </section>
 
+    <!-- Etapa 1 -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">02</span>
+        <h2>Imersão e Empatia</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Entendendo o cenário da adoção</h3>
+        <p>
+          Antes de desenhar qualquer tela, mergulhei no universo da adoção. A pesquisa foi a base de todas as decisões do produto.
+        </p>
 
-    <section class="project-gallery">
-        <img src="/assets/pet/tipografia.png" alt="" class="gallery-image" />
-        <img src="/assets/pet/componentes.png" alt="" class="gallery-image" />
-
-    </section>
-
-    <section class="project-overview">
-        <h2>Produto Final</h2>
-
-        <div class="overview-content">
-            <h3>O Resultado: Uma ponte para novos lares</h3>
-            <p>
-                Ao final do projeto, o resultado foi um protótipo funcional que não apenas solucionava as dores
-                mapeadas, mas que oferecia uma experiência de adoção mais humana, segura e local. Cada funcionalidade
-                foi uma resposta direta a uma necessidade real, descoberta durante nosso processo de design.
-            </p>
-
-
-            <div class="accordion">
-                <details open>
-                    <summary>Algumas telas estão disponíveis abaixo</summary>
-                    <div class="details-content">
-                        <p> Para visualizar todas as telas e interações, te convido a dar uma explorada no protótipo
-                        </p>
-                    </div>
-                </details>
-
+        <div class="case-accordion">
+          <details open>
+            <summary>A grande questão</summary>
+            <div class="details-body">
+              <p>
+                Dados da OMS mostram um cenário alarmante no Brasil com mais de 30 milhões de animais abandonados. Mas números sozinhos não contam a história toda.
+              </p>
             </div>
+          </details>
 
+          <details open>
+            <summary>Conversando com pessoas</summary>
+            <div class="details-body">
+              <p>
+                Realizei entrevistas com potenciais adotantes e ouvi suas principais dores: "Não sei por onde começar", "Tenho medo de processos burocráticos" e, a mais importante, "Gostaria de encontrar um pet perto de mim, de alguém em quem eu possa confiar".
+              </p>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Decisão de design #1 — O mapa é o coração do app</summary>
+            <div class="details-body">
+              <p>
+                A principal dor era a distância e a falta de conexão local. Por isso, decidi que a experiência principal não seria uma lista infinita, mas sim um mapa interativo. O usuário abre o app e vê imediatamente os pets disponíveis em sua vizinhança, tornando a adoção mais tangível e pessoal.
+              </p>
+            </div>
+          </details>
         </div>
-
-
+      </div>
     </section>
 
-    <img src="/assets/pet/Telas.png" alt="" class="gallery-image container" />
-
-
-    <div class="figma-embed">
-        Aqui vem o protótipo em embed do Figma
+    <div class="case-gallery-stack">
+      <img src="/assets/pet/etapa1.png" alt="Etapa de pesquisa e contexto do PetPerto" class="gallery-image" loading="lazy" decoding="async" />
     </div>
 
-    </main>
-    <div id="imageModal" class="modal">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="modalImage">
-    </div>
-    <footer>
-        <p class="footer-credits">Criado com ❤️ por Guilherme Rodrigues - 2025</p>
-    </footer>
+    <!-- Etapa 2 -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">03</span>
+        <h2>Definição e Ideação</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Dando um rosto ao usuário</h3>
+        <p>
+          Com os insights da pesquisa, criamos a Mariana, nossa persona. Ela representa quem busca um companheiro, mas se sente perdido e inseguro. Mapear a jornada da Mariana permitiu identificar os pontos de maior frustração e onde o aplicativo poderia gerar confiança real.
+        </p>
 
-    <script src="script.js"></script>
-    <script src="modal.js"></script>
+        <div class="case-accordion">
+          <details open>
+            <summary>Preocupações frequentes</summary>
+            <div class="details-body">
+              <p>
+                A insegurança era um tema recorrente nas entrevistas: como confiar no processo de adoção? Como saber se o perfil e o temperamento do pet combinam com a rotina da casa?
+              </p>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Decisão de design #2 — Transparência e proximidade</summary>
+            <div class="details-body">
+              <p>
+                Estruturamos perfis detalhados de cada animal com histórico de vacinação, porte, temperamento e contato direto com protetores verificados da região, diminuindo a fricção emocional e burocrática.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-gallery-2col">
+      <img src="/assets/pet/mariana.png" alt="Persona Mariana — PetPerto" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/pet/Problemas.png" alt="Mapeamento de problemas e oportunidades" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <!-- Etapa 3 -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">04</span>
+        <h2>Prototipação e Identidade Visual</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Dando vida às ideias</h3>
+        <p>
+          Com a estratégia definida, evoluímos dos wireframes de baixa fidelidade até um sistema de componentes consistente e telas de alta fidelidade prontas para validação.
+        </p>
+
+        <div class="case-accordion">
+          <details open>
+            <summary>Wireframes e Fluxo de Navegação</summary>
+            <div class="details-body">
+              <p>
+                A estrutura base foi validada em wireframes para garantir hierarquia clara e um fluxo intuitivo sem atritos — da descoberta no mapa até o agendamento de encontro com o pet.
+              </p>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Identidade Visual</summary>
+            <div class="details-body">
+              <p>
+                A escolha das cores e da tipografia foi intencional: uma paleta com tons de laranja e branco transmite acolhimento, energia e ação, combinada com tipografia limpa e amigável para garantir legibilidade e leveza.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-gallery-2col">
+      <img src="/assets/pet/wireframe.png" alt="Wireframes de baixa fidelidade do PetPerto" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/pet/fluxo.png" alt="Fluxo de navegação do usuário no PetPerto" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="case-gallery-2col">
+      <img src="/assets/pet/tipografia.png" alt="Sistema tipográfico e paleta de cores do PetPerto" class="gallery-image" loading="lazy" decoding="async" />
+      <img src="/assets/pet/componentes.png" alt="Biblioteca de componentes de interface do PetPerto" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <!-- Resultado & Protótipo -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">05</span>
+        <h2>Resultado</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Uma ponte para novos lares</h3>
+        <p>
+          Ao final do projeto, entregamos um protótipo funcional que soluciona as dores mapeadas e oferece uma experiência de adoção mais humana, segura e local. Cada funcionalidade responde diretamente a uma necessidade real descoberta no processo de pesquisa.
+        </p>
+      </div>
+    </section>
+
+    <div class="case-gallery-stack">
+      <img src="/assets/pet/Telas.png" alt="Telas finais de alta fidelidade do aplicativo PetPerto" class="gallery-image" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="case-embed-wrap">
+      <div class="case-embed-caption">
+        <span>Protótipo interativo · Figma</span>
+        <a href="https://www.figma.com/proto/6Pysx89W8EWCweP2cAOB5L/PetPerto?page-id=203%3A798&node-id=70-7616&starting-point-node-id=70%3A7629" target="_blank" rel="noopener noreferrer">
+          Abrir protótipo em tela cheia ↗
+        </a>
+      </div>
+      <iframe
+        height="780"
+        src="https://embed.figma.com/proto/6Pysx89W8EWCweP2cAOB5L/PetPerto?page-id=203%3A798&amp;node-id=70-7616&amp;p=f&amp;viewport=479%2C48%2C0.16&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=70%3A7629&amp;embed-host=share"
+        allowfullscreen
+        loading="lazy"
+        title="Protótipo interativo do aplicativo PetPerto no Figma"
+      ></iframe>
+    </div>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/index.html#work" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Todos os projetos
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/uxbrasilia.html" class="next-project-link">
+          Site UX Brasília
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button type="button" class="close-modal" aria-label="Fechar visualização">&times;</button>
+    <img class="modal-content" id="modalImage" alt="" loading="lazy" decoding="async" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UI/UX Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/modal.js"></script>
 </body>
 
 </html>
