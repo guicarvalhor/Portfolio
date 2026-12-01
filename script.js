@@ -6,6 +6,7 @@ if ("scrollRestoration" in history) {
 // Theme management (light / dark mode)
 const THEME_STORAGE_KEY = "theme";
 let themeTransitionTimer = null;
+let themeTransitionSequence = 0;
 
 function getStoredTheme() {
   try {
@@ -28,17 +29,66 @@ function syncThemeToggleButtons(theme) {
   });
 }
 
+function prefersReducedMotion() {
+  return Boolean(
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 function applyTheme(theme, { animate = false } = {}) {
   const root = document.documentElement;
-  if (animate) {
+  const commitTheme = () => {
+    root.setAttribute("data-theme", theme);
+    syncThemeToggleButtons(theme);
+  };
+
+  if (!animate || prefersReducedMotion()) {
+    commitTheme();
+    return;
+  }
+
+  const runCssFallbackTransition = () => {
+    root.classList.remove("theme-view-transitioning");
     root.classList.add("theme-transitioning");
+    // Flush current computed styles before mutating data-theme so all color properties interpolate smoothly
+    void root.offsetHeight;
+    commitTheme();
     window.clearTimeout(themeTransitionTimer);
     themeTransitionTimer = window.setTimeout(() => {
       root.classList.remove("theme-transitioning");
-    }, 240);
+    }, 460);
+  };
+
+  if (typeof document.startViewTransition === "function") {
+    const sequence = ++themeTransitionSequence;
+    window.clearTimeout(themeTransitionTimer);
+    root.classList.remove("theme-transitioning");
+
+    try {
+      const transition = document.startViewTransition(() => {
+        // Snap element-level CSS transitions off for the snapshot so the new theme renders cleanly at 100%
+        root.classList.add("theme-view-transitioning");
+        commitTheme();
+      });
+
+      const cleanup = () => {
+        if (sequence === themeTransitionSequence) {
+          root.classList.remove("theme-view-transitioning");
+        }
+      };
+
+      if (transition && transition.finished && typeof transition.finished.finally === "function") {
+        transition.finished.catch(() => {}).finally(cleanup);
+      } else {
+        window.setTimeout(cleanup, 460);
+      }
+      return;
+    } catch {
+      root.classList.remove("theme-view-transitioning");
+    }
   }
-  root.setAttribute("data-theme", theme);
-  syncThemeToggleButtons(theme);
+
+  runCssFallbackTransition();
 }
 
 function toggleTheme() {
@@ -555,9 +605,8 @@ function initCopyEmailButtons() {
 
   buttons.forEach((btn) => {
     let resetTimer = null;
-    const labelEl = btn.querySelector(".copy-email-label");
-    const iconEl = btn.querySelector("i");
-    const defaultLabel = labelEl ? labelEl.textContent : "Copiar e-mail";
+    const defaultLabelEl = btn.querySelector(".copy-label-default");
+    const copiedLabelEl = btn.querySelector(".copy-label-copied");
 
     btn.addEventListener("click", async () => {
       const email = btn.getAttribute("data-email") || "carvalho.guilhermer@gmail.com";
@@ -579,16 +628,23 @@ function initCopyEmailButtons() {
         return;
       }
 
+      btn.classList.remove("is-copied");
+      void btn.offsetWidth;
       btn.classList.add("is-copied");
-      if (labelEl) labelEl.textContent = "E-mail copiado!";
-      if (iconEl) iconEl.className = "fa-solid fa-check";
-      if (statusRegion) statusRegion.textContent = `Endereço ${email} copiado para a área de transferência.`;
+      if (defaultLabelEl) defaultLabelEl.setAttribute("aria-hidden", "true");
+      if (copiedLabelEl) copiedLabelEl.setAttribute("aria-hidden", "false");
+      if (statusRegion) {
+        statusRegion.textContent = "";
+        window.requestAnimationFrame(() => {
+          statusRegion.textContent = `Endereço ${email} copiado para a área de transferência.`;
+        });
+      }
 
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
         btn.classList.remove("is-copied");
-        if (labelEl) labelEl.textContent = defaultLabel;
-        if (iconEl) iconEl.className = "fa-regular fa-copy";
+        if (defaultLabelEl) defaultLabelEl.removeAttribute("aria-hidden");
+        if (copiedLabelEl) copiedLabelEl.setAttribute("aria-hidden", "true");
         if (statusRegion) statusRegion.textContent = "";
       }, 2200);
     });

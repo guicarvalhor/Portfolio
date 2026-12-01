@@ -1,12 +1,14 @@
-// Portfolio interaction tracking for Google Tag Manager (GTM-T3VS7KKV) / GA4 dataLayer
+// Portfolio interaction tracking for Google Analytics 4 (G-01FX4KY50Q) & GTM (GTM-T3VS7KKV)
 (function initPortfolioAnalytics() {
   window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== "function") {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
 
   function track(eventName, params) {
-    window.dataLayer.push({
-      event: eventName,
-      ...(params || {}),
-    });
+    window.gtag("event", eventName, params || {});
   }
 
   document.addEventListener("click", (event) => {
