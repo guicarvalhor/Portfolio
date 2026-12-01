@@ -211,6 +211,10 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.site-header.is-menu-open {
+  z-index: 1200;
+}
+
 .site-header::before {
   content: "";
   position: absolute;
@@ -2059,6 +2063,15 @@ button {
     padding-bottom: 16px;
     margin-bottom: 10px;
     border-bottom: 1px solid var(--border);
+  }
+
+  .nav-menu .close-menu:not(:has(.mobile-menu-title))::before {
+    content: "Navegação";
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
 
   .mobile-menu-title {

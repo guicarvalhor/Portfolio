@@ -63,18 +63,25 @@ function ensureMobileMenuBackdrop() {
   mobileMenuBackdrop.className = "mobile-menu-backdrop";
   mobileMenuBackdrop.setAttribute("aria-hidden", "true");
   mobileMenuBackdrop.addEventListener("click", closeMenu);
-  document.body.appendChild(mobileMenuBackdrop);
+  const header = document.querySelector(".site-header");
+  if (header) {
+    header.appendChild(mobileMenuBackdrop);
+  } else {
+    document.body.appendChild(mobileMenuBackdrop);
+  }
   return mobileMenuBackdrop;
 }
 
 function toggleMenu() {
   const navMenu = document.querySelector(".nav-menu");
   const hamburger = document.querySelector(".hamburger");
+  const header = document.querySelector(".site-header");
   if (!navMenu) return;
 
   const backdrop = ensureMobileMenuBackdrop();
   const isOpen = navMenu.classList.toggle("active");
   backdrop.classList.toggle("active", isOpen);
+  if (header) header.classList.toggle("is-menu-open", isOpen);
 
   if (hamburger) {
     hamburger.classList.toggle("active", isOpen);
@@ -94,10 +101,12 @@ function toggleMenu() {
 function closeMenu() {
   const navMenu = document.querySelector(".nav-menu");
   const hamburger = document.querySelector(".hamburger");
+  const header = document.querySelector(".site-header");
   const wasOpen = navMenu && navMenu.classList.contains("active");
 
   if (navMenu) navMenu.classList.remove("active");
   if (mobileMenuBackdrop) mobileMenuBackdrop.classList.remove("active");
+  if (header) header.classList.remove("is-menu-open");
   if (hamburger) {
     hamburger.classList.remove("active");
     hamburger.setAttribute("aria-expanded", "false");

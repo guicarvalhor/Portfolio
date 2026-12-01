@@ -1,7 +1,8 @@
 /* Case Study Page Layout & Lightbox */
 
 .case-main {
-  padding: 40px 0 80px;
+  padding-top: 40px;
+  padding-bottom: 80px;
 }
 
 .back-link {
@@ -514,7 +515,8 @@
 
 @media (max-width: 900px) {
   .case-main {
-    padding: 28px 0 64px;
+    padding-top: 28px;
+    padding-bottom: 64px;
   }
 
   .case-hero-media {
@@ -547,7 +549,8 @@
 
 @media (max-width: 600px) {
   .case-main {
-    padding: 20px 0 52px;
+    padding-top: 20px;
+    padding-bottom: 52px;
   }
 
   .back-link {
