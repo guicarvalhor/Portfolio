@@ -754,7 +754,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 34%;
   transform-origin: center center;
   translate: 0 var(--parallax-y, 0px);
   scale: var(--parallax-scale, 1);
@@ -2146,9 +2146,17 @@ button {
 
   .hero-portrait-frame {
     order: -1;
-    min-height: 300px;
+    width: 100%;
+    max-width: 420px;
+    min-height: 0;
     max-height: 420px;
-    aspect-ratio: 4 / 3.4;
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero-portrait-frame img {
+    object-position: 50% 52%;
+    scale: 1;
+    translate: none;
   }
 
   .logos-group {
@@ -2563,9 +2571,10 @@ button {
   }
 
   .hero-portrait-frame {
-    min-height: 240px;
-    max-height: 330px;
-    aspect-ratio: 4 / 3.6;
+    max-width: 420px;
+    min-height: 0;
+    max-height: 420px;
+    aspect-ratio: 1 / 1;
     border-radius: var(--radius-md);
   }
 

@@ -774,9 +774,9 @@ function initScrollParallax() {
   register(".hero-portrait-frame img", {
     anchor: ".hero-portrait-frame",
     mode: "hero",
-    range: 24,
-    mobileRange: 14,
-    scale: 1.14,
+    range: 20,
+    scale: 1.08,
+    desktopOnly: true,
   });
 
   // Cases grid cover media parallax + layered MUTA cover
