@@ -415,6 +415,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Site-wide editorial scroll parallax across hero, case media, portrait and subpages
   initScrollParallax();
 
+  // Playful floating logo sticker tooltips on experience company names
+  initExperienceLogoTooltips();
+
   // Desktop / Mobile switcher for embedded live website previews in case studies
   initLivePreviewSwitchers();
 
@@ -1075,6 +1078,48 @@ function initBackToTop() {
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   });
+}
+
+function initExperienceLogoTooltips() {
+  const triggers = document.querySelectorAll(".exp-org-trigger");
+  if (!triggers.length) return;
+
+  const closeAll = (except = null) => {
+    triggers.forEach((el) => {
+      if (el !== except) el.classList.remove("is-open");
+    });
+  };
+
+  triggers.forEach((trigger) => {
+    const baseTilt = parseFloat(trigger.style.getPropertyValue("--tip-base-tilt")) || -3;
+
+    trigger.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+      const rect = trigger.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      const shiftX = (ratio * 10).toFixed(1);
+      const tilt = (baseTilt + ratio * 5.5).toFixed(2);
+      trigger.style.setProperty("--tip-x", `${shiftX}px`);
+      trigger.style.setProperty("--tip-rot", `${tilt}deg`);
+    });
+
+    trigger.addEventListener("pointerleave", () => {
+      trigger.style.removeProperty("--tip-x");
+      trigger.style.removeProperty("--tip-rot");
+    });
+
+    trigger.addEventListener("click", (event) => {
+      // Allow tap-to-reveal on touch devices without interfering with desktop mouse hover
+      if (window.matchMedia && window.matchMedia("(hover: hover)").matches) return;
+      event.stopPropagation();
+      const willOpen = !trigger.classList.contains("is-open");
+      closeAll(trigger);
+      trigger.classList.toggle("is-open", willOpen);
+    });
+  });
+
+  document.addEventListener("click", () => closeAll());
 }
 
 // Ensure pageshow (bfcache / iframe reload) also starts cleanly at top when no hash is present
