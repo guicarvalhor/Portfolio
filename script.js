@@ -336,8 +336,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const revealSelectors = [
       ".section-header",
-      ".about-photo-frame",
+      ".about-gallery-marquee",
       ".about-prose",
+      ".education-block",
       ".experience-row",
       ".community-card",
       ".contact-panel",
@@ -798,15 +799,6 @@ function initScrollParallax() {
     mode: "viewport",
     range: 14,
     mobileRange: 8,
-  });
-
-  // About portrait window parallax
-  register(".about-photo-frame img", {
-    anchor: ".about-photo-frame",
-    mode: "viewport",
-    range: 20,
-    mobileRange: 12,
-    scale: 1.14,
   });
 
   // Editorial section index numbers

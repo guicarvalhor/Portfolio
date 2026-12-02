@@ -859,6 +859,17 @@ button {
   height: 38px;
 }
 
+.logo-edulivre {
+  height: 36px;
+  filter: grayscale(100%) brightness(0.62);
+  opacity: 0.78;
+}
+
+.logo-item:hover .logo-edulivre {
+  filter: grayscale(0%) brightness(0.95);
+  opacity: 1;
+}
+
 .logo-daniel-jacare {
   height: 36px;
 }
@@ -903,6 +914,16 @@ button {
 
 [data-theme="dark"] .logo-item:hover .logo-sesi {
   filter: brightness(1.48) saturate(1.15);
+  opacity: 1;
+}
+
+[data-theme="dark"] .logo-edulivre {
+  filter: brightness(0) invert(1);
+  opacity: 0.76;
+}
+
+[data-theme="dark"] .logo-item:hover .logo-edulivre {
+  filter: brightness(1.08) saturate(1.1);
   opacity: 1;
 }
 
@@ -1112,7 +1133,7 @@ button {
 }
 
 .case-media-uxbrasilia img {
-  object-position: center top;
+  object-position: center 52%;
 }
 
 .case-media-muta {
@@ -1231,29 +1252,140 @@ button {
 }
 
 /* Sobre Mim Section */
-.about-grid {
-  display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
-  gap: 56px;
-  align-items: start;
+@keyframes about-gallery-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.about-photo-frame {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+.about-gallery-marquee {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -8px;
+  margin-bottom: 48px;
+  padding: 28px 0 38px;
+  overflow: clip;
+  overflow-anchor: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.about-gallery-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation: about-gallery-scroll 68s linear infinite;
+}
+
+.about-gallery-marquee:hover .about-gallery-track,
+.about-gallery-marquee:focus-within .about-gallery-track {
+  animation-play-state: paused;
+}
+
+.about-gallery-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  padding-right: 26px;
+  flex-shrink: 0;
+}
+
+.about-polaroid {
+  position: relative;
+  width: 248px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 14px;
+  border-radius: 18px;
+  background-color: var(--surface);
   border: 1px solid var(--border);
-  background-color: var(--surface-subtle);
-  aspect-ratio: 1 / 1;
+  box-shadow:
+    0 14px 32px rgba(11, 13, 17, 0.08),
+    0 2px 6px rgba(11, 13, 17, 0.04);
+  transform: translate3d(0, var(--offset-y, 0px), 0) rotate(var(--tilt, 0deg));
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms var(--ease-out);
+  will-change: transform;
+  cursor: default;
 }
 
-.about-photo-frame img {
+[data-theme="dark"] .about-polaroid {
+  background-color: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.about-polaroid:hover,
+.about-polaroid:focus-visible {
+  z-index: 4;
+  transform: translate3d(0, calc(var(--offset-y, 0px) - 10px), 0) rotate(0deg) scale(1.035);
+  border-color: var(--border-strong);
+  box-shadow:
+    0 22px 46px rgba(11, 13, 17, 0.14),
+    0 4px 12px rgba(11, 13, 17, 0.06);
+}
+
+[data-theme="dark"] .about-polaroid:hover,
+[data-theme="dark"] .about-polaroid:focus-visible {
+  border-color: var(--accent);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(96, 165, 250, 0.2);
+}
+
+.about-polaroid-media {
+  width: 100%;
+  aspect-ratio: 4 / 4.7;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+}
+
+.about-polaroid-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform-origin: center center;
-  translate: 0 var(--parallax-y, 0px);
-  scale: var(--parallax-scale, 1);
-  will-change: translate;
+  display: block;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-polaroid:hover .about-polaroid-media img,
+.about-polaroid:focus-visible .about-polaroid-media img {
+  transform: scale(1.04);
+}
+
+.about-polaroid-caption {
+  padding: 11px 6px 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--ink-secondary);
+  transition: color 220ms var(--ease-out);
+}
+
+.about-polaroid:hover .about-polaroid-caption,
+.about-polaroid:focus-visible .about-polaroid-caption {
+  color: var(--ink);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: start;
 }
 
 .about-prose {
@@ -1264,24 +1396,24 @@ button {
 
 .about-lead {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
 .about-text {
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--ink-secondary);
-  max-width: 62ch;
+  max-width: 58ch;
 }
 
 .education-block {
-  margin-top: 16px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .subsection-heading {
@@ -1289,7 +1421,7 @@ button {
   font-size: 1.0625rem;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .education-list {
@@ -2098,6 +2230,22 @@ button {
   ::view-transition-new(root) {
     animation: none !important;
   }
+
+  .about-gallery-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .about-gallery-track {
+    animation: none !important;
+  }
+
+  .about-gallery-group[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .section-index[data-parallax-active] {
@@ -2184,14 +2332,23 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .about-gallery-marquee {
+    margin-bottom: 36px;
+    padding: 20px 0 30px;
+  }
+
+  .about-polaroid {
+    width: 224px;
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
 
-  .about-photo-frame {
-    width: 100%;
-    max-width: 340px;
+  .education-block {
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
   }
 
   .experience-row {
@@ -2618,6 +2775,38 @@ button {
 
   .case-media-muta .muta-cover-art {
     max-height: 150px;
+  }
+
+  .about-gallery-marquee {
+    margin-bottom: 28px;
+    padding: 16px 0 26px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  }
+
+  .about-gallery-track {
+    animation-duration: 56s;
+  }
+
+  .about-gallery-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .about-polaroid {
+    width: 206px;
+    padding: 7px 7px 12px;
+    border-radius: 16px;
+    transform: translate3d(0, calc(var(--offset-y, 0px) * 0.65), 0) rotate(calc(var(--tilt, 0deg) * 0.75));
+  }
+
+  .about-polaroid-media {
+    border-radius: 10px;
+  }
+
+  .about-polaroid-caption {
+    font-size: 0.78rem;
+    padding-top: 9px;
   }
 
   .experience-row {
