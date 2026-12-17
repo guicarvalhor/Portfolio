@@ -910,96 +910,226 @@
         </div>
       </div>
 
-      <div class="community-grid">
-        <a href="https://uxbrasilia.com.br/" target="_blank" rel="noopener noreferrer" class="community-card">
-          <div class="community-card-content">
-            <div>
-              <div class="case-meta-line">
+      <div class="community-showcase" data-community-showcase>
+        <div class="community-nav" role="tablist" aria-label="Selecionar comunidade ou iniciativa">
+          <button
+            type="button"
+            class="community-tab is-active"
+            role="tab"
+            id="comm-tab-ux"
+            aria-selected="true"
+            aria-controls="comm-panel-ux"
+            data-community-tab="ux"
+            style="--comm-accent: #359657;"
+          >
+            <div class="community-tab-body">
+              <div class="community-tab-meta">
+                <span class="community-tab-index">01</span>
+                <span class="sep" aria-hidden="true">·</span>
                 <span>Coordenador Geral</span>
                 <span class="sep" aria-hidden="true">·</span>
                 <span class="tabular-inline">Desde 2025</span>
               </div>
-              <h3 class="community-title">UX Brasília</h3>
-              <p class="community-desc">
-                Coordenação geral de uma das principais comunidades de UX e produto do Distrito Federal, aproximando profissionais por meio de encontros, conteúdos e trocas reais.
-              </p>
+              <h3 class="community-tab-title">UX Brasília</h3>
+              <p class="community-tab-tagline">Encontros, conteúdos e conexões reais para a comunidade de UX no DF.</p>
             </div>
-            <div class="community-card-footer">
-              <span class="community-url">Visitar uxbrasilia.com.br</span>
-              <span class="case-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </span>
-            </div>
-          </div>
-          <div class="community-logo-stage">
-            <div class="community-logo-motion">
-              <img src="/assets/aistudio/logo-ux_4b1b02da.svg" alt="Logo UX Brasília" class="community-logo community-logo-ux" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </a>
+            <span class="community-tab-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </span>
+          </button>
 
-        <a href="https://friends.figma.com/brasilia/" target="_blank" rel="noopener noreferrer" class="community-card">
-          <div class="community-card-content">
-            <div>
-              <div class="case-meta-line">
+          <button
+            type="button"
+            class="community-tab"
+            role="tab"
+            id="comm-tab-fof"
+            aria-selected="false"
+            aria-controls="comm-panel-fof"
+            tabindex="-1"
+            data-community-tab="fof"
+            style="--comm-accent: #eab308;"
+          >
+            <div class="community-tab-body">
+              <div class="community-tab-meta">
+                <span class="community-tab-index">02</span>
+                <span class="sep" aria-hidden="true">·</span>
                 <span>Líder Local</span>
                 <span class="sep" aria-hidden="true">·</span>
                 <span class="tabular-inline">Out/2026</span>
               </div>
-              <h3 class="community-title">Friends of Figma Brasília</h3>
-              <p class="community-desc">
-                Liderança local do capítulo oficial de Brasília, aproximando designers por meio de encontros presenciais, workshops e troca de boas práticas com foco em Figma.
-              </p>
+              <h3 class="community-tab-title">Friends of Figma Brasília</h3>
+              <p class="community-tab-tagline">Capítulo oficial de Brasília com workshops presenciais e troca de práticas em Figma.</p>
             </div>
-            <div class="community-card-footer">
-              <span class="community-url">Ver capítulo · friends.figma.com/brasilia</span>
-              <span class="case-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </span>
-            </div>
-          </div>
-          <div class="community-logo-stage">
-            <div class="community-logo-motion">
-              <img src="/assets/aistudio/Lockup_b6b2acca.png" alt="Logo Friends of Figma Brasília" class="community-logo community-logo-fof" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </a>
+            <span class="community-tab-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </span>
+          </button>
 
-        <a href="https://desafio-ui.vercel.app/" target="_blank" rel="noopener noreferrer" class="community-card">
-          <div class="community-card-content">
-            <div>
-              <div class="case-meta-line">
+          <button
+            type="button"
+            class="community-tab"
+            role="tab"
+            id="comm-tab-30dias"
+            aria-selected="false"
+            aria-controls="comm-panel-30dias"
+            tabindex="-1"
+            data-community-tab="30dias"
+            style="--comm-accent: #2563eb;"
+          >
+            <div class="community-tab-body">
+              <div class="community-tab-meta">
+                <span class="community-tab-index">03</span>
+                <span class="sep" aria-hidden="true">·</span>
                 <span>Criador</span>
                 <span class="sep" aria-hidden="true">·</span>
                 <span>Projeto Educacional</span>
               </div>
-              <h3 class="community-title">30 Dias de UI</h3>
-              <p class="community-desc">
-                Iniciativa autoral criada para levar conteúdos e desafios práticos de UI Design em português, ajudando iniciantes a construir repertório com constância.
-              </p>
+              <h3 class="community-tab-title">30 Dias de UI</h3>
+              <p class="community-tab-tagline">Desafios práticos de UI Design em português para criar repertório com constância.</p>
             </div>
-            <div class="community-card-footer">
-              <span class="community-url">Acessar desafio-ui.vercel.app</span>
-              <span class="case-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </span>
+            <span class="community-tab-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="community-stage">
+          <!-- Panel 1: UX Brasília -->
+          <article
+            class="community-panel is-active"
+            role="tabpanel"
+            id="comm-panel-ux"
+            aria-labelledby="comm-tab-ux"
+            data-community-panel="ux"
+          >
+            <div class="community-stage-media">
+              <img
+                src="/assets/aistudio/sobre-uxbrasilia-comunidade.jpg"
+                alt="Participantes reunidos em encontro presencial da comunidade UX Brasília"
+                class="community-stage-photo"
+                style="object-position: 50% 42%;"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="community-stage-scrim" aria-hidden="true"></div>
+              <div class="community-stage-badge community-stage-badge-ux">
+                <img src="/assets/aistudio/logo-ux_4b1b02da.svg" alt="Logo UX Brasília" class="community-badge-logo community-badge-logo-ux" loading="lazy" decoding="async" />
+              </div>
             </div>
-          </div>
-          <div class="community-logo-stage">
-            <div class="community-logo-motion">
-              <img src="/assets/aistudio/30diasdeuilogo_73e5449b.png" alt="Logo Desafio 30 Dias de UI" class="community-logo community-logo-30dias" loading="lazy" decoding="async" />
+            <div class="community-stage-body">
+              <div>
+                <div class="case-meta-line">
+                  <span>Coordenador Geral</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="tabular-inline">Desde 2025</span>
+                </div>
+                <h3 class="community-stage-title">UX Brasília</h3>
+                <p class="community-stage-desc">
+                  Coordenação geral de uma das principais comunidades de UX e produto do Distrito Federal, aproximando profissionais por meio de encontros, conteúdos e trocas reais.
+                </p>
+              </div>
+              <a href="https://uxbrasilia.com.br/" target="_blank" rel="noopener noreferrer" class="community-stage-cta">
+                <span class="community-url">Visitar uxbrasilia.com.br</span>
+                <span class="case-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
             </div>
-          </div>
-        </a>
+          </article>
+
+          <!-- Panel 2: Friends of Figma Brasília -->
+          <article
+            class="community-panel"
+            role="tabpanel"
+            id="comm-panel-fof"
+            aria-labelledby="comm-tab-fof"
+            data-community-panel="fof"
+            aria-hidden="true"
+          >
+            <div class="community-stage-media">
+              <img
+                src="/assets/aistudio/comunidade-fof-brasilia.jpg"
+                alt="Foto do grupo no encontro presencial do Friends of Figma Brasília"
+                class="community-stage-photo"
+                style="object-position: 50% 56%;"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="community-stage-scrim" aria-hidden="true"></div>
+              <div class="community-stage-badge community-stage-badge-fof">
+                <img src="/assets/aistudio/Lockup_b6b2acca.png" alt="Logo Friends of Figma Brasília" class="community-badge-logo community-badge-logo-fof" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="community-stage-body">
+              <div>
+                <div class="case-meta-line">
+                  <span>Líder Local</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="tabular-inline">Out/2026</span>
+                </div>
+                <h3 class="community-stage-title">Friends of Figma Brasília</h3>
+                <p class="community-stage-desc">
+                  Liderança local do capítulo oficial de Brasília, aproximando designers por meio de encontros presenciais, workshops e troca de boas práticas com foco em Figma.
+                </p>
+              </div>
+              <a href="https://friends.figma.com/brasilia/" target="_blank" rel="noopener noreferrer" class="community-stage-cta">
+                <span class="community-url">Ver capítulo · friends.figma.com/brasilia</span>
+                <span class="case-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Panel 3: 30 Dias de UI -->
+          <article
+            class="community-panel"
+            role="tabpanel"
+            id="comm-panel-30dias"
+            aria-labelledby="comm-tab-30dias"
+            data-community-panel="30dias"
+            aria-hidden="true"
+          >
+            <div class="community-stage-media community-stage-media-studio">
+              <div class="community-studio-backdrop" aria-hidden="true"></div>
+              <img src="/assets/aistudio/30diasdeuilogo_73e5449b.png" alt="Logo Desafio 30 Dias de UI" class="community-studio-logo" loading="lazy" decoding="async" />
+            </div>
+            <div class="community-stage-body">
+              <div>
+                <div class="case-meta-line">
+                  <span>Criador</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Projeto Educacional</span>
+                </div>
+                <h3 class="community-stage-title">30 Dias de UI</h3>
+                <p class="community-stage-desc">
+                  Iniciativa autoral criada para levar conteúdos e desafios práticos de UI Design em português, ajudando iniciantes a construir repertório com constância.
+                </p>
+              </div>
+              <a href="https://desafio-ui.vercel.app/" target="_blank" rel="noopener noreferrer" class="community-stage-cta">
+                <span class="community-url">Acessar desafio-ui.vercel.app</span>
+                <span class="case-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

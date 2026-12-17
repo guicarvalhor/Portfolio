@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ".about-prose",
       ".education-block",
       ".experience-row",
-      ".community-card",
+      ".community-showcase",
       ".contact-panel",
       ".case-hero-media",
       ".case-section",
@@ -394,7 +394,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const staggerGroups = [
       ".experience-list .experience-row",
-      ".community-grid .community-card",
       ".case-gallery-2col img",
     ];
 
@@ -445,8 +444,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Scroll-driven reading progress bar at the top of the viewport
   initScrollProgress();
 
-  // Scroll-driven kinetic animation on community/initiative logos
-  initCommunityLogoScroll();
+  // Interactive 2-column Communities & Initiatives showcase
+  initCommunityShowcase();
 
   // Site-wide editorial scroll parallax across hero, case media, portrait and subpages
   initScrollParallax();
@@ -927,56 +926,54 @@ function initScrollParallax() {
   window.addEventListener("portfolio:layoutchange", schedule);
 }
 
-function initCommunityLogoScroll() {
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReducedMotion) return;
+function initCommunityShowcase() {
+  const showcases = document.querySelectorAll("[data-community-showcase]");
+  if (showcases.length === 0) return;
 
-  const cards = Array.from(document.querySelectorAll(".community-card"));
-  if (cards.length === 0) return;
+  showcases.forEach((showcase) => {
+    const tabs = Array.from(showcase.querySelectorAll("[data-community-tab]"));
+    const panels = Array.from(showcase.querySelectorAll("[data-community-panel]"));
+    if (tabs.length === 0 || panels.length === 0) return;
 
-  const items = cards
-    .map((card, index) => ({
-      card,
-      motionEl: card.querySelector(".community-logo-motion"),
-      direction: index % 2 === 0 ? 1 : -1,
-    }))
-    .filter((item) => item.motionEl);
+    const activate = (id, { focusTab = false } = {}) => {
+      tabs.forEach((tab) => {
+        const isTarget = tab.getAttribute("data-community-tab") === id;
+        tab.classList.toggle("is-active", isTarget);
+        tab.setAttribute("aria-selected", String(isTarget));
+        tab.setAttribute("tabindex", isTarget ? "0" : "-1");
+        if (isTarget && focusTab) tab.focus();
+      });
 
-  if (items.length === 0) return;
+      panels.forEach((panel) => {
+        const isTarget = panel.getAttribute("data-community-panel") === id;
+        panel.classList.toggle("is-active", isTarget);
+        panel.setAttribute("aria-hidden", String(!isTarget));
+      });
+    };
 
-  let ticking = false;
+    tabs.forEach((tab, index) => {
+      const id = tab.getAttribute("data-community-tab");
+      if (!id) return;
 
-  const updateLogos = () => {
-    ticking = false;
-    const viewportHeight = window.innerHeight || 1;
-    const viewportCenter = viewportHeight * 0.5;
+      tab.addEventListener("click", () => activate(id));
 
-    items.forEach(({ card, motionEl, direction }) => {
-      const rect = card.getBoundingClientRect();
-      if (rect.bottom < -120 || rect.top > viewportHeight + 120) return;
+      tab.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        activate(id);
+      });
 
-      const cardCenter = rect.top + rect.height * 0.5;
-      const rawProgress = (viewportCenter - cardCenter) / (viewportHeight * 0.65);
-      const progress = Math.max(-1, Math.min(1, rawProgress));
-
-      const translateY = progress * -18;
-      const rotateDeg = progress * 4 * direction;
-      const scale = 1.04 - Math.abs(progress) * 0.09;
-
-      motionEl.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotateDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+          return;
+        }
+        event.preventDefault();
+        const delta = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (index + delta + tabs.length) % tabs.length;
+        const nextId = tabs[nextIndex].getAttribute("data-community-tab");
+        if (nextId) activate(nextId, { focusTab: true });
+      });
     });
-  };
-
-  const scheduleUpdate = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(updateLogos);
-  };
-
-  window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate, { passive: true });
-  updateLogos();
+  });
 }
 
 function initScrollProgress() {
