@@ -1007,6 +1007,16 @@ button {
   line-height: 1.6;
 }
 
+#sobre .section-heading-group {
+  max-width: 100%;
+}
+
+#sobre .section-subtitle {
+  width: 680px;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
 /* Interactive Filter Tabs */
 .filter-bar {
   display: inline-flex;
