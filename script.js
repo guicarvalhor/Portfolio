@@ -204,10 +204,45 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Portfolio case category filter
+  const filterBar = document.querySelector(".filter-bar");
+  const filterIndicator = filterBar ? filterBar.querySelector(".filter-indicator") : null;
   const filterButtons = document.querySelectorAll(".filter-btn");
   const caseCards = document.querySelectorAll(".case-card");
 
   if (filterButtons.length > 0 && caseCards.length > 0) {
+    const syncFilterIndicator = (activeBtn, { instant = false } = {}) => {
+      if (!filterBar || !filterIndicator || !activeBtn) return;
+      if (instant) filterBar.classList.add("is-indicator-instant");
+      const left = activeBtn.offsetLeft;
+      const width = activeBtn.offsetWidth;
+      if (width > 0) {
+        filterIndicator.style.width = `${width}px`;
+        filterIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        filterBar.classList.add("has-indicator");
+      }
+      if (instant) {
+        void filterIndicator.offsetWidth;
+        filterBar.classList.remove("is-indicator-instant");
+      }
+    };
+
+    const initialActiveBtn = filterBar ? filterBar.querySelector(".filter-btn.is-active") : filterButtons[0];
+    syncFilterIndicator(initialActiveBtn, { instant: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const current = filterBar ? filterBar.querySelector(".filter-btn.is-active") : null;
+        syncFilterIndicator(current, { instant: true });
+      });
+    }
+    window.addEventListener(
+      "resize",
+      () => {
+        const current = filterBar ? filterBar.querySelector(".filter-btn.is-active") : null;
+        syncFilterIndicator(current, { instant: true });
+      },
+      { passive: true }
+    );
+
     const syncCaseGridSymmetry = () => {
       const visibleRegularCards = Array.from(caseCards).filter(
         (card) => !card.classList.contains("is-hidden") && !card.classList.contains("is-featured")
@@ -229,6 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
           b.classList.toggle("is-active", b === btn);
           b.setAttribute("aria-pressed", String(b === btn));
         });
+        syncFilterIndicator(btn, { instant: reducedMotion });
 
         let visibleIndex = 0;
         caseCards.forEach((card) => {
@@ -424,8 +460,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Lazy loading for videos (deferred source hydration + pause when offscreen) and images
   initLazyMedia();
 
-  // Interactive per-letter geometric shape morph on the hero headline
-  initHeroGeometricHover();
+  // Semantic word-by-word micro-interactions on the hero headline
+  initHeroSemanticHover();
 
   // One-click copy email button with immediate feedback
   initCopyEmailButtons();
@@ -451,136 +487,106 @@ function initLivePreviewSwitchers() {
   });
 }
 
-function initHeroGeometricHover() {
+function initHeroSemanticHover() {
   const title = document.querySelector(".hero-title");
-  if (!title || title.dataset.geometricInit === "true") return;
+  if (!title || title.dataset.semanticInit === "true") return;
+  title.dataset.semanticInit = "true";
 
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const supportsFineHover =
-    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const interactiveWords = title.querySelectorAll(".hero-fx");
+  if (!interactiveWords.length) return;
 
-  if (prefersReducedMotion || !supportsFineHover) return;
-
-  const shapes = [
-    // Circle
-    { svg: '<circle cx="12" cy="12" r="9.5" />', rotatable: false },
-    // Square
-    { svg: '<rect x="3" y="3" width="18" height="18" rx="1.5" />', rotatable: false },
-    // Triangle
-    { svg: '<polygon points="12,2.5 22,20.5 2,20.5" />', rotatable: true },
-    // Diamond
-    { svg: '<polygon points="12,2 22,12 12,22 2,12" />', rotatable: false },
-    // Semicircle
-    { svg: '<path d="M2.5 16.5a9.5 9.5 0 0 1 19 0Z" />', rotatable: true },
-    // Quarter-circle
-    { svg: '<path d="M4 20V4a16 16 0 0 1 16 16Z" />', rotatable: true },
-    // Geometric cross
-    { svg: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" />', rotatable: false },
-    // Bauhaus arch
-    { svg: '<path d="M4 21V11a8 8 0 0 1 16 0v10Z" />', rotatable: true },
-  ];
-
-  const rotations = [0, 90, 180, 270];
-
-  const fullText = (title.textContent || "").replace(/\s+/g, " ").trim();
-  if (!fullText) return;
-
-  title.setAttribute("aria-label", fullText);
-  title.dataset.geometricInit = "true";
-
-  const createCharSlot = (char) => {
-    const slot = document.createElement("span");
-    slot.className = "hero-char";
-    slot.setAttribute("aria-hidden", "true");
-
-    const glyph = document.createElement("span");
-    glyph.className = "hero-char-glyph";
-    glyph.textContent = char;
-
-    const shapeBox = document.createElement("span");
-    shapeBox.className = "hero-char-shape";
-
-    slot.appendChild(glyph);
-    slot.appendChild(shapeBox);
-
-    let lastShapeIndex = -1;
-
-    slot.addEventListener("pointerenter", () => {
-      let nextIndex = Math.floor(Math.random() * shapes.length);
-      if (shapes.length > 1 && nextIndex === lastShapeIndex) {
-        nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (shapes.length - 1))) % shapes.length;
-      }
-      lastShapeIndex = nextIndex;
-
-      const picked = shapes[nextIndex];
-      const deg = picked.rotatable
-        ? rotations[Math.floor(Math.random() * rotations.length)]
-        : 0;
-
-      shapeBox.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform: rotate(${deg}deg)">${picked.svg}</svg>`;
-      slot.classList.add("is-morphed");
-    });
-
-    slot.addEventListener("pointerleave", () => {
-      slot.classList.remove("is-morphed");
-    });
-
-    return slot;
-  };
-
-  const tokenizeText = (text) => {
-    const frag = document.createDocumentFragment();
-    const parts = text.replace(/\s+/g, " ").split(/( )/);
-
-    parts.forEach((part) => {
-      if (!part) return;
-      if (part === " ") {
-        frag.appendChild(document.createTextNode(" "));
-        return;
-      }
-
-      const wordSpan = document.createElement("span");
-      wordSpan.className = "hero-word";
-      wordSpan.setAttribute("aria-hidden", "true");
-
-      Array.from(part).forEach((char) => {
-        wordSpan.appendChild(createCharSlot(char));
-      });
-
-      frag.appendChild(wordSpan);
-    });
-
-    return frag;
-  };
-
-  const originalNodes = Array.from(title.childNodes);
-  const rebuilt = document.createDocumentFragment();
-
-  originalNodes.forEach((node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const normalized = (node.textContent || "").replace(/\s+/g, " ");
-      if (normalized) {
-        rebuilt.appendChild(tokenizeText(normalized));
-      }
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      const wrapper = document.createElement(node.tagName.toLowerCase());
-      wrapper.className = node.className || "hero-accent";
-      wrapper.setAttribute("aria-hidden", "true");
-      wrapper.appendChild(tokenizeText((node.textContent || "").replace(/\s+/g, " ")));
-      rebuilt.appendChild(wrapper);
+  // 1. Live pixel readout inside the Figma bounding box on "produtos digitais"
+  const produtosEl = title.querySelector(".hero-fx-produtos");
+  const sizeBadge = produtosEl ? produtosEl.querySelector(".hero-figma-size") : null;
+  const syncFigmaDimensions = () => {
+    if (!produtosEl || !sizeBadge) return;
+    const rect = produtosEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      sizeBadge.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
     }
-  });
+  };
+  if (produtosEl) {
+    produtosEl.addEventListener("pointerenter", syncFigmaDimensions);
+    produtosEl.addEventListener("focus", syncFigmaDimensions);
+    syncFigmaDimensions();
+    window.addEventListener("resize", syncFigmaDimensions, { passive: true });
+  }
 
-  title.textContent = "";
-  title.appendChild(rebuilt);
+  // 2. Optical clarity focus state when hovering or focusing "claros"
+  const clarosEl = title.querySelector(".hero-fx-claros");
+  const setClarityFocus = (active) => {
+    title.classList.toggle("is-clarity-focus", active);
+  };
+  if (clarosEl) {
+    clarosEl.addEventListener("pointerenter", () => setClarityFocus(true));
+    clarosEl.addEventListener("pointerleave", () => {
+      if (!clarosEl.classList.contains("is-active")) setClarityFocus(false);
+    });
+    clarosEl.addEventListener("focus", () => setClarityFocus(true));
+    clarosEl.addEventListener("blur", () => {
+      if (!clarosEl.classList.contains("is-active")) setClarityFocus(false);
+    });
+  }
 
-  // Defensive reset if pointer exits the entire headline rapidly
-  title.addEventListener("pointerleave", () => {
-    title.querySelectorAll(".hero-char.is-morphed").forEach((el) => {
-      el.classList.remove("is-morphed");
+  // 3. Elastic cursor-following sticker tilt on "humanos"
+  const humanosEl = title.querySelector(".hero-fx-humanos");
+  if (humanosEl) {
+    humanosEl.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+      const rect = humanosEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      humanosEl.style.setProperty("--tip-x", `${(ratio * 10).toFixed(1)}px`);
+      humanosEl.style.setProperty("--tip-rot", `${(-3 + ratio * 6).toFixed(2)}deg`);
+    });
+    humanosEl.addEventListener("pointerleave", () => {
+      humanosEl.style.removeProperty("--tip-x");
+      humanosEl.style.removeProperty("--tip-rot");
+    });
+  }
+
+  // 4. Tactile click toggle for the mini switch on "fáceis de usar"
+  const faceisEl = title.querySelector(".hero-fx-faceis");
+  if (faceisEl) {
+    const switchLabel = faceisEl.querySelector(".hero-switch-label");
+    faceisEl.addEventListener("click", (event) => {
+      const isDesktopHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+      if (!isDesktopHover) return;
+      event.stopPropagation();
+      const isOff = faceisEl.classList.toggle("is-switch-off");
+      if (switchLabel) {
+        switchLabel.textContent = isOff ? "Complexo?" : "Simples";
+      }
+    });
+    faceisEl.addEventListener("pointerleave", () => {
+      faceisEl.classList.remove("is-switch-off");
+      if (switchLabel) switchLabel.textContent = "Simples";
+    });
+  }
+
+  // 5. Touch-friendly tap-to-preview on mobile devices
+  const clearAllActive = (except = null) => {
+    interactiveWords.forEach((word) => {
+      if (word !== except) word.classList.remove("is-active");
+    });
+    if (!except || except !== clarosEl) {
+      setClarityFocus(false);
+    }
+  };
+
+  interactiveWords.forEach((word) => {
+    word.addEventListener("click", (event) => {
+      if (window.matchMedia && window.matchMedia("(hover: hover)").matches) return;
+      event.stopPropagation();
+      const willOpen = !word.classList.contains("is-active");
+      clearAllActive(willOpen ? word : null);
+      word.classList.toggle("is-active", willOpen);
+      if (word === produtosEl && willOpen) syncFigmaDimensions();
+      if (word === clarosEl) setClarityFocus(willOpen);
     });
   });
+
+  document.addEventListener("click", () => clearAllActive());
 }
 
 function initCopyEmailButtons() {

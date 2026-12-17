@@ -593,60 +593,447 @@ button {
   color: var(--accent);
 }
 
-.hero-word {
-  display: inline-block;
-  white-space: nowrap;
+.hero-plain,
+.hero-fx {
+  transition: opacity 240ms var(--ease-out), filter 240ms var(--ease-out), color 200ms var(--ease-out), transform 260ms var(--ease-out);
 }
 
-.hero-char {
+.hero-fx {
   position: relative;
   display: inline-block;
-  cursor: default;
-  vertical-align: baseline;
+  max-width: 100%;
+  cursor: pointer;
+  border-radius: 6px;
 }
 
-.hero-char-glyph {
-  display: inline-block;
-  pointer-events: none;
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity 110ms var(--ease-out), transform 110ms var(--ease-out);
-  will-change: opacity, transform;
+.hero-fx:hover,
+.hero-fx:focus-visible,
+.hero-fx.is-active {
+  z-index: 40;
 }
 
-.hero-char-shape {
+.hero-fx:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* 1. "Desenho" — live hand-drawn underline stroke + pen nib */
+.hero-fx-desenho {
+  z-index: 2;
+}
+
+.hero-sketch-line {
   position: absolute;
-  left: 50%;
-  top: 52%;
-  width: 0.66em;
-  height: 0.66em;
+  left: -2%;
+  right: -2%;
+  bottom: -0.1em;
+  width: 104%;
+  height: 0.28em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-sketch-line path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  opacity: 0;
+  transition: stroke-dashoffset 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+}
+
+.hero-pen-nib {
+  position: absolute;
+  right: -0.34em;
+  top: -0.22em;
+  width: 0.42em;
+  height: 0.42em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  color: var(--accent);
   pointer-events: none;
-  color: inherit;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.45);
-  transition: opacity 110ms var(--ease-out), transform 110ms var(--ease-out);
-  will-change: opacity, transform;
+  transform: translate(-10px, 8px) rotate(-24deg) scale(0.6);
+  transition: opacity 200ms ease, transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.hero-char-shape svg {
+.hero-pen-nib svg {
   width: 100%;
   height: 100%;
-  display: block;
 }
 
-.hero-char.is-morphed .hero-char-glyph {
-  opacity: 0;
-  transform: scale(0.72);
-  transition-duration: 140ms;
-}
-
-.hero-char.is-morphed .hero-char-shape {
+.hero-fx-desenho:hover .hero-sketch-line path,
+.hero-fx-desenho:focus-visible .hero-sketch-line path,
+.hero-fx-desenho.is-active .hero-sketch-line path {
+  stroke-dashoffset: 0;
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  transition-duration: 140ms;
+}
+
+.hero-fx-desenho:hover .hero-pen-nib,
+.hero-fx-desenho:focus-visible .hero-pen-nib,
+.hero-fx-desenho.is-active .hero-pen-nib {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+}
+
+/* 2. "produtos digitais" — Figma component selection bounding box */
+.hero-fx-produtos {
+  z-index: 3;
+}
+
+.hero-figma-box {
+  position: absolute;
+  inset: -4px -9px -3px -9px;
+  border: 1.5px solid #0d99ff;
+  background-color: rgba(13, 153, 255, 0.065);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 180ms var(--ease-out), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .hero-figma-box {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+.hero-figma-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: #ffffff;
+  border: 1.5px solid #0d99ff;
+  border-radius: 1px;
+}
+
+[data-theme="dark"] .hero-figma-handle {
+  background-color: var(--bg);
+  border-color: #38bdf8;
+}
+
+.hero-figma-handle.is-tl { top: -4px; left: -4px; }
+.hero-figma-handle.is-tr { top: -4px; right: -4px; }
+.hero-figma-handle.is-bl { bottom: -4px; left: -4px; }
+.hero-figma-handle.is-br { bottom: -4px; right: -4px; }
+
+.hero-figma-tag,
+.hero-figma-size {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 4px 7px;
+  border-radius: 4px;
+  color: #ffffff;
+  background-color: #0d99ff;
+}
+
+[data-theme="dark"] .hero-figma-tag,
+[data-theme="dark"] .hero-figma-size {
+  background-color: #0284c7;
+}
+
+.hero-figma-tag {
+  top: -24px;
+  left: -1.5px;
+  transform: translateY(4px);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-figma-size {
+  bottom: -24px;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  font-variant-numeric: tabular-nums;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-figma-size:empty {
+  display: none;
+}
+
+.hero-fx-produtos:hover .hero-figma-box,
+.hero-fx-produtos:focus-visible .hero-figma-box,
+.hero-fx-produtos.is-active .hero-figma-box {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-fx-produtos:hover .hero-figma-tag,
+.hero-fx-produtos:focus-visible .hero-figma-tag,
+.hero-fx-produtos.is-active .hero-figma-tag {
+  transform: translateY(0);
+}
+
+.hero-fx-produtos:hover .hero-figma-size,
+.hero-fx-produtos:focus-visible .hero-figma-size,
+.hero-fx-produtos.is-active .hero-figma-size {
+  transform: translate(-50%, 0);
+}
+
+/* 3. "claros" — optical clarity focus while surrounding words softly dim */
+.hero-fx-claros {
+  z-index: 4;
+}
+
+.hero-fx-claros::before {
+  content: "";
+  position: absolute;
+  inset: -2px -8px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.24), rgba(37, 99, 235, 0.08) 70%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 220ms var(--ease-out), transform 280ms var(--ease-out);
+  pointer-events: none;
+  z-index: -1;
+}
+
+[data-theme="dark"] .hero-fx-claros::before {
+  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.22), rgba(96, 165, 250, 0.14) 70%, transparent 100%);
+}
+
+.hero-fx-claros:hover::before,
+.hero-fx-claros:focus-visible::before,
+.hero-fx-claros.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-title.is-clarity-focus .hero-plain,
+.hero-title.is-clarity-focus .hero-fx:not(.hero-fx-claros) {
+  opacity: 0.3;
+  filter: blur(1.4px);
+}
+
+.hero-title.is-clarity-focus .hero-fx-claros {
+  opacity: 1;
+  filter: none;
+  color: var(--ink);
+}
+
+/* 4. "humanos" — warm highlight + elastic floating heart sticker */
+.hero-fx-humanos {
+  z-index: 5;
+}
+
+.hero-fx-humanos:hover,
+.hero-fx-humanos:focus-visible,
+.hero-fx-humanos.is-active {
+  color: #e11d48;
+}
+
+[data-theme="dark"] .hero-fx-humanos:hover,
+[data-theme="dark"] .hero-fx-humanos:focus-visible,
+[data-theme="dark"] .hero-fx-humanos.is-active {
+  color: #fb7185;
+}
+
+.hero-human-badge {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid rgba(225, 29, 72, 0.18);
+  box-shadow:
+    0 14px 30px -8px rgba(225, 29, 72, 0.26),
+    0 4px 10px -4px rgba(15, 23, 42, 0.1);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center bottom;
+  transform: translate3d(calc(-50% + var(--tip-x, 0px)), 10px, 0) scale(0.72) rotate(-6deg);
+  transition: opacity 160ms ease-out, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 20;
+}
+
+[data-theme="dark"] .hero-human-badge {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: rgba(251, 113, 133, 0.3);
+  box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.55);
+}
+
+.hero-human-heart {
+  color: #e11d48;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .hero-human-heart {
+  color: #fb7185;
+}
+
+.hero-fx-humanos:hover .hero-human-badge,
+.hero-fx-humanos:focus-visible .hero-human-badge,
+.hero-fx-humanos.is-active .hero-human-badge {
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--tip-x, 0px)), 0px, 0) scale(1) rotate(var(--tip-rot, -3deg));
+}
+
+.hero-fx-humanos:hover .hero-human-heart,
+.hero-fx-humanos:focus-visible .hero-human-heart,
+.hero-fx-humanos.is-active .hero-human-heart {
+  animation: heroHeartPulse 950ms ease-in-out infinite;
+}
+
+@keyframes heroHeartPulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.24); }
+  45% { transform: scale(1); }
+  65% { transform: scale(1.16); }
+}
+
+/* 5. "fáceis de usar" — tactile pill surface + mini toggle switch chip */
+.hero-fx-faceis {
+  z-index: 4;
+  transition: color 180ms var(--ease-out), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 240ms var(--ease-out), filter 240ms var(--ease-out);
+}
+
+.hero-fx-faceis::before {
+  content: "";
+  position: absolute;
+  inset: -2px -9px;
+  border-radius: 12px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 180ms var(--ease-out), transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-fx-faceis:hover,
+.hero-fx-faceis:focus-visible,
+.hero-fx-faceis.is-active {
+  transform: translateY(-2px);
+}
+
+.hero-fx-faceis:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.hero-fx-faceis:hover::before,
+.hero-fx-faceis:focus-visible::before,
+.hero-fx-faceis.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+  border-color: var(--accent);
+}
+
+.hero-switch-chip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 8px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.2);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: right bottom;
+  transform: translateY(8px) scale(0.82);
+  transition: opacity 160ms ease-out, transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 20;
+}
+
+.hero-switch-track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  transition: background-color 240ms var(--ease-out) 80ms;
+  flex-shrink: 0;
+}
+
+.hero-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms;
+}
+
+.hero-fx-faceis:hover .hero-switch-chip,
+.hero-fx-faceis:focus-visible .hero-switch-chip,
+.hero-fx-faceis.is-active .hero-switch-chip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hero-fx-faceis:hover .hero-switch-track,
+.hero-fx-faceis:focus-visible .hero-switch-track,
+.hero-fx-faceis.is-active .hero-switch-track {
+  background-color: #16a34a;
+}
+
+.hero-fx-faceis:hover .hero-switch-knob,
+.hero-fx-faceis:focus-visible .hero-switch-knob,
+.hero-fx-faceis.is-active .hero-switch-knob {
+  transform: translateX(12px);
+}
+
+.hero-fx-faceis.is-switch-off .hero-switch-track {
+  background-color: var(--border-strong);
+}
+
+.hero-fx-faceis.is-switch-off .hero-switch-knob {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title.is-clarity-focus .hero-plain,
+  .hero-title.is-clarity-focus .hero-fx:not(.hero-fx-claros) {
+    filter: none;
+  }
+
+  .hero-human-heart {
+    animation: none !important;
+  }
+
+  .hero-sketch-line path,
+  .hero-pen-nib,
+  .hero-figma-box,
+  .hero-human-badge,
+  .hero-switch-chip,
+  .hero-switch-knob,
+  .hero-fx-faceis {
+    transition-duration: 120ms !important;
+  }
 }
 
 .hero-lead {
@@ -1017,55 +1404,110 @@ button {
   text-wrap: balance;
 }
 
-/* Interactive Filter Tabs */
+/* Interactive Segmented Filter Control */
 .filter-bar {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: 2px;
+  padding: 5px;
   background-color: var(--surface-subtle);
-  border-radius: 10px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  flex-wrap: wrap;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.045);
+  flex-wrap: nowrap;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .filter-bar {
+  background-color: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.filter-indicator {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: 999px;
+  background-color: var(--filter-active-bg);
+  box-shadow:
+    0 2px 8px -2px rgba(15, 23, 42, 0.12),
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+[data-theme="dark"] .filter-indicator {
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.filter-bar.has-indicator .filter-indicator {
+  opacity: 1;
+}
+
+.filter-bar.is-indicator-instant .filter-indicator {
+  transition: none;
 }
 
 .filter-btn {
+  position: relative;
+  z-index: 1;
   background: transparent;
   border: none;
-  padding: 8px 16px;
-  min-height: 36px;
+  padding: 9px 18px;
+  min-height: 38px;
   font-size: 0.875rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--ink-secondary);
-  border-radius: 7px;
+  border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-}
-
-.filter-count {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.filter-btn.is-active .filter-count {
-  color: var(--accent);
+  cursor: pointer;
+  transition: color 200ms var(--ease-out), transform 140ms var(--ease-out), background-color 180ms var(--ease-out);
 }
 
 .filter-btn:hover {
   color: var(--ink);
 }
 
+.filter-btn:active {
+  transform: scale(0.97);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .filter-btn.is-active {
-  background-color: var(--filter-active-bg);
   color: var(--ink);
+}
+
+/* Fallback active pill before JS indicator initializes */
+.filter-bar:not(.has-indicator) .filter-btn.is-active {
+  background-color: var(--filter-active-bg);
   box-shadow: var(--filter-active-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-indicator {
+    transition-duration: 0ms;
+  }
 }
 
 /* Cases Bento / 2-Column Editorial Grid */
@@ -2925,13 +3367,20 @@ button {
 
   .filter-bar {
     width: 100%;
-    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .filter-btn {
-    flex: 1 1 auto;
+    flex: 1 0 auto;
     text-align: center;
-    padding: 8px 10px;
+    padding: 8px 13px;
+    min-height: 36px;
     font-size: 0.8125rem;
   }
 
