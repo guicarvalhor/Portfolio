@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap");
 
 :root {
   color-scheme: light;
@@ -54,8 +54,9 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Google Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -202,13 +203,22 @@ video {
   display: block;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-display);
   cursor: pointer;
 }
 
@@ -246,7 +256,7 @@ button {
   will-change: transform;
 }
 
-/* Top Bar — Strict 3-zone contract */
+/* Top Bar: Strict 3-zone contract */
 .site-header {
   position: sticky;
   top: 0;
@@ -352,6 +362,7 @@ button {
 }
 
 .nav-menu li a {
+  font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -457,6 +468,7 @@ button {
   min-height: 40px;
   background-color: var(--cta-bg);
   color: var(--cta-ink);
+  font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--radius-sm);
@@ -617,7 +629,7 @@ button {
   outline-offset: 4px;
 }
 
-/* 1. "Desenho" — live hand-drawn underline stroke + pen nib */
+/* 1. "Desenho": live hand-drawn underline stroke + pen nib */
 .hero-fx-desenho {
   z-index: 2;
 }
@@ -679,7 +691,7 @@ button {
   transform: translate(0, 0) rotate(0deg) scale(1);
 }
 
-/* 2. "produtos digitais" — Figma component selection bounding box */
+/* 2. "produtos digitais": Figma component selection bounding box */
 .hero-fx-produtos {
   z-index: 3;
 }
@@ -777,7 +789,7 @@ button {
   transform: translate(-50%, 0);
 }
 
-/* 3. "claros" — optical clarity focus while surrounding words softly dim */
+/* 3. "claros": optical clarity focus while surrounding words softly dim */
 .hero-fx-claros {
   z-index: 4;
 }
@@ -818,7 +830,7 @@ button {
   color: var(--ink);
 }
 
-/* 4. "humanos" — warm highlight + elastic floating heart sticker */
+/* 4. "humanos": warm highlight + elastic floating heart sticker */
 .hero-fx-humanos {
   z-index: 5;
 }
@@ -900,7 +912,7 @@ button {
   65% { transform: scale(1.16); }
 }
 
-/* 5. "fáceis de usar" — tactile pill surface + mini toggle switch chip */
+/* 5. "fáceis de usar": tactile pill surface + mini toggle switch chip */
 .hero-fx-faceis {
   z-index: 4;
   transition: color 180ms var(--ease-out), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 240ms var(--ease-out), filter 240ms var(--ease-out);
@@ -1060,6 +1072,7 @@ button {
   min-height: 46px;
   background-color: var(--accent-solid);
   color: var(--accent-solid-ink);
+  font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
@@ -1082,6 +1095,7 @@ button {
   background-color: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 500;
   border-radius: var(--radius-sm);
@@ -1131,10 +1145,64 @@ button {
 .hero-portrait-frame {
   position: relative;
   border-radius: var(--radius-lg);
+  overflow: visible;
+  min-height: 440px;
+  cursor: pointer;
+  perspective: 1100px;
+  isolation: isolate;
+}
+
+.hero-portrait-frame:focus-visible {
+  outline: none;
+}
+
+.hero-portrait-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms var(--ease-out);
+}
+
+.hero-portrait-frame.is-pointer-active .hero-portrait-tilt {
+  transition: transform 110ms linear, box-shadow 360ms var(--ease-out);
+}
+
+.hero-portrait-frame:hover .hero-portrait-tilt,
+.hero-portrait-frame:focus-visible .hero-portrait-tilt,
+.hero-portrait-frame.is-inspecting .hero-portrait-tilt {
+  box-shadow: 0 28px 54px -22px rgba(13, 153, 255, 0.28), 0 12px 24px -14px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="dark"] .hero-portrait-frame:hover .hero-portrait-tilt,
+[data-theme="dark"] .hero-portrait-frame:focus-visible .hero-portrait-tilt,
+[data-theme="dark"] .hero-portrait-frame.is-inspecting .hero-portrait-tilt {
+  box-shadow: 0 28px 56px -20px rgba(56, 189, 248, 0.25), 0 16px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+.hero-portrait-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
   overflow: hidden;
   background-color: var(--surface-subtle);
   border: 1px solid var(--border);
-  min-height: 440px;
+  transition: border-color 240ms var(--ease-out);
+}
+
+.hero-portrait-frame:hover .hero-portrait-media,
+.hero-portrait-frame:focus-visible .hero-portrait-media,
+.hero-portrait-frame.is-inspecting .hero-portrait-media {
+  border-color: #0d99ff;
+}
+
+[data-theme="dark"] .hero-portrait-frame:hover .hero-portrait-media,
+[data-theme="dark"] .hero-portrait-frame:focus-visible .hero-portrait-media,
+[data-theme="dark"] .hero-portrait-frame.is-inspecting .hero-portrait-media {
+  border-color: #38bdf8;
 }
 
 .hero-portrait-frame img {
@@ -1145,7 +1213,261 @@ button {
   transform-origin: center center;
   translate: 0 var(--parallax-y, 0px);
   scale: var(--parallax-scale, 1);
-  will-change: translate;
+  transform: scale(1);
+  filter: contrast(1) saturate(1);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms var(--ease-out);
+  will-change: translate, transform;
+}
+
+.hero-portrait-frame:hover img,
+.hero-portrait-frame:focus-visible img,
+.hero-portrait-frame.is-inspecting img {
+  transform: scale(1.045);
+  filter: contrast(1.03) saturate(1.05);
+}
+
+/* Subtle UI 12-column architectural grid overlay inside photo */
+.hero-portrait-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, rgba(13, 153, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 153, 255, 0.1) 1px, transparent 1px);
+  background-size: 25% 100%, 100% 25%;
+  mask-image: radial-gradient(circle at 50% 44%, rgba(0, 0, 0, 0.15) 26%, rgba(0, 0, 0, 0.92) 86%);
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, rgba(0, 0, 0, 0.15) 26%, rgba(0, 0, 0, 0.92) 86%);
+  transition: opacity 320ms var(--ease-out);
+}
+
+.hero-portrait-frame:hover .hero-portrait-grid,
+.hero-portrait-frame:focus-visible .hero-portrait-grid,
+.hero-portrait-frame.is-inspecting .hero-portrait-grid {
+  opacity: 1;
+}
+
+/* Soft cursor-reactive optical sheen */
+.hero-portrait-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 35%),
+    rgba(255, 255, 255, 0.24),
+    rgba(13, 153, 255, 0.08) 42%,
+    transparent 74%
+  );
+  transition: opacity 280ms var(--ease-out);
+}
+
+.hero-portrait-frame:hover .hero-portrait-sheen,
+.hero-portrait-frame:focus-visible .hero-portrait-sheen,
+.hero-portrait-frame.is-inspecting .hero-portrait-sheen {
+  opacity: 1;
+}
+
+/* Figma Component Selection Box & Corner Handles */
+.hero-portrait-figma {
+  position: absolute;
+  inset: -4px;
+  border-radius: calc(var(--radius-lg) + 3px);
+  border: 1.5px solid #0d99ff;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 220ms var(--ease-out), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+}
+
+[data-theme="dark"] .hero-portrait-figma {
+  border-color: #38bdf8;
+}
+
+.hero-portrait-frame:hover .hero-portrait-figma,
+.hero-portrait-frame:focus-visible .hero-portrait-figma,
+.hero-portrait-frame.is-inspecting .hero-portrait-figma {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-portrait-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background-color: #ffffff;
+  border: 1.75px solid #0d99ff;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .hero-portrait-handle {
+  background-color: var(--canvas);
+  border-color: #38bdf8;
+}
+
+.hero-portrait-handle.is-tl { top: -5px; left: -5px; }
+.hero-portrait-handle.is-tr { top: -5px; right: -5px; }
+.hero-portrait-handle.is-bl { bottom: -5px; left: -5px; }
+.hero-portrait-handle.is-br { bottom: -5px; right: -5px; }
+
+.hero-portrait-tag,
+.hero-portrait-size {
+  position: absolute;
+  top: -28px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -6px rgba(13, 153, 255, 0.45);
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 220ms ease;
+}
+
+.hero-portrait-tag {
+  left: 0;
+  background-color: #0d99ff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transform: translateY(6px);
+}
+
+[data-theme="dark"] .hero-portrait-tag {
+  background-color: #0284c7;
+}
+
+.hero-portrait-size {
+  right: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.2);
+  transform: translateY(6px);
+}
+
+.hero-portrait-frame:hover .hero-portrait-tag,
+.hero-portrait-frame:focus-visible .hero-portrait-tag,
+.hero-portrait-frame.is-inspecting .hero-portrait-tag,
+.hero-portrait-frame:hover .hero-portrait-size,
+.hero-portrait-frame:focus-visible .hero-portrait-size,
+.hero-portrait-frame.is-inspecting .hero-portrait-size {
+  transform: translateY(0);
+}
+
+/* Bottom Inspect HUD & Multiplayer UI Cursor */
+.hero-portrait-hud {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hero-portrait-coords {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: rgba(15, 23, 42, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 240ms var(--ease-out), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-portrait-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+}
+
+.hero-portrait-cursor {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  transform: translate(10px, 12px) scale(0.9);
+  transition: opacity 240ms var(--ease-out) 50ms, transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms;
+}
+
+.hero-portrait-cursor svg {
+  width: 15px;
+  height: 15px;
+  color: #0d99ff;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.35));
+  transform: translateY(-7px);
+}
+
+.hero-portrait-cursor-pill {
+  padding: 5px 10px;
+  border-radius: 4px 10px 10px 10px;
+  background-color: #0d99ff;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 18px -6px rgba(13, 153, 255, 0.55);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .hero-portrait-cursor-pill {
+  background-color: #0284c7;
+}
+
+.hero-portrait-frame:hover .hero-portrait-coords,
+.hero-portrait-frame:focus-visible .hero-portrait-coords,
+.hero-portrait-frame.is-inspecting .hero-portrait-coords {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-portrait-frame:hover .hero-portrait-cursor,
+.hero-portrait-frame:focus-visible .hero-portrait-cursor,
+.hero-portrait-frame.is-inspecting .hero-portrait-cursor {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-tilt {
+    transform: none !important;
+  }
+
+  .hero-portrait-frame:hover img,
+  .hero-portrait-frame:focus-visible img,
+  .hero-portrait-frame.is-inspecting img {
+    transform: none;
+  }
+
+  .hero-portrait-figma,
+  .hero-portrait-tag,
+  .hero-portrait-size,
+  .hero-portrait-coords,
+  .hero-portrait-cursor {
+    transition-duration: 120ms !important;
+  }
 }
 
 /* Seamless Horizontal Company Logos Marquee */
@@ -1218,7 +1540,7 @@ button {
   opacity: 1;
 }
 
-/* Fóton WebP is white on transparent — render as crisp dark ink on light canvas */
+/* Fóton WebP is white on transparent: render as crisp dark ink on light canvas */
 .logo-foton {
   height: 24px;
   filter: brightness(0);
@@ -1467,6 +1789,7 @@ button {
   border: none;
   padding: 9px 18px;
   min-height: 38px;
+  font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1915,7 +2238,7 @@ button {
   flex-shrink: 0;
 }
 
-/* Experiências — Editorial 2-Column Rows */
+/* Experiências: Editorial 2-Column Rows */
 .experience-list {
   border-top: 1px solid var(--border);
 }
@@ -2132,7 +2455,7 @@ button {
   font-weight: 500;
 }
 
-/* Comunidades e Iniciativas — 2-Column Interactive Showcase */
+/* Comunidades e Iniciativas: 2-Column Interactive Showcase */
 .community-showcase {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -2584,6 +2907,7 @@ button {
   min-height: 46px;
   background-color: var(--btn-light-bg);
   color: var(--btn-light-ink);
+  font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
@@ -2606,6 +2930,7 @@ button {
   background-color: transparent;
   color: var(--btn-outline-light-ink);
   border: 1px solid var(--btn-outline-light-border);
+  font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 500;
   border-radius: var(--radius-sm);

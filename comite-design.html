@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governança de Design, Comitê Visual e Plugins no Figma | Guilherme Rodrigues</title>
+  <meta name="description" content="Estudo de caso white-label (sob NDA) sobre a criação e liderança de um Comitê Visual de Governança de Design, estruturação de esteira multi-squad e construção de dois plugins de auditoria e correção no Figma." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "dark" || saved === "light" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Analytics 4 & Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01FX4KY50Q"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3VS7KKV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-01FX4KY50Q");
+  </script>
+  <script src="/analytics.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark" aria-label="Guilherme Rodrigues, Início">
+        <span class="brand-part" aria-hidden="true"><span class="brand-initial">G</span><span class="brand-rest"><span>uilherme&nbsp;</span></span></span><span class="brand-part" aria-hidden="true"><span class="brand-initial">R</span><span class="brand-rest"><span>odrigues</span></span></span>
+      </a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
+        </a>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Sistemas · DesignOps &amp; Governança · Versão White-Label (NDA)</span>
+      <h1>Governança de Design, Comitê Visual e Plugins no Figma</h1>
+      <p class="case-hero-subtitle">
+        Como liderei a criação e estruturação de um comitê de qualidade visual em um ecossistema bancário web multi-squad, organizando o time, desenhando a esteira e os artefatos de revisão e construindo dois plugins integrados no Figma (<strong>Validador de DS</strong> e <strong>Corretor 1-Clique</strong>).
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Atuação</span>
+          <span class="meta-value">Sub-líder no time · Liderança do Comitê</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Estrutura do time</span>
+          <span class="meta-value">~25 pessoas · ligação direta com 2 líderes de design</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Escopo</span>
+          <span class="meta-value">Governança, Esteira, Artefatos e Plugins Figma</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Confidencialidade</span>
+          <span class="meta-value">Case público White-Label (NDA)</span>
+        </div>
+      </div>
+
+      <aside class="case-nda-notice" aria-label="Aviso de confidencialidade">
+        <span class="case-nda-icon" aria-hidden="true">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <div class="case-nda-copy">
+          <strong class="case-nda-title">Nota de confidencialidade (NDA)</strong>
+          <p>
+            Para respeitar o acordo de confidencialidade, o nome da instituição, do produto, das ferramentas internas, dos plugins e dos critérios proprietários foram omitidos ou adaptados em versão white-label. As telas dos plugins abaixo são representações fiéis recriadas sem marcas ou tokens proprietários, preservando o funcionamento real da governança e das automações lideradas.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="case-hero-media">
+      <img src="/assets/capas-home/comite-design-capa.png" alt="Capa white-label do estudo de caso sobre Comitê Visual de Governança de Design e plugins de auditoria no Figma" />
+    </div>
+
+    <!-- 01. Contexto & Origem -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">01</span>
+        <h2>Contexto e origem do Comitê</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Garantir que diferentes squads construam uma única experiência</h3>
+        <p>
+          Em plataformas bancárias web de grande escala, diversas squads evoluem jornadas em paralelo, como pagamentos, extratos, acessos, investimentos e serviços administrativos. Sem uma camada clara de governança, cada equipe acaba interpretando o Design System à sua maneira, gerando inconsistências visuais, componentes desconectados da biblioteca oficial e retrabalho no desenvolvimento.
+        </p>
+        <p>
+          Eu integrava um <strong>time de cerca de 25 profissionais</strong> estruturado sob <strong>dois líderes da área de design</strong>. Atuando como <strong>sub-líder</strong> na equipe, com aval e ligação direta com ambos os líderes, assumi a frente para <strong>propor, estruturar e liderar o Comitê Visual</strong> a partir de demandas levantadas em reuniões de governança e qualidade de produto: articulando com lideranças e agentes de negócio, montando o grupo multidisciplinar de referência (UI Designers e Designers da Informação) e desenhando um novo formato de trabalho para o time.
+        </p>
+
+        <div class="gov-diagnostics-grid" aria-label="Desafios de escala mapeados antes do Comitê">
+          <div class="gov-diag-card">
+            <span class="gov-diag-num">Desafio 01</span>
+            <strong class="gov-diag-title">Centralização de demandas</strong>
+            <p class="gov-diag-desc">Com várias squads atuando em paralelo, era preciso unificar a entrada de pedidos em um briefing padrão para facilitar a priorização.</p>
+          </div>
+          <div class="gov-diag-card">
+            <span class="gov-diag-num">Desafio 02</span>
+            <strong class="gov-diag-title">Alinhamento prévio de referências</strong>
+            <p class="gov-diag-desc">Conectar o início das novas jornadas a benchmarks e padrões já homologados antes de avançar para telas finais.</p>
+          </div>
+          <div class="gov-diag-card">
+            <span class="gov-diag-num">Desafio 03</span>
+            <strong class="gov-diag-title">Integração com pesquisa e prazos</strong>
+            <p class="gov-diag-desc">Ampliar o envolvimento antecipado de pesquisa/CX, dar previsibilidade de revisão e visibilidade contínua ao fluxo de entregas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Estruturação e 4 Pilares -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">02</span>
+        <h2>Estruturação do time e pilares de atuação</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Governança preventiva, não apenas fiscalização no final</h3>
+        <p>
+          Um erro comum em comitês de design é atuar apenas como um "portão de bloqueio" na véspera do handoff. Com o respaldo direto dos dois líderes da área e proximidade diária com os cerca de 25 profissionais do time, estruturei a atuação do Comitê em <strong>quatro pilares complementares</strong>, combinados a uma cadência ágil por jornada (<strong>Planning, Alinhamento, Review e Retro</strong>) para dar previsibilidade sem engessar o ritmo das squads.
+        </p>
+      </div>
+    </section>
+
+    <div class="gov-pillars-grid" aria-label="Quatro pilares de atuação do Comitê Visual">
+      <article class="gov-pillar-card" style="--pillar-color: #ea580c;">
+        <span class="gov-pillar-index">Pilar 01 · Qualidade</span>
+        <strong class="gov-pillar-title">Verificar entregas</strong>
+        <p class="gov-pillar-desc">Validar aderência às diretrizes de experiência, hierarquia tipográfica, estados de interação e zero <em>detach</em> do Design System.</p>
+      </article>
+
+      <article class="gov-pillar-card" style="--pillar-color: #16a34a;">
+        <span class="gov-pillar-index">Pilar 02 · Concepção</span>
+        <strong class="gov-pillar-title">Apoiar o início</strong>
+        <p class="gov-pillar-desc">Orientar arquitetura de fluxos, escolha de componentes homologados, sessões rápidas de co-criação e conexões entre jornadas.</p>
+      </article>
+
+      <article class="gov-pillar-card" style="--pillar-color: #2563eb;">
+        <span class="gov-pillar-index">Pilar 03 · Evolução</span>
+        <strong class="gov-pillar-title">Ouvir e priorizar</strong>
+        <p class="gov-pillar-desc">Coletar necessidades reais das squads, filtrar por impacto e recorrência e atuar como ponte oficial junto ao time do Design System.</p>
+      </article>
+
+      <article class="gov-pillar-card" style="--pillar-color: #db2777;">
+        <span class="gov-pillar-index">Pilar 04 · Nivelamento</span>
+        <strong class="gov-pillar-title">Capacitar o time</strong>
+        <p class="gov-pillar-desc">Promover treinamentos gerais de boas práticas e sessões específicas sobre novos componentes e padrões de interface.</p>
+      </article>
+    </div>
+
+    <!-- 03. Esteira Operacional, Canais e Artefatos -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">03</span>
+        <h2>Esteira operacional, canais e artefatos</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Do briefing formal ao parecer de aderência e handoff</h3>
+        <p>
+          Para transformar o discurso de qualidade em rotina executável, desenhei o fluxo ponta a ponta de como o time opera, separando claramente o tratamento de <strong>novas jornadas</strong> e de <strong>jornadas estabelecidas</strong>, além de definir canais claros de entrada: um <strong>quadro único de gestão de demandas</strong> para submissão formal de revisões e um <strong>canal síncrono dedicado</strong> para dúvidas rápidas, ideação e pedidos de apoio.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Stage Operational Flow -->
+    <div class="gov-pipeline-wrap" id="gov-pipeline">
+      <div class="gov-pipeline-head">
+        <div class="wl-prototype-title-group">
+          <span class="wl-prototype-kicker">Fluxo operacional · Interativo</span>
+          <strong class="wl-prototype-heading">Esteira de trabalho do time (6 etapas)</strong>
+        </div>
+        <span class="wl-prototype-hint">Clique em cada etapa para ver o papel do Comitê e os artefatos</span>
+      </div>
+
+      <div class="gov-pipeline-steps" role="tablist" aria-label="Etapas da esteira operacional">
+        <button type="button" class="gov-stage-btn is-active" role="tab" aria-selected="true" data-stage="1">
+          <span class="gov-stage-num">Etapa 01</span>
+          <span class="gov-stage-name">Recebimento &amp; Triagem</span>
+        </button>
+        <button type="button" class="gov-stage-btn" role="tab" aria-selected="false" data-stage="2">
+          <span class="gov-stage-num">Etapa 02</span>
+          <span class="gov-stage-name">Descoberta &amp; Pesquisa</span>
+        </button>
+        <button type="button" class="gov-stage-btn" role="tab" aria-selected="false" data-stage="3">
+          <span class="gov-stage-num">Etapa 03</span>
+          <span class="gov-stage-name">UX, UI &amp; PO</span>
+        </button>
+        <button type="button" class="gov-stage-btn" role="tab" aria-selected="false" data-stage="4">
+          <span class="gov-stage-num">Etapa 04</span>
+          <span class="gov-stage-name">UI &amp; Aderência</span>
+        </button>
+        <button type="button" class="gov-stage-btn" role="tab" aria-selected="false" data-stage="5">
+          <span class="gov-stage-num">Etapa 05</span>
+          <span class="gov-stage-name">Testes</span>
+        </button>
+        <button type="button" class="gov-stage-btn" role="tab" aria-selected="false" data-stage="6">
+          <span class="gov-stage-num">Etapa 06</span>
+          <span class="gov-stage-name">Handoff &amp; Devs</span>
+        </button>
+      </div>
+
+      <div class="gov-stage-detail" role="tabpanel">
+        <div class="gov-stage-detail-copy">
+          <span class="gov-stage-detail-kicker" id="gov-stage-kicker">Etapa 01 · Entrada estruturada</span>
+          <h3 class="gov-stage-detail-title" id="gov-stage-title">Recebimento &amp; Triagem</h3>
+          <p id="gov-stage-desc">
+            Briefing formal, definição de escopo e alinhamento inicial de negócio. Garante que novas jornadas entrem na esteira com contexto claro, prazos acordados e registro organizado no quadro de demandas.
+          </p>
+        </div>
+        <div class="gov-stage-artifacts">
+          <span class="gov-stage-artifacts-title">Entregáveis e governança na etapa</span>
+          <ul id="gov-stage-list">
+            <li>Briefing padronizado de demanda</li>
+            <li>Card estruturado no quadro de gestão</li>
+            <li>Alinhamento de prioridade e janela de entrega</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Operating Tracks + Formal Output -->
+    <div class="gov-tracks-grid" aria-label="Esteiras de atuação do Comitê">
+      <div class="gov-track-card">
+        <span class="gov-track-step">Esteira 01 · Preventiva</span>
+        <strong class="gov-track-title">Ideação ou dúvida rápida</strong>
+        <p class="gov-track-flow">Acionamento pelo canal síncrono no início de uma nova jornada ou diante de dúvidas sobre padrões e escolha de componentes.</p>
+        <span class="gov-track-output">Saída: Auxílio síncrono via chat ou chamada</span>
+      </div>
+
+      <div class="gov-track-card">
+        <span class="gov-track-step">Esteira 02 · Evolutiva</span>
+        <strong class="gov-track-title">Sugestões de componentes</strong>
+        <p class="gov-track-flow">Quando a squad identifica um cenário não coberto pela biblioteca atual e precisa validar se cabe componente novo.</p>
+        <span class="gov-track-output">Saída: Encaminhamento ao Design System ou alternativa oficial</span>
+      </div>
+
+      <div class="gov-track-card">
+        <span class="gov-track-step">Esteira 03 · Conformidade</span>
+        <strong class="gov-track-title">Análise técnica e parecer</strong>
+        <p class="gov-track-flow">Submissão formal no quadro de demandas antes da validação com o PO. O Comitê realiza revisão rigorosa de aderência visual e técnica.</p>
+        <span class="gov-track-output">Saída: Parecer de Aderência formal dentro do SLA acordado</span>
+      </div>
+    </div>
+
+    <!-- 04. Plugins Figma White-Label -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">04</span>
+        <h2>Automação com plugins no Figma</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Fechando o ciclo entre auditar pareceres e corrigir telas no Figma</h3>
+        <p>
+          À medida que a esteira ganhou tração, lidando tanto com jornadas atuais quanto com jornadas legadas que demandavam mais ajustes, percebi dois gargalos claros: gerar pareceres manuais consistentes consumia horas do Comitê, e aplicar dezenas de apontamentos pontuais nas telas era um trabalho repetitivo para os designers das squads.
+        </p>
+        <p>
+          Para resolver as duas pontas do processo, concebi e desenvolvi <strong>dois plugins integrados para Figma</strong> que trabalham em dupla (aqui apresentados em versão white-label): o <strong>Validador de DS</strong> (para o Comitê auditar telas e emitir pareceres estruturados) e o <strong>Corretor 1-Clique</strong> (para o time de design aplicar as correções direto no arquivo).
+        </p>
+      </div>
+    </section>
+
+    <!-- White-Label Plugin Interfaces Side by Side -->
+    <div class="gov-plugins-visual-grid">
+      <article class="gov-plugin-showcase-card">
+        <div class="gov-plugin-showcase-head">
+          <span class="gov-plugin-role">Plugin 01 · Usado pelo Comitê</span>
+          <h3 class="gov-plugin-name">Validador de DS</h3>
+          <p class="gov-plugin-summary">
+            Auditoria automatizada de <strong>+100 critérios de experiência</strong> e saúde do Design System direto no Figma, com suporte opcional a IA, leitura de comentários nativos da página e histórico de rodadas salvas.
+          </p>
+        </div>
+        <div class="gov-plugin-img-stage">
+          <img
+            src="/assets/comite-design/validador-plugin-wl.svg"
+            alt="Representação white-label do plugin Figma Validador de DS v2.0 para auditoria de telas"
+            class="gallery-image"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="gov-plugin-meta-bar">
+          <span><strong>+100 critérios</strong> auditados</span>
+          <span><strong>Saídas:</strong> PDF A4 · Frame no Canvas · Ata</span>
+        </div>
+      </article>
+
+      <article class="gov-plugin-showcase-card">
+        <div class="gov-plugin-showcase-head">
+          <span class="gov-plugin-role">Plugin 02 · Usado pelo Time de Design</span>
+          <h3 class="gov-plugin-name">Corretor 1-Clique</h3>
+          <p class="gov-plugin-summary">
+            Lê os apontamentos gerados no parecer do Validador e permite corrigir telas <strong>em 1 clique</strong>: ajusta rótulos, aplica tooltips, remove camadas ocultas, reconecta componentes detachados e aplica tokens oficiais com <em>Undo</em> seguro.
+          </p>
+        </div>
+        <div class="gov-plugin-img-stage">
+          <img
+            src="/assets/comite-design/corretor-plugin-wl.svg"
+            alt="Representação white-label do plugin Figma Corretor 1-Clique para resolução assistida de apontamentos"
+            class="gallery-image"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="gov-plugin-meta-bar">
+          <span><strong>Correção 1-Clique</strong> + Guiados</span>
+          <span><strong>Sync:</strong> Pronto para revalidação</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- 05. Impacto estratégico e aprendizados -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">05</span>
+        <h2>Impacto estratégico e aprendizados</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Consistência e unidade como motores de qualidade de produto</h3>
+        <p>
+          Liderar a criação do Comitê Visual, alinhar a operação com stakeholders e entregar ferramentas práticas para o dia a dia das squads consolidou uma mudança cultural: governança deixou de ser vista como burocracia e passou a ser percebida como apoio real para entregar mais rápido e com menos retrabalho.
+        </p>
+
+        <div class="gov-impact-grid">
+          <div class="gov-impact-card">
+            <span class="gov-diag-num">01 · Experiência</span>
+            <strong class="gov-diag-title">Menor carga cognitiva</strong>
+            <p class="gov-diag-desc">Padrões visuais e comportamentais unificados tornam a navegação diária mais previsível entre módulos distintos.</p>
+          </div>
+          <div class="gov-impact-card">
+            <span class="gov-diag-num">02 · Credibilidade</span>
+            <strong class="gov-diag-title">Unidade entre squads</strong>
+            <p class="gov-diag-desc">Diferentes equipes passam a entregar uma experiência única, reforçando a confiança do cliente na plataforma.</p>
+          </div>
+          <div class="gov-impact-card">
+            <span class="gov-diag-num">03 · Velocidade</span>
+            <strong class="gov-diag-title">Escala em design e código</strong>
+            <p class="gov-diag-desc">Zero <em>detach</em> e reuso disciplinado de componentes reduzem ajustes no front-end e aceleram novas jornadas.</p>
+          </div>
+          <div class="gov-impact-card">
+            <span class="gov-diag-num">04 · Sustentabilidade</span>
+            <strong class="gov-diag-title">Manutenção simplificada</strong>
+            <p class="gov-diag-desc">Menos débito visual acumulado e uma trilha dedicada para evoluir tanto jornadas legadas quanto entregas atuais.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/central-aprovacoes.html" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Anterior: Central de Aprovações
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/postalis-design-system.html" class="next-project-link">
+          Postalis Design System
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button type="button" class="close-modal" aria-label="Fechar visualização">&times;</button>
+    <img class="modal-content" id="modalImage" alt="" loading="lazy" decoding="async" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UX/UI Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/modal.js"></script>
+  <script>
+    (function () {
+      var STAGES = {
+        "1": {
+          kicker: "Etapa 01 · Entrada estruturada",
+          title: "Recebimento & Triagem",
+          desc: "Briefing formal, definição de escopo e alinhamento inicial de negócio. Garante que novas jornadas entrem na esteira com contexto claro, prazos acordados e registro organizado no quadro de demandas.",
+          artifacts: [
+            "Briefing padronizado de demanda",
+            "Card estruturado no quadro de gestão",
+            "Alinhamento de prioridade e janela de entrega"
+          ]
+        },
+        "2": {
+          kicker: "Etapa 02 · Base para decisão",
+          title: "Descoberta & Pesquisa",
+          desc: "Imersão junto ao time de CX, leitura de dados, consulta a benchmarks de mercado e entendimento aprofundado das dores reais antes de abrir o arquivo no Figma.",
+          artifacts: [
+            "Benchmark consolidado de jornadas",
+            "Mapeamento de dores e hipóteses com CX",
+            "Requisitos de experiência e dependências"
+          ]
+        },
+        "3": {
+          kicker: "Etapa 03 · Apoio preventivo do Comitê",
+          title: "UX, UI & PO",
+          desc: "Ideação, arquitetura de informação e prototipagem da jornada com suporte próximo do Comitê pelo canal síncrono, orientando a escolha de componentes oficiais e as conexões entre jornadas.",
+          artifacts: [
+            "Sessões rápidas de ideação conjunta",
+            "Indicação de componentes e templates homologados",
+            "Alinhamento de fluxo com Product Owner"
+          ]
+        },
+        "4": {
+          kicker: "Etapa 04 · Revisão técnica e plugins Figma",
+          title: "UI & Aderência",
+          desc: "Revisão entre pares e checagem automatizada com o plugin Validador de DS para garantir aderência visual e zero detach do Design System. A squad recebe o Parecer de Aderência e aplica ajustes rapidamente com o Corretor 1-Clique.",
+          artifacts: [
+            "Auditoria automatizada (+100 critérios de experiência)",
+            "Documento formal de Parecer de Aderência (SLA acordado)",
+            "Correção assistida em 1 clique no Figma"
+          ]
+        },
+        "5": {
+          kicker: "Etapa 05 · Evidência com usuários",
+          title: "Testes de Usabilidade",
+          desc: "Validação de usabilidade e percepção de experiência junto a usuários reais. Eventuais achados dos testes retroalimentam diretamente a etapa de UX/UI para ajustes rápidos.",
+          artifacts: [
+            "Roteiro e validação com usuários reais",
+            "Síntese de achados e pontos de fricção",
+            "Ciclo de refinamento orientado a evidências"
+          ]
+        },
+        "6": {
+          kicker: "Etapa 06 · Entrega sustentável",
+          title: "Handoff & Acompanhamento",
+          desc: "Aceite final do PO, passagem técnica estruturada para o time de desenvolvimento com componentes íntegros e acompanhamento em produção para refinamentos contínuos.",
+          artifacts: [
+            "Protótipo final aprovado com componentes oficiais",
+            "Especificação de estados, tokens e comportamentos",
+            "Acompanhamento de QA visual junto aos devs"
+          ]
+        }
+      };
+
+      var stageButtons = document.querySelectorAll("[data-stage]");
+      var stageKicker = document.getElementById("gov-stage-kicker");
+      var stageTitle = document.getElementById("gov-stage-title");
+      var stageDesc = document.getElementById("gov-stage-desc");
+      var stageList = document.getElementById("gov-stage-list");
+
+      stageButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-stage");
+          var data = STAGES[key];
+          if (!data) return;
+
+          stageButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+
+          stageKicker.textContent = data.kicker;
+          stageTitle.textContent = data.title;
+          stageDesc.textContent = data.desc;
+          stageList.innerHTML = data.artifacts
+            .map(function (item) {
+              return "<li>" + item + "</li>";
+            })
+            .join("");
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

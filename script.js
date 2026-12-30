@@ -462,6 +462,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Semantic word-by-word micro-interactions on the hero headline
   initHeroSemanticHover();
 
+  // Interactive Figma Inspect + subtle 3D tilt hover on the hero portrait
+  initHeroPortraitInspect();
+
   // One-click copy email button with immediate feedback
   initCopyEmailButtons();
 });
@@ -1123,6 +1126,79 @@ function initExperienceLogoTooltips() {
   });
 
   document.addEventListener("click", () => closeAll());
+}
+
+function initHeroPortraitInspect() {
+  const frame = document.querySelector(".hero-portrait-frame");
+  if (!frame) return;
+
+  const sizeEl = frame.querySelector("[data-portrait-size]");
+  const coordsEl = frame.querySelector("[data-portrait-coords]");
+
+  const updateSize = () => {
+    if (!sizeEl) return;
+    const rect = frame.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      sizeEl.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+    }
+  };
+
+  updateSize();
+  window.addEventListener("resize", updateSize, { passive: true });
+
+  frame.addEventListener("pointerenter", (event) => {
+    updateSize();
+    if (event.pointerType === "mouse") {
+      frame.classList.add("is-pointer-active");
+    }
+  });
+
+  frame.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = frame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const relX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const relY = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+
+    frame.style.setProperty("--mx", `${(relX * 100).toFixed(1)}%`);
+    frame.style.setProperty("--my", `${(relY * 100).toFixed(1)}%`);
+
+    if (!prefersReducedMotion()) {
+      const tiltY = ((relX - 0.5) * 9).toFixed(2);
+      const tiltX = ((0.5 - relY) * 9).toFixed(2);
+      frame.style.setProperty("--tilt-x", `${tiltX}deg`);
+      frame.style.setProperty("--tilt-y", `${tiltY}deg`);
+    }
+
+    if (coordsEl) {
+      const px = Math.round(relX * rect.width);
+      const py = Math.round(relY * rect.height);
+      coordsEl.textContent = `X ${px} · Y ${py} · R 20px`;
+    }
+  });
+
+  frame.addEventListener("pointerleave", () => {
+    frame.classList.remove("is-pointer-active");
+    frame.style.removeProperty("--tilt-x");
+    frame.style.removeProperty("--tilt-y");
+    frame.style.removeProperty("--mx");
+    frame.style.removeProperty("--my");
+  });
+
+  // Allow tap-to-toggle Inspect mode on touch devices
+  frame.addEventListener("click", (event) => {
+    if (window.matchMedia && window.matchMedia("(hover: hover)").matches) return;
+    event.stopPropagation();
+    updateSize();
+    frame.classList.toggle("is-inspecting");
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!frame.contains(event.target)) {
+      frame.classList.remove("is-inspecting");
+    }
+  });
 }
 
 // Ensure pageshow (bfcache / iframe reload) also starts cleanly at top when no hash is present

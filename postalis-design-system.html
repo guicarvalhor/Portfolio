@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Postalis Design System (Web e Mobile) | Guilherme Rodrigues</title>
+  <meta name="description" content="Estudo de caso sobre a criação em dupla do Design System da Postalis Previdência para sistemas web e mobile, estruturado sobre Material Design 3 com 7 estilos base, 31 componentes e 5 breakpoints responsivos." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "dark" || saved === "light" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Analytics 4 & Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01FX4KY50Q"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3VS7KKV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-01FX4KY50Q");
+  </script>
+  <script src="/analytics.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark" aria-label="Guilherme Rodrigues, Início">
+        <span class="brand-part" aria-hidden="true"><span class="brand-initial">G</span><span class="brand-rest"><span>uilherme&nbsp;</span></span></span><span class="brand-part" aria-hidden="true"><span class="brand-initial">R</span><span class="brand-rest"><span>odrigues</span></span></span>
+      </a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
+        </a>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Sistemas · Design System Web &amp; Mobile · Postalis Previdência</span>
+      <h1>Postalis Design System</h1>
+      <p class="case-hero-subtitle">
+        Criação em dupla de um Design System completo voltado para os sistemas web e aplicativos mobile da Postalis Previdência. Estruturado a partir do Material Design 3 e personalizado para a identidade da marca, o sistema reúne sistema de cores completo, 7 estilos base, 31+ componentes modulares com slots, 5 breakpoints responsivos e handoff estruturado para o time de desenvolvimento.
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Atuação</span>
+          <span class="meta-value">Designer UX/UI Sênior · Coautoria em dupla</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Plataformas</span>
+          <span class="meta-value">Sistemas Web &amp; Aplicativos Mobile</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Escopo entregue</span>
+          <span class="meta-value">Cores, 7 estilos, 31+ componentes e Handoff Dev</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Publicação parceira</span>
+          <span class="meta-value">
+            <a href="https://www.behance.net/gallery/254285271/Postalis-Design-System?tracking_source=search_projects|POSTALIS&l=8" target="_blank" rel="noopener noreferrer" class="pds-hero-link">
+              Ver case no Behance ↗
+            </a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-hero-media">
+      <img src="/assets/capas-home/postalis-ds-capa.png" alt="Capa oficial do Postalis Design System para sistemas Web e Mobile" class="gallery-image" decoding="async" />
+    </div>
+
+    <div class="gov-pillars-grid" aria-label="Números e pilares do Postalis Design System">
+      <div class="gov-pillar-card" style="--pillar-color: #0a46a8;">
+        <span class="gov-pillar-index">01 · Fundamentos</span>
+        <strong class="gov-pillar-title">Cores e 7 estilos</strong>
+        <p class="gov-pillar-desc">Paleta institucional, escala tonal M3, Avatares, Elevação, Ícones, Layouts, Tipografia e Utilities.</p>
+      </div>
+      <div class="gov-pillar-card" style="--pillar-color: #f4be00;">
+        <span class="gov-pillar-index">02 · Biblioteca</span>
+        <strong class="gov-pillar-title">31+ componentes</strong>
+        <p class="gov-pillar-desc">Catálogo completo de navegação, formulários, seletores, ações, modais, cards, carrosséis e extensões.</p>
+      </div>
+      <div class="gov-pillar-card" style="--pillar-color: #179c43;">
+        <span class="gov-pillar-index">03 · Responsividade</span>
+        <strong class="gov-pillar-title">5 breakpoints</strong>
+        <p class="gov-pillar-desc">Classes de tela do Compacto (0 a 599dp) ao Extra-largo (1600+dp) cobrindo celular, tablet e desktop.</p>
+      </div>
+      <div class="gov-pillar-card" style="--pillar-color: #0f172a;">
+        <span class="gov-pillar-index">04 · Engenharia</span>
+        <strong class="gov-pillar-title">Handoff para Devs</strong>
+        <p class="gov-pillar-desc">Passagem final completa de todos os itens, tokens, estados e regras para o time de desenvolvimento.</p>
+      </div>
+    </div>
+
+    <!-- 01. Contexto e desafio -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">01</span>
+        <h2>Contexto e desafio</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Durante minha atuação na Postalis Previdência, os produtos digitais destinados aos participantes e às operações internas precisavam evoluir para uma linguagem única que funcionasse com fluidez tanto em <strong>sistemas web complexos</strong> quanto em <strong>experiências mobile</strong>. Sem uma biblioteca compartilhada, novas telas exigiam retrabalho recorrente de especificação e geravam divergências visuais entre jornadas.
+        </p>
+        <p>
+          Para resolver esse cenário com rapidez e rigor técnico, formamos uma <strong>dupla dedicada de designers (eu e mais um UI Designer)</strong> responsável por estruturar o <strong>Postalis Design System</strong> do zero no Figma. Optamos por adotar a arquitetura do <strong>Material Design 3</strong> como alicerce funcional, traduzindo e adaptando integralmente cores, elevação, estados, tipografia, iconografia e templates canônicos para a identidade institucional da Postalis.
+        </p>
+
+        <div class="gov-diagnostics-grid">
+          <div class="gov-diag-card">
+            <span class="gov-diag-num">Desafio 01</span>
+            <strong class="gov-diag-title">Ecossistema Web e Mobile</strong>
+            <p class="gov-diag-desc">Criar componentes capazes de operar tanto em portais densos de desktop quanto em fluxos rápidos no celular sem perder coerência.</p>
+          </div>
+          <div class="gov-diag-card">
+            <span class="gov-diag-num">Desafio 02</span>
+            <strong class="gov-diag-title">Acessibilidade e clareza</strong>
+            <p class="gov-diag-desc">Atender um público amplo de participantes de previdência exige contraste legível, estados inequívocos e alvos de toque confortáveis.</p>
+          </div>
+          <div class="gov-diag-card">
+            <span class="gov-diag-num">Desafio 03</span>
+            <strong class="gov-diag-title">Escala sem detach</strong>
+            <p class="gov-diag-desc">Projetar blocos de construção e slots componíveis no Figma para que os times montem telas novas sem quebrar instâncias oficiais.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Princípios, marca e fundamentos -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">02</span>
+        <h2>Princípios, marca e fundamentos</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          A documentação de abertura estabelece três pilares norteadores para toda decisão visual e interativa do sistema, acompanhados pelo índice navegável de <strong>7 estilos</strong> e <strong>31 componentes</strong>. A paleta parte do azul institucional da Postalis (<code>#0A46A8</code>) como cor primária de ação, apoiada pelo amarelo dourado (<code>#F4BE00</code>) para destaques e seleções e pelo verde (<code>#179C43</code>) na composição da marca.
+        </p>
+
+        <div class="pds-principles-grid">
+          <div class="pds-principle-card" style="--pds-accent: #0a46a8;">
+            <span class="pds-principle-tag">Princípio 01</span>
+            <strong class="pds-principle-title">Pessoal</strong>
+            <p class="pds-principle-desc">Escolhas consistentes de cor, forma e superfície trazem proximidade e clareza, criando uma experiência coesa e humana no dia a dia do participante.</p>
+          </div>
+          <div class="pds-principle-card" style="--pds-accent: #f4be00;">
+            <span class="pds-principle-tag">Princípio 02</span>
+            <strong class="pds-principle-title">Espirituoso</strong>
+            <p class="pds-principle-desc">Microinterações, state layers e transições claras animam ações cotidianas e dão resposta imediata a cada toque, foco ou seleção.</p>
+          </div>
+          <div class="pds-principle-card" style="--pds-accent: #179c43;">
+            <span class="pds-principle-tag">Princípio 03</span>
+            <strong class="pds-principle-title">Inesperado</strong>
+            <p class="pds-principle-desc">Estrutura flexível pensada para ecossistemas emergentes e múltiplos formatos de tela, pronta para evoluir sem engessar os produtos.</p>
+          </div>
+        </div>
+
+        <div class="pds-color-showcase" aria-label="Sistema de cores Postalis Design System">
+          <div class="pds-color-head">
+            <div class="pds-color-head-copy">
+              <span class="pds-playground-kicker">Fundação 01 · Sistema de Cores (M3)</span>
+              <strong class="pds-playground-title">Paleta institucional, escala tonal e papéis semânticos</strong>
+            </div>
+            <span class="pds-color-copy-status" id="pds-color-copy-status" role="status" aria-live="polite">Clique em qualquer cor para copiar o HEX</span>
+          </div>
+
+          <div class="pds-color-body">
+            <!-- 3 Institutional Brand Pillars -->
+            <div class="pds-brand-colors-grid">
+              <button type="button" class="pds-color-hero-card" data-copy-hex="#0A46A8" aria-label="Copiar Azul Postalis #0A46A8">
+                <div class="pds-color-hero-swatch" style="background-color: #0a46a8; color: #ffffff;">
+                  <div class="pds-color-swatch-top">
+                    <span>primary / 40</span>
+                    <span>AAA · 8.6:1</span>
+                  </div>
+                  <span class="pds-color-swatch-sample">#0A46A8</span>
+                </div>
+                <div class="pds-color-hero-meta">
+                  <span class="pds-color-hero-role">Cor Primária · Ações e Navegação</span>
+                  <strong class="pds-color-hero-name">Azul Postalis</strong>
+                  <span class="pds-color-hero-usage">Botões principais, links, estados selecionados, checkboxes, avatares e indicadores ativos.</span>
+                </div>
+              </button>
+
+              <button type="button" class="pds-color-hero-card" data-copy-hex="#F4BE00" aria-label="Copiar Amarelo Dourado #F4BE00">
+                <div class="pds-color-hero-swatch" style="background-color: #f4be00; color: #2b2100;">
+                  <div class="pds-color-swatch-top">
+                    <span>accent / brand</span>
+                    <span>AA+ · 11.4:1</span>
+                  </div>
+                  <span class="pds-color-swatch-sample">#F4BE00</span>
+                </div>
+                <div class="pds-color-hero-meta">
+                  <span class="pds-color-hero-role">Destaque Institucional · Acentos</span>
+                  <strong class="pds-color-hero-name">Amarelo Dourado</strong>
+                  <span class="pds-color-hero-usage">Destaques editoriais, alertas de atenção, elementos de marca e detalhes de identidade visual.</span>
+                </div>
+              </button>
+
+              <button type="button" class="pds-color-hero-card" data-copy-hex="#179C43" aria-label="Copiar Verde Marca #179C43">
+                <div class="pds-color-hero-swatch" style="background-color: #179c43; color: #ffffff;">
+                  <div class="pds-color-swatch-top">
+                    <span>tertiary / success</span>
+                    <span>AA · 4.6:1</span>
+                  </div>
+                  <span class="pds-color-swatch-sample">#179C43</span>
+                </div>
+                <div class="pds-color-hero-meta">
+                  <span class="pds-color-hero-role">Institucional &amp; Feedback Positivo</span>
+                  <strong class="pds-color-hero-name">Verde Postalis</strong>
+                  <span class="pds-color-hero-usage">Composição da marca, switches ativos, confirmações de sucesso e indicadores positivos.</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- 10-step Primary Tonal Ramp -->
+            <div class="pds-color-subblock">
+              <div class="pds-color-subhead">
+                <span class="pds-color-sublabel">Escala tonal da cor primária (State Layers e Superfícies)</span>
+                <span class="pds-color-subhint">Usada em hover, foco, pressionado, tonal buttons e containers</span>
+              </div>
+              <div class="pds-tonal-ramp" role="group" aria-label="Escala tonal do Azul Postalis">
+                <button type="button" class="pds-ramp-step" data-copy-hex="#041B42" style="background-color: #041b42; color: #ffffff;">
+                  <span class="pds-ramp-tone">10</span>
+                  <span class="pds-ramp-hex">#041B42</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#072D6E" style="background-color: #072d6e; color: #ffffff;">
+                  <span class="pds-ramp-tone">20</span>
+                  <span class="pds-ramp-hex">#072D6E</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#08398A" style="background-color: #08398a; color: #ffffff;">
+                  <span class="pds-ramp-tone">30</span>
+                  <span class="pds-ramp-hex">#08398A</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#0A46A8" style="background-color: #0a46a8; color: #ffffff;">
+                  <span class="pds-ramp-tone">40 ★</span>
+                  <span class="pds-ramp-hex">#0A46A8</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#2C60BD" style="background-color: #2c60bd; color: #ffffff;">
+                  <span class="pds-ramp-tone">50</span>
+                  <span class="pds-ramp-hex">#2C60BD</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#5B7FC4" style="background-color: #5b7fc4; color: #ffffff;">
+                  <span class="pds-ramp-tone">60</span>
+                  <span class="pds-ramp-hex">#5B7FC4</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#BACCEB" style="background-color: #bacceb; color: #041b42;">
+                  <span class="pds-ramp-tone">80</span>
+                  <span class="pds-ramp-hex">#BACCEB</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#DCE6F8" style="background-color: #dce6f8; color: #041b42;">
+                  <span class="pds-ramp-tone">90</span>
+                  <span class="pds-ramp-hex">#DCE6F8</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#EEF3FC" style="background-color: #eef3fc; color: #041b42;">
+                  <span class="pds-ramp-tone">95</span>
+                  <span class="pds-ramp-hex">#EEF3FC</span>
+                </button>
+                <button type="button" class="pds-ramp-step" data-copy-hex="#F8FAFF" style="background-color: #f8faff; color: #041b42;">
+                  <span class="pds-ramp-tone">99</span>
+                  <span class="pds-ramp-hex">#F8FAFF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Semantic & Neutral Tokens -->
+            <div class="pds-color-subblock">
+              <div class="pds-color-subhead">
+                <span class="pds-color-sublabel">Tokens semânticos, superfícies e neutros</span>
+                <span class="pds-color-subhint">Base de contraste para textos, bordas e validação</span>
+              </div>
+              <div class="pds-semantic-grid">
+                <button type="button" class="pds-sem-swatch" data-copy-hex="#DC2626">
+                  <span class="pds-sem-dot" style="background-color: #dc2626;"></span>
+                  <span class="pds-sem-info">
+                    <span class="pds-sem-name">Erro / Alerta</span>
+                    <span class="pds-sem-hex">#DC2626</span>
+                  </span>
+                </button>
+                <button type="button" class="pds-sem-swatch" data-copy-hex="#FEE2E2">
+                  <span class="pds-sem-dot" style="background-color: #fee2e2;"></span>
+                  <span class="pds-sem-info">
+                    <span class="pds-sem-name">Erro Container</span>
+                    <span class="pds-sem-hex">#FEE2E2</span>
+                  </span>
+                </button>
+                <button type="button" class="pds-sem-swatch" data-copy-hex="#0F172A">
+                  <span class="pds-sem-dot" style="background-color: #0f172a;"></span>
+                  <span class="pds-sem-info">
+                    <span class="pds-sem-name">On Surface</span>
+                    <span class="pds-sem-hex">#0F172A</span>
+                  </span>
+                </button>
+                <button type="button" class="pds-sem-swatch" data-copy-hex="#64748B">
+                  <span class="pds-sem-dot" style="background-color: #64748b;"></span>
+                  <span class="pds-sem-info">
+                    <span class="pds-sem-name">On Variant</span>
+                    <span class="pds-sem-hex">#64748B</span>
+                  </span>
+                </button>
+                <button type="button" class="pds-sem-swatch" data-copy-hex="#CBD5E1">
+                  <span class="pds-sem-dot" style="background-color: #cbd5e1;"></span>
+                  <span class="pds-sem-info">
+                    <span class="pds-sem-name">Outline</span>
+                    <span class="pds-sem-hex">#CBD5E1</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pds-boards-grid">
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Prancha 01 · Índice</span>
+              <span class="pds-board-title">Mapa de Estilos e Componentes</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/index-ds.png" alt="Capa e índice do Postalis Design System listando os 3 princípios, 7 estilos e 31 componentes" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Sumário completo no Figma com navegação direta para os 7 estilos e 31 componentes.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Prancha 02 · Identidade</span>
+              <span class="pds-board-title">Aplicações da Marca Postalis</span>
+            </div>
+            <div class="pds-board-stage is-brand-checker">
+              <img src="/assets/postalis-ds/marca-logos.png" alt="Variações da marca Postalis Previdência em versões horizontal, vertical, selo circular e fundos claros e escuros" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Versões horizontal, vertical, símbolo isolado e selo circular em aplicações positiva e negativa.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Prancha 03 · Estilo</span>
+              <span class="pds-board-title">Biblioteca de Ícones (13 categorias)</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/icones.png" alt="Prancha de ícones do Postalis Design System organizados em 13 categorias funcionais" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Ações, Alertas, Conteúdo, Arquivos, Setas, Shields, Pessoas, Notificação, Comunicação, Toggle, Editor, Navegação e Sociais.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Prancha 04 · Estilo</span>
+              <span class="pds-board-title">Avatares e Monogramas A até Z</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/avatares.png" alt="Prancha de avatares do Postalis Design System com ícones, seleção e monogramas de A até Z" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Component set pronto no Figma com ícone genérico, estado selecionado e todas as iniciais de A a Z.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Playground interativo -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">03</span>
+        <h2>Playground interativo</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Abaixo você pode explorar ao vivo três pilares centrais especificados no Postalis Design System: a <strong>matriz de botões</strong> com suas 5 variantes e estados, os <strong>checkboxes</strong> com camadas de estado e validação de erro, e o comportamento dos <strong>5 breakpoints responsivos</strong> entre celular, tablet e desktop.
+        </p>
+
+        <div class="pds-playground" aria-label="Playground interativo do Postalis Design System">
+          <div class="pds-playground-head">
+            <div class="pds-playground-title-wrap">
+              <span class="pds-playground-kicker">Sandbox interativo · Postalis DS</span>
+              <strong class="pds-playground-title">Teste variantes, estados e responsividade</strong>
+            </div>
+            <div class="pds-tabs" role="tablist" aria-label="Módulos do playground">
+              <button type="button" class="pds-tab-btn is-active" role="tab" aria-selected="true" data-pds-tab="buttons">Botões</button>
+              <button type="button" class="pds-tab-btn" role="tab" aria-selected="false" data-pds-tab="checkboxes">Checkboxes</button>
+              <button type="button" class="pds-tab-btn" role="tab" aria-selected="false" data-pds-tab="breakpoints">Breakpoints</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: BUTTONS -->
+          <div class="pds-playground-panel" id="pds-panel-buttons" role="tabpanel">
+            <div class="pds-controls-bar">
+              <div class="pds-control-group">
+                <span class="pds-control-label">Estado:</span>
+                <button type="button" class="pds-chip-btn is-active" data-btn-state="default">Padrão</button>
+                <button type="button" class="pds-chip-btn" data-btn-state="hover">Hover</button>
+                <button type="button" class="pds-chip-btn" data-btn-state="focus">Foco</button>
+                <button type="button" class="pds-chip-btn" data-btn-state="pressed">Pressionado</button>
+                <button type="button" class="pds-chip-btn" data-btn-state="disabled">Desabilitado</button>
+              </div>
+              <div class="pds-control-group">
+                <span class="pds-control-label">Layout:</span>
+                <button type="button" class="pds-chip-btn is-active" data-btn-icon="with">Com ícone</button>
+                <button type="button" class="pds-chip-btn" data-btn-icon="without">Somente texto</button>
+              </div>
+            </div>
+
+            <div class="pds-btn-specimen-grid">
+              <div class="pds-btn-specimen-card">
+                <span class="pds-btn-specimen-name">Preenchidos</span>
+                <button type="button" class="pds-m3-btn is-filled" data-pds-sample="filled">
+                  <i class="fa-regular fa-circle-user pds-btn-ico" aria-hidden="true"></i>
+                  <span>Label</span>
+                </button>
+              </div>
+              <div class="pds-btn-specimen-card">
+                <span class="pds-btn-specimen-name">Linha</span>
+                <button type="button" class="pds-m3-btn is-outlined" data-pds-sample="outlined">
+                  <i class="fa-regular fa-circle-user pds-btn-ico" aria-hidden="true"></i>
+                  <span>Label</span>
+                </button>
+              </div>
+              <div class="pds-btn-specimen-card">
+                <span class="pds-btn-specimen-name">Textuais</span>
+                <button type="button" class="pds-m3-btn is-text" data-pds-sample="text">
+                  <i class="fa-regular fa-circle-user pds-btn-ico" aria-hidden="true"></i>
+                  <span>Label</span>
+                </button>
+              </div>
+              <div class="pds-btn-specimen-card">
+                <span class="pds-btn-specimen-name">Elevação</span>
+                <button type="button" class="pds-m3-btn is-elevated" data-pds-sample="elevated">
+                  <i class="fa-regular fa-circle-user pds-btn-ico" aria-hidden="true"></i>
+                  <span>Label</span>
+                </button>
+              </div>
+              <div class="pds-btn-specimen-card">
+                <span class="pds-btn-specimen-name">Tonal</span>
+                <button type="button" class="pds-m3-btn is-tonal" data-pds-sample="tonal">
+                  <i class="fa-regular fa-circle-user pds-btn-ico" aria-hidden="true"></i>
+                  <span>Label</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pds-token-readout">
+              <span id="pds-btn-readout">Estado: Padrão · Layout: Com ícone · Primária #0A46A8 · Raio 999px (pill)</span>
+              <span>Altura 40px · Contraste AA/AAA</span>
+            </div>
+          </div>
+
+          <!-- TAB 2: CHECKBOXES -->
+          <div class="pds-playground-panel" id="pds-panel-checkboxes" role="tabpanel" hidden>
+            <div class="pds-controls-bar">
+              <div class="pds-control-group">
+                <span class="pds-control-label">Variação semântica:</span>
+                <button type="button" class="pds-chip-btn is-active" data-check-mode="default">Padrão (#0A46A8)</button>
+                <button type="button" class="pds-chip-btn" data-check-mode="error">Erro de validação (#DC2626)</button>
+              </div>
+              <div class="pds-control-group">
+                <button type="button" class="pds-chip-btn" id="pds-check-disable-toggle">Simular desabilitado</button>
+              </div>
+            </div>
+
+            <div class="pds-check-grid">
+              <button type="button" class="pds-check-card" data-check-card="0" data-check-state="checked">
+                <span class="pds-check-halo">
+                  <span class="pds-check-box" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                </span>
+                <span class="pds-check-meta">
+                  <span class="pds-check-label">Plano BD Ativo</span>
+                  <span class="pds-check-sub" data-check-status>Marcado · clique para alternar</span>
+                </span>
+              </button>
+
+              <button type="button" class="pds-check-card" data-check-card="1" data-check-state="indeterminate">
+                <span class="pds-check-halo">
+                  <span class="pds-check-box" aria-hidden="true"><i class="fa-solid fa-minus"></i></span>
+                </span>
+                <span class="pds-check-meta">
+                  <span class="pds-check-label">Seleção parcial de documentos</span>
+                  <span class="pds-check-sub" data-check-status>Indeterminado · clique para alternar</span>
+                </span>
+              </button>
+
+              <button type="button" class="pds-check-card" data-check-card="2" data-check-state="unchecked">
+                <span class="pds-check-halo">
+                  <span class="pds-check-box" aria-hidden="true"></span>
+                </span>
+                <span class="pds-check-meta">
+                  <span class="pds-check-label">Receber extrato por e-mail</span>
+                  <span class="pds-check-sub" data-check-status>Desmarcado · clique para alternar</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="pds-token-readout">
+              <span id="pds-check-readout">State layer circular: 40×40px · Caixa: 20×20px · Modo: Padrão</span>
+              <span>Clique nos cards para alternar Checked / Indeterminate / Unchecked</span>
+            </div>
+          </div>
+
+          <!-- TAB 3: BREAKPOINTS -->
+          <div class="pds-playground-panel" id="pds-panel-breakpoints" role="tabpanel" hidden>
+            <div class="pds-controls-bar">
+              <div class="pds-control-group">
+                <span class="pds-control-label">Window Size Class:</span>
+                <button type="button" class="pds-chip-btn is-active" data-bp-key="compacto">Compacto (0-599dp)</button>
+                <button type="button" class="pds-chip-btn" data-bp-key="medio">Médio (600-839dp)</button>
+                <button type="button" class="pds-chip-btn" data-bp-key="expandido">Expandido (840-1199dp)</button>
+                <button type="button" class="pds-chip-btn" data-bp-key="largo">Largo (1200-1599dp)</button>
+                <button type="button" class="pds-chip-btn" data-bp-key="extralargo">Extra-largo (1600+dp)</button>
+              </div>
+            </div>
+
+            <div class="pds-bp-grid">
+              <div class="pds-bp-canvas">
+                <div class="pds-bp-frame" id="pds-bp-frame" style="width: 44%;">
+                  <div class="pds-bp-frame-body" id="pds-bp-frame-body"></div>
+                  <div class="pds-bp-bottom-bar" id="pds-bp-bottom-bar">
+                    <span class="pds-bp-nav-dot is-active"></span>
+                    <span class="pds-bp-nav-dot"></span>
+                    <span class="pds-bp-nav-dot"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pds-bp-specs">
+                <strong class="pds-bp-spec-title" id="pds-bp-title">Compacto (0 a 599dp)</strong>
+                <ul class="pds-bp-spec-list">
+                  <li>
+                    <span class="pds-bp-spec-key">Dispositivo alvo</span>
+                    <span class="pds-bp-spec-val" id="pds-bp-device">Smartphones em retrato</span>
+                  </li>
+                  <li>
+                    <span class="pds-bp-spec-key">Grid de colunas</span>
+                    <span class="pds-bp-spec-val" id="pds-bp-cols-val">4 colunas · margem 16dp</span>
+                  </li>
+                  <li>
+                    <span class="pds-bp-spec-key">Navegação</span>
+                    <span class="pds-bp-spec-val" id="pds-bp-nav">Bottom Navigation Bar</span>
+                  </li>
+                  <li>
+                    <span class="pds-bp-spec-key">Estrutura de painéis</span>
+                    <span class="pds-bp-spec-val" id="pds-bp-panes">1 painel principal</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Biblioteca de componentes, catálogo completo e slots -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">04</span>
+        <h2>Catálogo completo de itens e componentes</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          O Design System entregue aos desenvolvedores vai muito além das quatro pranchas visuais em destaque mais abaixo: ele cobre <strong>todos os 7 estilos fundamentais e 31 componentes principais</strong> da arquitetura Material Design 3 adaptada à Postalis, além de blocos de construção, slots componíveis e variações de estados pensadas para a rotina real dos times de Web e Mobile.
+        </p>
+
+        <!-- Interactive Full Catalog of All 38 Documented Items -->
+        <div class="pds-catalog" aria-label="Catálogo completo de estilos e componentes do Postalis Design System">
+          <div class="pds-catalog-head">
+            <div class="pds-playground-title-wrap">
+              <span class="pds-playground-kicker">Inventário entregue no Figma · Web &amp; Mobile</span>
+              <strong class="pds-playground-title">38 módulos principais (7 estilos + 31 componentes) e extensões</strong>
+            </div>
+            <span class="pds-catalog-count" id="pds-catalog-count">Exibindo 38 de 38 itens</span>
+          </div>
+
+          <div class="pds-catalog-filters" role="tablist" aria-label="Filtrar itens do Design System por categoria">
+            <button type="button" class="pds-catalog-filter-btn is-active" role="tab" aria-selected="true" data-catalog-filter="all">Todos (38)</button>
+            <button type="button" class="pds-catalog-filter-btn" role="tab" aria-selected="false" data-catalog-filter="estilos">Estilos Base (7)</button>
+            <button type="button" class="pds-catalog-filter-btn" role="tab" aria-selected="false" data-catalog-filter="acoes">Ações &amp; Seleção (8)</button>
+            <button type="button" class="pds-catalog-filter-btn" role="tab" aria-selected="false" data-catalog-filter="navegacao">Navegação (6)</button>
+            <button type="button" class="pds-catalog-filter-btn" role="tab" aria-selected="false" data-catalog-filter="entradas">Entradas &amp; Filtros (5)</button>
+            <button type="button" class="pds-catalog-filter-btn" role="tab" aria-selected="false" data-catalog-filter="superficies">Superfícies &amp; Feedback (12)</button>
+          </div>
+
+          <div class="pds-catalog-grid" id="pds-catalog-grid">
+            <!-- Estilos Base (7) -->
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Color</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">Paleta institucional, escala tonal primária, papéis semânticos e contraste AA/AAA.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Tipografia</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">Escala completa Display, Headline, Title, Body e Label calibrada para leitura web e mobile.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Elevação</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">Níveis de profundidade, sombras e tonal elevation aplicados a cards, modais e menus.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Ícones</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">Biblioteca vetorial estruturada em 13 categorias funcionais em grid padronizado.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Avatares</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">Component set com ícone padrão, estado selecionado e monogramas de A até Z.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Layouts</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">5 classes de breakpoint (Compacto ao Extra-largo) e templates canônicos responsivos.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="estilos">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Utilities</strong>
+                <span class="pds-catalog-item-cat">Estilo Base</span>
+              </div>
+              <span class="pds-catalog-item-desc">State layers, raios de borda, espaçadores e utilitários de composição no Figma.</span>
+            </div>
+
+            <!-- Ações & Seleção (8) -->
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Buttons</strong>
+                <span class="pds-catalog-item-cat">Ações</span>
+              </div>
+              <span class="pds-catalog-item-desc">5 variantes (Preenchido, Linha, Textual, Elevação e Tonal) em 5 estados com e sem ícone.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Floating action buttons (FAB)</strong>
+                <span class="pds-catalog-item-cat">Ações</span>
+              </div>
+              <span class="pds-catalog-item-desc">Ações primárias flutuantes em tamanhos padrão, pequeno, grande e estendido.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Icon buttons</strong>
+                <span class="pds-catalog-item-cat">Ações</span>
+              </div>
+              <span class="pds-catalog-item-desc">Botões iconográficos padrão, preenchidos, tonais e com alternância de estado.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Segmented buttons: outlined</strong>
+                <span class="pds-catalog-item-cat">Seleção</span>
+              </div>
+              <span class="pds-catalog-item-desc">Alternadores segmentados para seleção única ou múltipla em filtros e visualizações.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Checkboxes</strong>
+                <span class="pds-catalog-item-cat">Seleção</span>
+              </div>
+              <span class="pds-catalog-item-desc">Estados marcado, indeterminado e desmarcado com state layers e fluxo de erro.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Radio buttons</strong>
+                <span class="pds-catalog-item-cat">Seleção</span>
+              </div>
+              <span class="pds-catalog-item-desc">Seleção exclusiva com alvo de toque de 40px, foco acessível e estado desabilitado.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Switch</strong>
+                <span class="pds-catalog-item-cat">Seleção</span>
+              </div>
+              <span class="pds-catalog-item-desc">Interruptores de preferência com suporte a ícone interno e estados ativo/inativo.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="acoes">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Chips</strong>
+                <span class="pds-catalog-item-cat">Seleção</span>
+              </div>
+              <span class="pds-catalog-item-desc">Assist, Filter, Input e Suggestion chips para filtragem dinâmica e tags acionáveis.</span>
+            </div>
+
+            <!-- Navegação (6) -->
+            <div class="pds-catalog-item" data-catalog-cat="navegacao">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Top app bars</strong>
+                <span class="pds-catalog-item-cat">Navegação</span>
+              </div>
+              <span class="pds-catalog-item-desc">Cabeçalhos fixos e colapsáveis com título, botão de retorno e ações contextuais.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="navegacao">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Bottom app bars</strong>
+                <span class="pds-catalog-item-cat">Navegação</span>
+              </div>
+              <span class="pds-catalog-item-desc">Barras inferiores de ação para mobile com encaixe integrado para FAB.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="navegacao">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Navigation bars</strong>
+                <span class="pds-catalog-item-cat">Navegação</span>
+              </div>
+              <span class="pds-catalog-item-desc">Navegação principal inferior para smartphones (3 a 5 destinos) com badges.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="navegacao">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Navigation rail</strong>
+                <span class="pds-catalog-item-cat">Navegação</span>
+              </div>
+              <span class="pds-catalog-item-desc">Trilho lateral compacto para tablets e web em telas médias e expandidas.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="navegacao">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Navigation drawer</strong>
+                <span class="pds-catalog-item-cat">Navegação</span>
+              </div>
+              <span class="pds-catalog-item-desc">Menu lateral modal ou permanente para sistemas web com múltiplos módulos.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="navegacao">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Tabs</strong>
+                <span class="pds-catalog-item-cat">Navegação</span>
+              </div>
+              <span class="pds-catalog-item-desc">Abas primárias e secundárias (fixas ou roláveis) para organizar visões paralelas.</span>
+            </div>
+
+            <!-- Entradas & Filtros (5) -->
+            <div class="pds-catalog-item" data-catalog-cat="entradas">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Text fields</strong>
+                <span class="pds-catalog-item-cat">Entradas</span>
+              </div>
+              <span class="pds-catalog-item-desc">Campos preenchidos e com contorno, texto de apoio, ícones, contador e validação de erro.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="entradas">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Search</strong>
+                <span class="pds-catalog-item-cat">Entradas</span>
+              </div>
+              <span class="pds-catalog-item-desc">Barra de busca e visão expandida de resultados e sugestões recentes.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="entradas">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Date picker</strong>
+                <span class="pds-catalog-item-cat">Entradas</span>
+              </div>
+              <span class="pds-catalog-item-desc">Seletores de data única, intervalo e entrada manual para extratos e agendamentos.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="entradas">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Time picker</strong>
+                <span class="pds-catalog-item-cat">Entradas</span>
+              </div>
+              <span class="pds-catalog-item-desc">Seletor de horário em mostrador e input numérico adaptado para mobile e web.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="entradas">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Sliders</strong>
+                <span class="pds-catalog-item-cat">Entradas</span>
+              </div>
+              <span class="pds-catalog-item-desc">Controles deslizantes contínuos e discretos para simulações financeiras e previdenciárias.</span>
+            </div>
+
+            <!-- Superfícies & Feedback (12) -->
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Cards</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">Verticais e horizontais com 15 blocos de elevação e Building Blocks com slots no Figma.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Carousel</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">5 formatos responsivos (Hero, Center-aligned, Multi-browse, Uncontained e Full screen).</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Lists</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">Itens de 1, 2 e 3 linhas com avatar, ícone, metadados e controles à direita.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Dialogs</strong>
+                <span class="pds-catalog-item-cat">Feedback</span>
+              </div>
+              <span class="pds-catalog-item-desc">Modais básicos e tela cheia para confirmações críticas, termos e avisos.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Bottom sheets</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">Folhas inferiores padrão e modais para filtros e ações secundárias no mobile.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Side Sheets</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">Painéis laterais auxiliares para consulta de detalhes e formulários rápidos na web.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Menus</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">Listas suspensas contextuais com atalhos, ícones, divisores e submenus.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Snackbars</strong>
+                <span class="pds-catalog-item-cat">Feedback</span>
+              </div>
+              <span class="pds-catalog-item-desc">Notificações breves de confirmação ou erro com botão de ação desfazer/fechar.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Progress indicators</strong>
+                <span class="pds-catalog-item-cat">Feedback</span>
+              </div>
+              <span class="pds-catalog-item-desc">Indicadores lineares e circulares determinados e indeterminados para carregamentos.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Badges</strong>
+                <span class="pds-catalog-item-cat">Feedback</span>
+              </div>
+              <span class="pds-catalog-item-desc">Marcadores compactos e numéricos para sinalizar pendências e notificações.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Tooltips</strong>
+                <span class="pds-catalog-item-cat">Feedback</span>
+              </div>
+              <span class="pds-catalog-item-desc">Dicas simples e ricas (com título e ação) para esclarecer ícones e campos complexos.</span>
+            </div>
+            <div class="pds-catalog-item" data-catalog-cat="superficies">
+              <div class="pds-catalog-item-top">
+                <strong class="pds-catalog-item-name">Dividers</strong>
+                <span class="pds-catalog-item-cat">Superfícies</span>
+              </div>
+              <span class="pds-catalog-item-desc">Separadores full-bleed, inset e verticais para estruturar listas e seções densas.</span>
+            </div>
+          </div>
+
+          <div class="pds-catalog-foot">
+            <span>Além desses 38 módulos base, o arquivo inclui building blocks internos, variantes de estado, slots e templates canônicos prontos para expansão contínua pelos squads.</span>
+            <span class="pds-zoom-hint">Recorte visual abaixo</span>
+          </div>
+        </div>
+
+        <p>
+          Abaixo está um <strong>recorte de 4 pranchas da documentação</strong> que exemplificam o nível de detalhamento aplicado a toda a biblioteca: propriedades nomeadas de forma previsível, matrizes completas de estados e <strong>Blocos de Construção com Slots</strong> para montar telas sem nunca precisar desanexar componentes mestres.
+        </p>
+
+        <div class="pds-boards-grid">
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Componente · Ações</span>
+              <span class="pds-board-title">Buttons (5 variantes × 5 estados)</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/buttons.png" alt="Prancha de botões do Postalis Design System com variantes Preenchidos, Linha, Textuais, Elevação e Tonal" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Preenchidos, Linha, Textuais, Botão com elevação e Tonal buttons em versões com e sem ícone.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Componente · Seleção</span>
+              <span class="pds-board-title">Checkboxes e State Layers</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/checkboxes.png" alt="Prancha de checkboxes do Postalis Design System com estados padrão, desabilitado, hover, foco, pressionado e erro" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Estados marcado, indeterminado e desmarcado replicados para fluxo padrão e alertas de validação.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Componente · Superfícies</span>
+              <span class="pds-board-title">Cards, Blocos de Construção e Slots</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/cards.png" alt="Prancha de cards do Postalis Design System com variantes vertical, horizontal, 15 blocos de elevação e slots no Figma" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Cards verticais e horizontais acompanhados de 15 níveis de superfície e arquitetura Building Blocks com slots.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Componente · Conteúdo</span>
+              <span class="pds-board-title">Carousel (Mobile &amp; Tablet)</span>
+            </div>
+            <div class="pds-board-stage">
+              <img src="/assets/postalis-ds/carousel.png" alt="Prancha de carrosséis responsivos do Postalis Design System para Mobile e Tablet" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Especificação lado a lado para Mobile e Tablet nos formatos Hero, Center-aligned, Multi-browse, Uncontained e Full screen.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Responsividade Web & Mobile -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">05</span>
+        <h2>Responsividade Web e Mobile</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Como o Design System precisava atender simultaneamente portais web corporativos e aplicativos mobile, documentamos não apenas componentes isolados, mas também as <strong>regras de grid por breakpoint</strong> e um conjunto de <strong>templates canônicos de layout</strong>. Isso permite que designers e desenvolvedores visualizem exatamente como uma mesma jornada transita da barra inferior no celular para a <em>Navigation Rail</em> no navegador desktop.
+        </p>
+
+        <div class="pds-boards-grid is-single">
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Responsividade · Grids</span>
+              <span class="pds-board-title">Layout Breakpoints (Compacto ao Extra-largo)</span>
+            </div>
+            <div class="pds-board-stage is-wide">
+              <img src="/assets/postalis-ds/breakpoints.png" alt="Prancha de Layout Breakpoints do Postalis Design System cobrindo Compacto, Médio, Expandido, Largo e Extra-largo" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>Definição de colunas, margens e proporções de painéis para 5 faixas de resolução responsiva.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <figure class="pds-board-card">
+            <div class="pds-board-head">
+              <span class="pds-board-kicker">Templates Canônicos · Web &amp; Mobile</span>
+              <span class="pds-board-title">Exemplos de Layouts Aplicados</span>
+            </div>
+            <div class="pds-board-stage is-wide">
+              <img src="/assets/postalis-ds/exemplos-layouts.png" alt="Prancha de exemplos de layouts do Postalis Design System comparando 7 telas Mobile e 7 equivalentes Web" class="gallery-image" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="pds-board-foot">
+              <span>7 jornadas mobile espelhadas em 7 layouts web com Navigation Rail, listas, feeds, mensagens e telas de detalhe.</span>
+              <span class="pds-zoom-hint">Clique para ampliar</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Handoff para desenvolvimento, cocriação e publicação -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">06</span>
+        <h2>Handoff para Devs, cocriação e publicação</h2>
+      </div>
+      <div class="case-section-body">
+        <p>
+          Construir um Design System dessa extensão em apenas duas pessoas (eu e mais um UI Designer) exigiu disciplina desde a concepção até a <strong>entrega final para o time de desenvolvimento</strong>. Não paramos na documentação visual: organizamos todo o acervo de cores, estilos, 31+ componentes, variantes e telas de referência para que os desenvolvedores pudessem transformar cada item em código reutilizável com clareza e autonomia.
+        </p>
+
+        <div class="pds-handoff-grid" aria-label="Entregáveis do handoff para desenvolvimento">
+          <div class="pds-handoff-card">
+            <span class="pds-handoff-kicker">Entrega 01 · Tokens &amp; Cores</span>
+            <strong class="pds-handoff-title">Escalas de cor e estilos mapeados</strong>
+            <p class="pds-handoff-desc">Cores institucionais, rampa tonal, papéis semânticos, tipografia, ícones e elevações estruturados com nomenclatura pronta para variáveis CSS e temas mobile.</p>
+          </div>
+          <div class="pds-handoff-card">
+            <span class="pds-handoff-kicker">Entrega 02 · Biblioteca de Itens</span>
+            <strong class="pds-handoff-title">31+ componentes prontos para inspeção</strong>
+            <p class="pds-handoff-desc">Todos os itens entregues com matriz de estados (default, hover, focus, pressed, disabled e erro), anatomia de espaçamentos e propriedades padronizadas no Figma.</p>
+          </div>
+          <div class="pds-handoff-card">
+            <span class="pds-handoff-kicker">Entrega 03 · Responsividade</span>
+            <strong class="pds-handoff-title">Grids, breakpoints e templates canônicos</strong>
+            <p class="pds-handoff-desc">Regras objetivas de adaptação entre os 5 breakpoints e 7 pares de telas Mobile/Web para orientar a transição de navegação e painéis no front-end.</p>
+          </div>
+          <div class="pds-handoff-card">
+            <span class="pds-handoff-kicker">Entrega 04 · Passagem Técnica</span>
+            <strong class="pds-handoff-title">Alinhamento direto com os desenvolvedores</strong>
+            <p class="pds-handoff-desc">Sessões de repasse de todos os itens com engenharia para esclarecer interações, acessibilidade, casos de borda e ordem de componentização no código.</p>
+          </div>
+        </div>
+
+        <ul class="case-list">
+          <li>Divisão estruturada em dupla entre sistema de cores, estilos base, componentes de formulário, navegação e templates responsivos</li>
+          <li>Revisão cruzada em cada componente para garantir nomenclatura consistente, contraste acessível e zero ambiguidade no handoff</li>
+          <li>Passagem completa dos itens aos desenvolvedores como base única para acelerar novas entregas web e mobile da Postalis Previdência</li>
+          <li>Apresentação visual do projeto publicada no portfólio do meu parceiro de UI Design no Behance</li>
+        </ul>
+
+        <div class="case-embed-wrap" style="margin-top: 24px;">
+          <div class="case-embed-caption">
+            <span>Behance · Postalis Design System (Coautoria em dupla)</span>
+            <a href="https://www.behance.net/gallery/254285271/Postalis-Design-System?tracking_source=search_projects|POSTALIS&l=8" target="_blank" rel="noopener noreferrer">
+              Abrir no Behance ↗
+            </a>
+          </div>
+          <iframe
+            src="https://www.behance.net/embed/project/254285271?ilo0=1"
+            height="580"
+            allowfullscreen
+            loading="lazy"
+            allow="clipboard-write"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Apresentação do projeto Postalis Design System no Behance"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/comite-design.html" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Anterior: Comitê Visual &amp; Plugins Figma
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/uxbrasilia.html" class="next-project-link">
+          Site UX Brasília
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button type="button" class="close-modal" aria-label="Fechar visualização">&times;</button>
+    <img class="modal-content" id="modalImage" alt="" loading="lazy" decoding="async" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UX/UI Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/modal.js"></script>
+  <script>
+    (function () {
+      // 1. Playground Tabs
+      var tabBtns = document.querySelectorAll("[data-pds-tab]");
+      var panels = {
+        buttons: document.getElementById("pds-panel-buttons"),
+        checkboxes: document.getElementById("pds-panel-checkboxes"),
+        breakpoints: document.getElementById("pds-panel-breakpoints")
+      };
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-pds-tab");
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (panels[key]) {
+              panels[key].hidden = key !== target;
+            }
+          });
+        });
+      });
+
+      // 2. Buttons State & Icon Sandbox
+      var currentBtnState = "default";
+      var currentBtnIcon = "with";
+      var sampleButtons = document.querySelectorAll("[data-pds-sample]");
+      var btnReadout = document.getElementById("pds-btn-readout");
+      var stateLabels = {
+        default: "Padrão",
+        hover: "Hover",
+        focus: "Foco",
+        pressed: "Pressionado",
+        disabled: "Desabilitado"
+      };
+
+      function updateButtonSamples() {
+        sampleButtons.forEach(function (el) {
+          el.classList.remove("st-hover", "st-focus", "st-pressed", "st-disabled", "no-icon");
+          if (currentBtnState !== "default") {
+            el.classList.add("st-" + currentBtnState);
+          }
+          if (currentBtnIcon === "without") {
+            el.classList.add("no-icon");
+          }
+          el.disabled = currentBtnState === "disabled";
+        });
+        if (btnReadout) {
+          btnReadout.textContent =
+            "Estado: " +
+            stateLabels[currentBtnState] +
+            " · Layout: " +
+            (currentBtnIcon === "with" ? "Com ícone" : "Somente texto") +
+            " · Primária #0A46A8 · Raio 999px (pill)";
+        }
+      }
+
+      document.querySelectorAll("[data-btn-state]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentBtnState = btn.getAttribute("data-btn-state");
+          document.querySelectorAll("[data-btn-state]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          updateButtonSamples();
+        });
+      });
+
+      document.querySelectorAll("[data-btn-icon]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentBtnIcon = btn.getAttribute("data-btn-icon");
+          document.querySelectorAll("[data-btn-icon]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          updateButtonSamples();
+        });
+      });
+
+      // 3. Checkboxes Interactive Sandbox
+      var checkMode = "default";
+      var checkDisabled = false;
+      var checkCards = document.querySelectorAll("[data-check-card]");
+      var checkReadout = document.getElementById("pds-check-readout");
+      var disableToggleBtn = document.getElementById("pds-check-disable-toggle");
+      var checkCycle = ["checked", "indeterminate", "unchecked"];
+      var checkTextMap = {
+        checked: "Marcado · clique para alternar",
+        indeterminate: "Indeterminado · clique para alternar",
+        unchecked: "Desmarcado · clique para alternar"
+      };
+
+      function renderCheckCard(card) {
+        var st = card.getAttribute("data-check-state");
+        var box = card.querySelector(".pds-check-box");
+        var statusEl = card.querySelector("[data-check-status]");
+        card.classList.toggle("is-error", checkMode === "error");
+        card.classList.toggle("is-disabled", checkDisabled);
+        if (box) {
+          if (st === "checked") {
+            box.innerHTML = '<i class="fa-solid fa-check"></i>';
+          } else if (st === "indeterminate") {
+            box.innerHTML = '<i class="fa-solid fa-minus"></i>';
+          } else {
+            box.innerHTML = "";
+          }
+        }
+        if (statusEl) {
+          statusEl.textContent = checkDisabled ? "Desabilitado" : checkTextMap[st];
+        }
+      }
+
+      function renderAllChecks() {
+        checkCards.forEach(renderCheckCard);
+        if (checkReadout) {
+          checkReadout.textContent =
+            "State layer circular: 40×40px · Caixa: 20×20px · Modo: " +
+            (checkDisabled ? "Desabilitado" : checkMode === "error" ? "Erro (#DC2626)" : "Padrão (#0A46A8)");
+        }
+      }
+
+      checkCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          if (checkDisabled) return;
+          var cur = card.getAttribute("data-check-state");
+          var next = checkCycle[(checkCycle.indexOf(cur) + 1) % checkCycle.length];
+          card.setAttribute("data-check-state", next);
+          renderCheckCard(card);
+        });
+      });
+
+      document.querySelectorAll("[data-check-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          checkMode = btn.getAttribute("data-check-mode");
+          document.querySelectorAll("[data-check-mode]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          renderAllChecks();
+        });
+      });
+
+      if (disableToggleBtn) {
+        disableToggleBtn.addEventListener("click", function () {
+          checkDisabled = !checkDisabled;
+          disableToggleBtn.classList.toggle("is-active", checkDisabled);
+          renderAllChecks();
+        });
+      }
+
+      // 4. Breakpoints Interactive Explorer
+      var BREAKPOINTS = {
+        compacto: {
+          title: "Compacto (0 a 599dp)",
+          width: "44%",
+          cols: 4,
+          navType: "bottom",
+          device: "Smartphones em retrato",
+          colsText: "4 colunas · margem 16dp",
+          navText: "Bottom Navigation Bar",
+          panes: "1 painel principal"
+        },
+        medio: {
+          title: "Médio (600 a 839dp)",
+          width: "62%",
+          cols: 8,
+          navType: "rail",
+          device: "Tablets retrato e dobráveis",
+          colsText: "8 colunas · margem 24dp",
+          navText: "Navigation Rail lateral",
+          panes: "1 painel amplo ou feed em grade"
+        },
+        expandido: {
+          title: "Expandido (840 a 1199dp)",
+          width: "78%",
+          cols: 12,
+          navType: "rail",
+          device: "Tablets paisagem e notebooks",
+          colsText: "12 colunas · margem 24dp",
+          navText: "Navigation Rail + Top Bar",
+          panes: "2 painéis (Lista e Detalhe)"
+        },
+        largo: {
+          title: "Largo (1200 a 1599dp)",
+          width: "90%",
+          cols: 12,
+          navType: "drawer",
+          device: "Desktop padrão corporativo",
+          colsText: "12 colunas · margem 32dp",
+          navText: "Navigation Drawer fixa",
+          panes: "2 painéis com painel auxiliar"
+        },
+        extralargo: {
+          title: "Extra-largo (1600+dp)",
+          width: "100%",
+          cols: 12,
+          navType: "drawer",
+          device: "Monitores widescreen",
+          colsText: "12 colunas · container centralizado",
+          navText: "Navigation Drawer expandida",
+          panes: "Múltiplos painéis e dashboards"
+        }
+      };
+
+      var bpFrame = document.getElementById("pds-bp-frame");
+      var bpBody = document.getElementById("pds-bp-frame-body");
+      var bpBottom = document.getElementById("pds-bp-bottom-bar");
+      var bpTitle = document.getElementById("pds-bp-title");
+      var bpDevice = document.getElementById("pds-bp-device");
+      var bpColsVal = document.getElementById("pds-bp-cols-val");
+      var bpNav = document.getElementById("pds-bp-nav");
+      var bpPanes = document.getElementById("pds-bp-panes");
+
+      function renderBreakpoint(key) {
+        var cfg = BREAKPOINTS[key];
+        if (!cfg || !bpFrame || !bpBody) return;
+
+        bpFrame.style.width = cfg.width;
+        bpTitle.textContent = cfg.title;
+        bpDevice.textContent = cfg.device;
+        bpColsVal.textContent = cfg.colsText;
+        bpNav.textContent = cfg.navText;
+        bpPanes.textContent = cfg.panes;
+
+        var navHtml = "";
+        if (cfg.navType === "rail") {
+          navHtml =
+            '<div class="pds-bp-nav-rail">' +
+            '<span class="pds-bp-nav-dot is-active"></span>' +
+            '<span class="pds-bp-nav-dot"></span>' +
+            '<span class="pds-bp-nav-dot"></span>' +
+            "</div>";
+        } else if (cfg.navType === "drawer") {
+          navHtml =
+            '<div class="pds-bp-nav-drawer">' +
+            '<span class="pds-bp-nav-bar-item is-active"></span>' +
+            '<span class="pds-bp-nav-bar-item"></span>' +
+            '<span class="pds-bp-nav-bar-item"></span>' +
+            '<span class="pds-bp-nav-bar-item"></span>' +
+            "</div>";
+        }
+
+        var colsHtml = '<div class="pds-bp-cols" style="grid-template-columns: repeat(' + cfg.cols + ', 1fr);">';
+        for (var i = 0; i < cfg.cols; i++) {
+          colsHtml += '<div class="pds-bp-col"></div>';
+        }
+        colsHtml += "</div>";
+
+        bpBody.innerHTML = navHtml + colsHtml;
+        if (bpBottom) {
+          bpBottom.style.display = cfg.navType === "bottom" ? "flex" : "none";
+        }
+      }
+
+      document.querySelectorAll("[data-bp-key]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-bp-key");
+          document.querySelectorAll("[data-bp-key]").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          renderBreakpoint(key);
+        });
+      });
+
+      renderBreakpoint("compacto");
+
+      // 5. Color System Click-to-Copy
+      var copyStatusEl = document.getElementById("pds-color-copy-status");
+      var copyTimer = null;
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-hex]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var hex = btn.getAttribute("data-copy-hex");
+          if (!hex) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(hex).catch(function () {
+              fallbackCopy(hex);
+            });
+          } else {
+            fallbackCopy(hex);
+          }
+          if (copyStatusEl) {
+            copyStatusEl.textContent = "Copiado " + hex + " ✓";
+            copyStatusEl.classList.add("is-copied");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyStatusEl.textContent = "Clique em qualquer cor para copiar o HEX";
+              copyStatusEl.classList.remove("is-copied");
+            }, 2200);
+          }
+        });
+      });
+
+      // 6. Full Design System Catalog Category Filter
+      var catalogFilterBtns = document.querySelectorAll("[data-catalog-filter]");
+      var catalogItems = document.querySelectorAll("[data-catalog-cat]");
+      var catalogCountEl = document.getElementById("pds-catalog-count");
+      var totalCatalogItems = catalogItems.length;
+
+      catalogFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var filter = btn.getAttribute("data-catalog-filter");
+          catalogFilterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          var visible = 0;
+          catalogItems.forEach(function (item) {
+            var show = filter === "all" || item.getAttribute("data-catalog-cat") === filter;
+            item.hidden = !show;
+            if (show) visible += 1;
+          });
+          if (catalogCountEl) {
+            catalogCountEl.textContent = "Exibindo " + visible + " de " + totalCatalogItems + " itens";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

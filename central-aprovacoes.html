@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Aprovações Financeiras · Plataforma Corporativa | Guilherme Rodrigues</title>
+  <meta name="description" content="Estudo de caso white-label (sob NDA) sobre a criação de uma Central de Aprovações Financeiras para plataforma bancária corporativa: discovery, prototipação com IA, Design System e handoff." />
+  <link rel="shortcut icon" href="/assets/logo.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "dark" || saved === "light" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Analytics 4 & Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01FX4KY50Q"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3VS7KKV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-01FX4KY50Q");
+  </script>
+  <script src="/analytics.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-mark" aria-label="Guilherme Rodrigues, Início">
+        <span class="brand-part" aria-hidden="true"><span class="brand-initial">G</span><span class="brand-rest"><span>uilherme&nbsp;</span></span></span><span class="brand-part" aria-hidden="true"><span class="brand-initial">R</span><span class="brand-rest"><span>odrigues</span></span></span>
+      </a>
+
+      <ul class="nav-menu" id="primary-nav">
+        <li class="close-menu">
+          <button type="button" class="close-menu-btn" onclick="closeMenu()" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="/index.html">Início</a></li>
+        <li class="active"><a href="/index.html#work">Projetos</a></li>
+        <li><a href="/index.html#sobre">Sobre</a></li>
+        <li><a href="/index.html#experiencias">Experiências</a></li>
+        <li><a href="/index.html#contact">Contato</a></li>
+        <li class="mobile-only-cta">
+          <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Baixar Currículo
+          </a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="/assets/curriculo/Guilherme-Carvalho-Rodrigues-cv.pdf" target="_blank" rel="noopener noreferrer" class="header-cta">
+          Baixar Currículo
+        </a>
+
+        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container case-main">
+    <a href="/index.html#work" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Voltar para projetos
+    </a>
+
+    <section class="case-hero">
+      <span class="case-hero-kicker">Sistemas · Plataforma Bancária Corporativa · Versão White-Label (NDA)</span>
+      <h1>Central de Aprovações Financeiras</h1>
+      <p class="case-hero-subtitle">
+        Concepção e evolução de um hub unificado de pendências financeiras e solicitações administrativas para empresas com múltiplas contas e regras de alçada, da descoberta com usuários à entrega em alta fidelidade com Design System.
+      </p>
+
+      <div class="case-meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Atuação</span>
+          <span class="meta-value">Designer UX/UI · Sub-líder no time</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Estrutura do time</span>
+          <span class="meta-value">~25 pessoas · ligação direta com 2 líderes de design</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Plataforma</span>
+          <span class="meta-value">Portal Financeiro Corporativo (Web)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Confidencialidade</span>
+          <span class="meta-value">Case público White-Label (NDA)</span>
+        </div>
+      </div>
+
+      <aside class="case-nda-notice" aria-label="Aviso de confidencialidade">
+        <span class="case-nda-icon" aria-hidden="true">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <div class="case-nda-copy">
+          <strong class="case-nda-title">Nota de confidencialidade (NDA)</strong>
+          <p>
+            Em respeito ao acordo de confidencialidade, o nome da instituição, do produto, da funcionalidade original, taxonomias internas e telas reais foram omitidos ou adaptados. Os esquemas e protótipos interativos abaixo são modelos conceituais <strong>white-label</strong> com dados fictícios, criados para ilustrar a linha de raciocínio em arquitetura de informação, fluxos de alçada e tomada de decisão em interface.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="case-hero-media">
+      <img src="/assets/capas-home/central-aprovacoes-capa.png" alt="Capa white-label do estudo de caso Central de Aprovações Financeiras" />
+    </div>
+
+    <div class="case-process-strip" aria-label="Etapas do processo de design">
+      <div class="process-step-card">
+        <span class="process-step-index">01 · Descoberta</span>
+        <strong class="process-step-title">Stakeholders e usuários</strong>
+        <p class="process-step-desc">Mapeamento de regras de alçada, jornadas de autorização e gargalos da rotina financeira corporativa.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-index">02 · Média fidelidade</span>
+        <strong class="process-step-title">Prototipação com IA</strong>
+        <p class="process-step-desc">Exploração ágil de layouts e fluxos alternativos para validar arquitetura antes do detalhamento visual.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-index">03 · Alta fidelidade</span>
+        <strong class="process-step-title">Design System</strong>
+        <p class="process-step-desc">Construção dos fluxos finais aplicando componentes, tokens, estados e padrões de acessibilidade.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-index">04 · Entrega</span>
+        <strong class="process-step-title">Aprovação e Handoff</strong>
+        <p class="process-step-desc">Rodadas de validação com negócio, especificação de casos de borda e passagem estruturada para devs.</p>
+      </div>
+    </div>
+
+    <!-- 01. Contexto e desafio -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">01</span>
+        <h2>Contexto e desafio</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Centralizar decisões críticas sem perder o controle operacional</h3>
+        <p>
+          No dia a dia de empresas de médio e grande porte, o portal financeiro corporativo não é operado por uma única pessoa: analistas preparam pagamentos, transferências e solicitações administrativas, enquanto gestores e diretores precisam revisar e autorizar cada pendência dentro de janelas curtas de vencimento.
+        </p>
+        <p>
+          A iniciativa da <strong>Central de Aprovações</strong> nasceu para reunir em um ponto único o controle dessas pendências, contemplando tanto <strong>pagamentos e repasses</strong> (transferências, boletos e lotes) quanto <strong>solicitações administrativas</strong> (procurações, ajustes de limite, cadastros e permissões de acesso).
+        </p>
+        <ul class="case-list">
+          <li>Múltiplas contas e filiais geridas por um mesmo aprovador</li>
+          <li>Regras de alçada conjunta com múltiplos assinantes e prazos</li>
+          <li>Necessidade de aprovar em lote com visão clara do valor total</li>
+          <li>Separar pagamentos de aprovações administrativas</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02. Descoberta -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">02</span>
+        <h2>Descoberta com stakeholders e usuários</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Entendendo a rotina real de quem prepara e de quem aprova</h3>
+        <p>
+          Atuando como <strong>sub-líder</strong> dentro de uma equipe de <strong>cerca de 25 pessoas</strong>, com aval e ligação direta com os <strong>dois líderes da área de design</strong>, conduzi rodadas de alinhamento com stakeholders de negócio, produto e tecnologia, combinadas à escuta de usuários que operam contas corporativas diariamente. Essa posição facilitou a articulação entre frentes e acelerou o mapeamento de retrabalhos, atrasos em autorizações e pontos de insegurança na conferência de dados.
+        </p>
+
+        <div class="case-accordion">
+          <details open>
+            <summary>Dor #1: Troca constante de conta para encontrar pendências</summary>
+            <div class="details-body">
+              <p>
+                Aprovadores responsáveis por matriz e filiais precisavam alternar de conta manualmente para verificar se havia pagamentos aguardando assinatura, o que aumentava o risco de vencimentos passarem sem visibilidade.
+              </p>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Dor #2: Falta de clareza sobre quem já aprovou e qual é o prazo</summary>
+            <div class="details-body">
+              <p>
+                Em políticas de dupla ou tripla assinatura, era difícil saber rapidamente em que etapa a pendência estava, quem já havia autorizado e até que horário a operação precisava ser concluída.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Dor #3: Quebra de contexto ao conferir detalhes e emitir comprovantes</summary>
+            <div class="details-body">
+              <p>
+                Abrir uma nova página para conferir cada item fazia o usuário perder a seleção em lote e a posição na tabela. Além disso, baixar comprovantes para contabilidade exigia passos repetitivos quando era preciso consolidar ou separar PDFs.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Média fidelidade com IA e pivô de arquitetura -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">03</span>
+        <h2>Prototipação de média fidelidade com IA</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Validando hipóteses de arquitetura antes do investimento visual</h3>
+        <p>
+          Com os aprendizados da descoberta em mãos, utilizei ferramentas de Inteligência Artificial integradas ao fluxo de design para acelerar a criação de wireframes de média fidelidade e testar rapidamente diferentes estruturas de navegação com os stakeholders.
+        </p>
+        <p>
+          Esse ritmo permitiu uma virada arquitetural importante ainda na fase exploratória: saímos de uma visão centrada em <strong>uma conta por vez com cards de resumo no topo</strong> para uma estrutura orientada a <strong>grupos expansíveis por conta/filial</strong>, somada à barra flutuante de aprovação em lote e a um painel lateral contextual.
+        </p>
+      </div>
+    </section>
+
+    <div class="wireframe-compare-grid" aria-label="Evolução da arquitetura de informação nos wireframes">
+      <div class="wireframe-board">
+        <div class="wireframe-board-head">
+          <span class="wireframe-board-title">Exploração inicial (Média fidelidade)</span>
+          <span class="wireframe-board-tag">Hipótese A · Descartada</span>
+        </div>
+        <div class="wireframe-canvas">
+          <div class="wf-row">
+            <div class="wf-box">
+              <span class="wf-label">Conta ativa</span>
+              <span class="wf-val">Dropdown "Trocar de conta"</span>
+            </div>
+          </div>
+          <div class="wf-row">
+            <div class="wf-box">
+              <span class="wf-label">Aguardam você</span>
+              <span class="wf-val">18</span>
+            </div>
+            <div class="wf-box">
+              <span class="wf-label">Em andamento</span>
+              <span class="wf-val">12</span>
+            </div>
+            <div class="wf-box">
+              <span class="wf-label">Próx. vencimento</span>
+              <span class="wf-val">04</span>
+            </div>
+          </div>
+          <div class="wf-line-group">
+            <div class="wf-skeleton-row">
+              <span>Tabela única sem distinção de filial</span>
+              <span>Ação individual</span>
+            </div>
+            <div class="wf-skeleton-row">
+              <span>Sem somatório consolidado de seleção</span>
+              <span>Troca de contexto</span>
+            </div>
+          </div>
+        </div>
+        <div class="wireframe-board-foot">
+          Embora familiar, o modelo de conta única + cards de resumo ocupava muito espaço acima da dobra e obrigava gestores multi-CNPJ a alternar de conta repetidas vezes.
+        </div>
+      </div>
+
+      <div class="wireframe-board">
+        <div class="wireframe-board-head">
+          <span class="wireframe-board-title">Arquitetura evoluída (Validada)</span>
+          <span class="wireframe-board-tag is-validated">Hipótese B · Aprovada</span>
+        </div>
+        <div class="wireframe-canvas">
+          <div class="wf-row">
+            <div class="wf-box is-accent">
+              <span class="wf-label">Abas de categoria</span>
+              <span class="wf-val">Pagamentos / Solicitações</span>
+            </div>
+            <div class="wf-box is-solid">
+              <span class="wf-label">Estado</span>
+              <span class="wf-val">Pendentes / Histórico</span>
+            </div>
+          </div>
+          <div class="wf-line-group">
+            <div class="wf-skeleton-row">
+              <span>Acordeão: Matriz · Subtotal + seleção</span>
+              <span>Alçada 1/3 · Drawer</span>
+            </div>
+            <div class="wf-skeleton-row">
+              <span>Acordeão: Filial Sul · Subtotal + seleção</span>
+              <span>Alçada 2/3 · Drawer</span>
+            </div>
+          </div>
+          <div class="wf-float-bar">
+            <span>Total selecionado em tempo real</span>
+            <span>Reprovar · Aprovar em lote</span>
+          </div>
+        </div>
+        <div class="wireframe-board-foot">
+          Agrupar pendências por conta com subtotais, separar pagamentos de solicitações administrativas e manter os detalhes em um Drawer lateral eliminou a troca de tela e deu segurança à aprovação em lote.
+        </div>
+      </div>
+    </div>
+
+    <!-- 04. Alta fidelidade com Design System -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">04</span>
+        <h2>Alta fidelidade com Design System</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Do fluxo validado aos componentes prontos para escala</h3>
+        <p>
+          Na etapa de alta fidelidade, traduzimos toda a arquitetura validada para o Design System da plataforma, respeitando tokens tipográficos, alinhamento tabular para valores monetários, contraste acessível e padrões de feedback para ações destrutivas e de confirmação.
+        </p>
+        <p>
+          Abaixo, você pode interagir diretamente com modelos conceituais <strong>white-label</strong> que ilustram os três pilares de interação explorados no projeto: o painel multi-conta com aprovação em lote, o drawer lateral de detalhes e alçada e o modal de exportação de comprovantes em PDF.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Prototype 01: Main Approvals Workspace -->
+    <div class="wl-prototype-block" id="wl-workspace-proto">
+      <div class="wl-prototype-header">
+        <div class="wl-prototype-title-group">
+          <span class="wl-prototype-kicker">Modelo interativo 01 · Tela principal (White-Label)</span>
+          <strong class="wl-prototype-heading">Central de Aprovações: Agrupamento multi-conta e ação em lote</strong>
+        </div>
+        <span class="wl-prototype-hint">Teste alternar abas, filtrar, selecionar itens ou abrir detalhes</span>
+      </div>
+
+      <div class="wl-bank-stage">
+        <div class="wl-bank-app">
+          <div class="wl-bank-topbar">
+            <span class="wl-bank-brand">
+              <span class="wl-bank-logo" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+              Portal Corporativo
+            </span>
+            <span class="wl-bank-account-meta">Grupo Alvorada · 2 contas vinculadas</span>
+          </div>
+
+          <div class="wl-bank-content">
+            <div class="wl-tabs" role="tablist" aria-label="Categoria de pendência">
+              <button type="button" class="wl-tab-btn is-active" role="tab" aria-selected="true" data-wl-domain="financeiras">
+                Pagamentos e repasses (<span data-wl-count="financeiras">5</span>)
+              </button>
+              <button type="button" class="wl-tab-btn" role="tab" aria-selected="false" data-wl-domain="nao-financeiras">
+                Solicitações administrativas (<span data-wl-count="nao-financeiras">2</span>)
+              </button>
+            </div>
+
+            <div class="wl-toolbar">
+              <div class="wl-segmented" role="group" aria-label="Status das pendências">
+                <button type="button" class="wl-seg-btn is-active" data-wl-status="pendentes" aria-pressed="true">Pendentes</button>
+                <button type="button" class="wl-seg-btn" data-wl-status="historico" aria-pressed="false">Histórico</button>
+              </div>
+
+              <div class="wl-search-wrap">
+                <i class="fa-solid fa-magnifying-glass wl-search-icon" aria-hidden="true"></i>
+                <input type="search" class="wl-search-input" id="wl-search-input" placeholder="Buscar favorecido, tipo ou solicitante..." aria-label="Buscar pendências" />
+              </div>
+            </div>
+
+            <div class="wl-feedback-banner" id="wl-feedback-banner" hidden role="status" aria-live="polite">
+              <span id="wl-feedback-text"></span>
+              <button type="button" class="wl-reset-link" id="wl-reset-demo">Restaurar dados de demonstração</button>
+            </div>
+
+            <div id="wl-groups-container"></div>
+
+            <div class="wl-batch-bar" id="wl-batch-bar">
+              <div class="wl-batch-summary">
+                <span class="wl-batch-label" id="wl-batch-label">Total selecionado (0 itens)</span>
+                <span class="wl-batch-total" id="wl-batch-total">R$ 0,00</span>
+              </div>
+              <div class="wl-batch-actions">
+                <button type="button" class="wl-btn-ghost-dark" id="wl-clear-selection">Limpar seleção</button>
+                <button type="button" class="wl-btn-danger-outline" id="wl-batch-reject">Reprovar</button>
+                <button type="button" class="wl-btn-approve" id="wl-batch-approve">Aprovar selecionadas</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Prototype 02: Full-width Drawer Lateral over Dimmed Workspace -->
+    <div class="wl-prototype-block" id="wl-drawer-proto">
+      <div class="wl-prototype-header">
+        <div class="wl-prototype-title-group">
+          <span class="wl-prototype-kicker">Modelo interativo 02 · Drawer lateral (White-Label)</span>
+          <strong class="wl-prototype-heading">Detalhes da operação e histórico da alçada</strong>
+        </div>
+        <span class="wl-prototype-hint">Alterne as abas, aprove ou feche/reabra o drawer</span>
+      </div>
+
+      <div class="wl-overlay-stage is-drawer-stage" id="wl-drawer-stage">
+        <!-- Dimmed Background Workspace -->
+        <div class="wl-backdrop-app" aria-hidden="true">
+          <div class="wl-backdrop-sidebar">
+            <div class="wl-backdrop-brand">
+              <span class="wl-bank-logo"><i class="fa-solid fa-plus"></i></span>
+              Portal Corporativo
+            </div>
+            <span class="wl-backdrop-nav-item">Painel inicial</span>
+            <span class="wl-backdrop-nav-item is-active">Central de Aprovações</span>
+            <span class="wl-backdrop-nav-item">Contas e extratos</span>
+            <span class="wl-backdrop-nav-item">Transferências</span>
+            <span class="wl-backdrop-nav-item">Lotes programados</span>
+            <span class="wl-backdrop-nav-item">Relatórios</span>
+          </div>
+          <div class="wl-backdrop-main">
+            <strong class="wl-backdrop-heading">Central de Aprovações</strong>
+            <span class="wl-backdrop-sub">Consulte e autorize pendências de todas as contas vinculadas.</span>
+            <div class="wl-backdrop-rows">
+              <div class="wl-backdrop-row">
+                <strong>Energia Regional S.A.</strong>
+                <span class="wl-mono-val">R$ 164.200,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Norte Distribuidora Ltda.</strong>
+                <span class="wl-mono-val">R$ 84.750,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Atlântico Fretes e Cargas</strong>
+                <span class="wl-mono-val">R$ 32.400,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Sul Combustíveis Corporativos</strong>
+                <span class="wl-mono-val">R$ 62.180,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Nuvem Infraestrutura Digital</strong>
+                <span class="wl-mono-val">R$ 29.200,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wl-backdrop-scrim" id="wl-drawer-scrim" aria-hidden="true"></div>
+
+        <div class="wl-reopen-bar" id="wl-drawer-reopen-bar" hidden>
+          <span>Drawer fechado sobre a tela principal.</span>
+          <button type="button" class="wl-btn-approve-pill" id="wl-drawer-reopen">Abrir drawer de detalhes</button>
+        </div>
+
+        <!-- Right-anchored Drawer -->
+        <div class="wl-drawer-card" role="dialog" aria-label="Detalhes da autorização">
+          <div class="wl-drawer-head">
+            <div class="wl-drawer-title-row">
+              <strong class="wl-drawer-title" id="wl-drawer-heading">Detalhes da autorização</strong>
+              <div class="wl-drawer-title-right">
+                <span class="wl-approval-fraction" id="wl-drawer-fraction">1/3</span>
+                <button type="button" class="wl-overlay-close-btn" id="wl-drawer-close" aria-label="Fechar drawer">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="wl-drawer-segmented" role="tablist" aria-label="Abas de detalhes da operação">
+              <button type="button" class="wl-drawer-tab" role="tab" aria-selected="false" data-drawer-tab="dados">Dados da operação</button>
+              <button type="button" class="wl-drawer-tab is-active" role="tab" aria-selected="true" data-drawer-tab="historico">Histórico da autorização</button>
+            </div>
+          </div>
+
+          <div class="wl-drawer-body">
+            <!-- Tab 1: Operation Data -->
+            <div class="wl-drawer-panel" data-drawer-panel="dados" hidden>
+              <div class="wl-kv-grid">
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Tipo de operação</span>
+                  <span class="wl-kv-value" id="wl-d-type">Transferência instantânea</span>
+                </div>
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Débito previsto</span>
+                  <span class="wl-kv-value wl-mono-val" id="wl-d-date">18/06/2026</span>
+                </div>
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Favorecido</span>
+                  <span class="wl-kv-value" id="wl-d-payee">Energia Regional S.A.</span>
+                </div>
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Documento</span>
+                  <span class="wl-kv-value wl-mono-val" id="wl-d-doc">12.345.678/0001-90</span>
+                </div>
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Conta de origem</span>
+                  <span class="wl-kv-value wl-mono-val" id="wl-d-account">Ag. 0412 · Cc. 48290-1</span>
+                </div>
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Solicitante</span>
+                  <span class="wl-kv-value" id="wl-d-requester">Ana Paula Ribeiro</span>
+                </div>
+              </div>
+              <hr class="wl-divider" />
+              <div class="wl-kv-grid">
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Beneficiário</span>
+                  <span class="wl-kv-value" id="wl-d-final">Energia Regional S.A.</span>
+                </div>
+                <div class="wl-kv-item">
+                  <span class="wl-kv-label">Centro de custo</span>
+                  <span class="wl-kv-value" id="wl-d-origin">Operações Centro-Oeste</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Authorization History -->
+            <div class="wl-drawer-panel" data-drawer-panel="historico">
+              <div class="wl-approver-list" id="wl-approver-list">
+                <div class="wl-approver-row">
+                  <span class="wl-avatar is-done">G</span>
+                  <div>
+                    <span class="wl-approver-name">Gabriela dos Santos</span>
+                    <span class="wl-approver-status is-done">Aprovado · 18/06 às 10:24</span>
+                  </div>
+                </div>
+                <div class="wl-approver-row" id="wl-user-approver-row">
+                  <span class="wl-avatar" id="wl-user-avatar">R</span>
+                  <div>
+                    <span class="wl-approver-name">Roberto Lima (Você)</span>
+                    <span class="wl-approver-status" id="wl-user-status">Aguardando sua autorização</span>
+                  </div>
+                </div>
+                <div class="wl-approver-row">
+                  <span class="wl-avatar">M</span>
+                  <div>
+                    <span class="wl-approver-name">Maria Eugênia Moraes</span>
+                    <span class="wl-approver-status">Aguardando autorização</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wl-policy-box">
+                <strong class="wl-policy-title">Política de aprovação</strong>
+                <p class="wl-policy-text" id="wl-policy-text">
+                  São necessárias <strong>3 autorizações</strong> para concluir esta operação. A análise deve ser realizada até <strong>18/06/2026, às 23h59</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-drawer-foot">
+            <div>
+              <span class="wl-kv-label">Valor da operação</span>
+              <div class="wl-drawer-value" id="wl-d-amount">R$ 164.200,00</div>
+            </div>
+            <div class="wl-drawer-btns">
+              <button type="button" class="wl-btn-reject-light" id="wl-drawer-reject">Reprovar</button>
+              <button type="button" class="wl-btn-approve-pill" id="wl-drawer-approve">Aprovar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Prototype 03: Full-width Centered Modal over Dimmed Workspace -->
+    <div class="wl-prototype-block" id="wl-receipts-proto">
+      <div class="wl-prototype-header">
+        <div class="wl-prototype-title-group">
+          <span class="wl-prototype-kicker">Modelo interativo 03 · Modal de comprovantes (White-Label)</span>
+          <strong class="wl-prototype-heading">Exportação de comprovantes (.PDF)</strong>
+        </div>
+        <span class="wl-prototype-hint">Teste opções de entrega, formato ou feche/reabra o modal</span>
+      </div>
+
+      <div class="wl-overlay-stage is-modal-stage" id="wl-modal-stage">
+        <!-- Dimmed Background Workspace -->
+        <div class="wl-backdrop-app" aria-hidden="true">
+          <div class="wl-backdrop-sidebar">
+            <div class="wl-backdrop-brand">
+              <span class="wl-bank-logo"><i class="fa-solid fa-plus"></i></span>
+              Portal Corporativo
+            </div>
+            <span class="wl-backdrop-nav-item">Painel inicial</span>
+            <span class="wl-backdrop-nav-item is-active">Central de Aprovações</span>
+            <span class="wl-backdrop-nav-item">Contas e extratos</span>
+            <span class="wl-backdrop-nav-item">Transferências</span>
+            <span class="wl-backdrop-nav-item">Relatórios</span>
+          </div>
+          <div class="wl-backdrop-main">
+            <strong class="wl-backdrop-heading">Histórico de Aprovações</strong>
+            <span class="wl-backdrop-sub">Pagamentos aprovados disponíveis para emissão de comprovante.</span>
+            <div class="wl-backdrop-rows">
+              <div class="wl-backdrop-row">
+                <strong>Folha de Pagamento (Junho)</strong>
+                <span class="wl-mono-val">R$ 318.450,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Energia Regional S.A.</strong>
+                <span class="wl-mono-val">R$ 164.200,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Norte Distribuidora Ltda.</strong>
+                <span class="wl-mono-val">R$ 84.750,00</span>
+              </div>
+              <div class="wl-backdrop-row">
+                <strong>Sul Combustíveis Corporativos</strong>
+                <span class="wl-mono-val">R$ 62.180,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wl-backdrop-scrim" id="wl-modal-scrim" aria-hidden="true"></div>
+
+        <div class="wl-reopen-bar" id="wl-modal-reopen-bar" hidden>
+          <span>Modal fechado sobre a tela de histórico.</span>
+          <button type="button" class="wl-btn-approve-pill" id="wl-modal-reopen">Abrir modal de comprovantes</button>
+        </div>
+
+        <!-- Centered Modal Dialog -->
+        <div class="wl-modal-card" role="dialog" aria-label="Exportação de comprovantes em PDF">
+          <div class="wl-drawer-title-row">
+            <div class="wl-modal-head">
+              <span class="wl-modal-icon" aria-hidden="true">
+                <i class="fa-regular fa-file-lines"></i>
+              </span>
+              <div>
+                <strong class="wl-modal-title">Comprovantes</strong>
+                <p class="wl-modal-sub">Selecione como deseja receber os comprovantes (formato .PDF).</p>
+              </div>
+            </div>
+            <button type="button" class="wl-overlay-close-btn" id="wl-modal-close" aria-label="Fechar modal">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="wl-radio-grid" role="radiogroup" aria-label="Formato de empacotamento dos comprovantes">
+            <button type="button" class="wl-radio-card is-selected" role="radio" aria-checked="true" data-export-mode="single">
+              <span class="wl-radio-top">
+                <span class="wl-radio-dot" aria-hidden="true"></span>
+                <span class="wl-radio-title">Arquivo único</span>
+              </span>
+              <span class="wl-radio-desc">Todos os comprovantes combinados em um único arquivo PDF.</span>
+            </button>
+
+            <button type="button" class="wl-radio-card" role="radio" aria-checked="false" data-export-mode="separate">
+              <span class="wl-radio-top">
+                <span class="wl-radio-dot" aria-hidden="true"></span>
+                <span class="wl-radio-title">Arquivos separados</span>
+              </span>
+              <span class="wl-radio-desc">Um arquivo individual para cada comprovante em pasta compactada.</span>
+            </button>
+          </div>
+
+          <div class="wl-field-box">
+            <label class="wl-field-label" for="wl-filename-input">Nome do arquivo</label>
+            <input type="text" id="wl-filename-input" class="wl-field-input" value="Pagamentos_junho_2026.pdf" />
+          </div>
+
+          <div class="wl-switch-row">
+            <button type="button" class="wl-switch-btn" id="wl-email-switch" role="switch" aria-checked="false" aria-label="Enviar comprovantes por e-mail">
+              <span class="wl-switch-thumb" aria-hidden="true"></span>
+            </button>
+            <span id="wl-email-switch-label">Enviar por e-mail</span>
+          </div>
+
+          <div class="wl-email-preview" id="wl-email-preview" hidden>
+            Cópia será enviada para <strong>financeiro@grupoalvorada.com.br</strong>
+          </div>
+
+          <div class="wl-modal-foot">
+            <span class="wl-download-status" id="wl-download-status" role="status" aria-live="polite"></span>
+            <div class="wl-drawer-btns">
+              <button type="button" class="wl-detail-btn" id="wl-modal-reset">Voltar</button>
+              <button type="button" class="wl-btn-approve-pill" id="wl-modal-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Baixar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05. Aprovação, handoff e aprendizados -->
+    <section class="case-section">
+      <div class="case-section-label">
+        <span class="case-section-num">05</span>
+        <h2>Aprovação, handoff e aprendizados</h2>
+      </div>
+      <div class="case-section-body">
+        <h3>Fechando o ciclo entre negócio, design e engenharia</h3>
+        <p>
+          Após ciclos iterativos de apresentação e aprovação com stakeholders de produto e negócios, em alinhamento contínuo com os dois líderes de design e demais frentes do time de cerca de 25 profissionais, preparamos o handoff técnico para o time de desenvolvimento com foco em reduzir ambiguidades durante a implementação.
+        </p>
+
+        <div class="case-accordion">
+          <details open>
+            <summary>Documentação de estados e regras de negócio no handoff</summary>
+            <div class="details-body">
+              <p>
+                Especificamos não apenas o caminho feliz, mas todos os estados críticos: lista vazia, busca sem resultados, permissão somente leitura (sem botão de aprovação), prazos expirando no mesmo dia, seleção parcial entre filiais e feedbacks de sucesso/erro em lote.
+              </p>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Evolução integrada ao Design System</summary>
+            <div class="details-body">
+              <p>
+                Os padrões consolidados nesse fluxo, como o drawer de conferência com rodapé fixo, a barra flutuante de ação em lote e o modal configurável de comprovantes, foram construídos sobre componentes reutilizáveis do Design System, acelerando entregas futuras da plataforma.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Principais aprendizados do projeto</summary>
+            <div class="details-body">
+              <p>
+                Usar IA na prototipação de média fidelidade liberou tempo para focar no que realmente importa em sistemas financeiros: clareza na arquitetura de informação, transparência nas regras de alçada e redução do risco operacional para quem aprova valores altos sob pressão de prazo.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next-project-bar" aria-label="Navegação entre projetos">
+      <a href="/petperto.html" class="back-link" style="margin-bottom: 0;">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Anterior: PetPerto
+      </a>
+      <div>
+        <span class="next-project-label">Próximo projeto</span>
+        <a href="/comite-design.html" class="next-project-link">
+          Comitê Visual &amp; Plugins Figma
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Guilherme Rodrigues · Designer UX/UI Sênior · Brasília - DF</p>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/index.html">Início</a>
+          <a href="/index.html#work">Projetos</a>
+          <a href="/index.html#contact">Contato</a>
+        </div>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="https://www.linkedin.com/in/guilherme-cr/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/guilhermecrodrigues" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance" title="Behance">
+            <i class="fa-brands fa-behance" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/uicomgui" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/+5561999467864" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:carvalho.guilhermer@gmail.com" class="footer-social-link" aria-label="E-mail" title="E-mail">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    (function () {
+      var INITIAL_ITEMS = [
+        {
+          id: "op-1",
+          domain: "financeiras",
+          status: "pendentes",
+          accountId: "matriz",
+          accountName: "Alvorada Comércio (Matriz)",
+          accountCode: "Ag. 0412 · Cc. 48290-1",
+          payee: "Energia Regional S.A.",
+          type: "Transferência instantânea",
+          doc: "12.345.678/0001-90",
+          requester: "Ana Paula Ribeiro",
+          date: "18/06/2026",
+          urgent: false,
+          approvals: 1,
+          required: 3,
+          amount: 164200.0,
+          finalRecipient: "Energia Regional S.A.",
+          originRecipient: "Operações Centro-Oeste",
+          selected: true
+        },
+        {
+          id: "op-2",
+          domain: "financeiras",
+          status: "pendentes",
+          accountId: "matriz",
+          accountName: "Alvorada Comércio (Matriz)",
+          accountCode: "Ag. 0412 · Cc. 48290-1",
+          payee: "Norte Distribuidora Ltda.",
+          type: "Boleto bancário",
+          doc: "34.908.112/0001-44",
+          requester: "Lucas Martins",
+          date: "Hoje, 17h",
+          urgent: true,
+          approvals: 2,
+          required: 3,
+          amount: 84750.0,
+          finalRecipient: "Norte Distribuidora Ltda.",
+          originRecipient: "Logística Integrada",
+          selected: true
+        },
+        {
+          id: "op-3",
+          domain: "financeiras",
+          status: "pendentes",
+          accountId: "matriz",
+          accountName: "Alvorada Comércio (Matriz)",
+          accountCode: "Ag. 0412 · Cc. 48290-1",
+          payee: "Atlântico Fretes e Cargas",
+          type: "Transferência bancária",
+          doc: "58.204.771/0001-08",
+          requester: "Fernanda Rocha",
+          date: "22/06/2026",
+          urgent: false,
+          approvals: 0,
+          required: 2,
+          amount: 32400.0,
+          finalRecipient: "Atlântico Fretes e Cargas",
+          originRecipient: "Frota e Transporte",
+          selected: false
+        },
+        {
+          id: "op-4",
+          domain: "financeiras",
+          status: "pendentes",
+          accountId: "filial",
+          accountName: "Alvorada Logística (Filial Sul)",
+          accountCode: "Ag. 0412 · Cc. 48315-8",
+          payee: "Sul Combustíveis Corporativos",
+          type: "Pagamento em lote",
+          doc: "71.402.889/0002-19",
+          requester: "Mariana Alves",
+          date: "Hoje, 18h",
+          urgent: true,
+          approvals: 1,
+          required: 2,
+          amount: 62180.0,
+          finalRecipient: "Sul Combustíveis Corporativos",
+          originRecipient: "Unidade Regional Sul",
+          selected: false
+        },
+        {
+          id: "op-5",
+          domain: "financeiras",
+          status: "pendentes",
+          accountId: "filial",
+          accountName: "Alvorada Logística (Filial Sul)",
+          accountCode: "Ag. 0412 · Cc. 48315-8",
+          payee: "Nuvem Infraestrutura Digital",
+          type: "Transferência instantânea",
+          doc: "40.519.330/0001-65",
+          requester: "Carlos Henrique",
+          date: "25/06/2026",
+          urgent: false,
+          approvals: 1,
+          required: 3,
+          amount: 29200.0,
+          finalRecipient: "Nuvem Infraestrutura Digital",
+          originRecipient: "Tecnologia e Nuvem",
+          selected: false
+        },
+        {
+          id: "op-6",
+          domain: "nao-financeiras",
+          status: "pendentes",
+          accountId: "matriz",
+          accountName: "Alvorada Comércio (Matriz)",
+          accountCode: "Ag. 0412 · Cc. 48290-1",
+          payee: "Procuração eletrônica: Novo aprovador",
+          type: "Permissão de acesso",
+          doc: "Perfil Tesouraria Plena",
+          requester: "Ana Paula Ribeiro",
+          date: "19/06/2026",
+          urgent: false,
+          approvals: 1,
+          required: 2,
+          amount: 0,
+          finalRecipient: "Ricardo Ribeiro Moraes",
+          originRecipient: "Governança Interna",
+          selected: false
+        },
+        {
+          id: "op-7",
+          domain: "nao-financeiras",
+          status: "pendentes",
+          accountId: "filial",
+          accountName: "Alvorada Logística (Filial Sul)",
+          accountCode: "Ag. 0412 · Cc. 48315-8",
+          payee: "Ajuste de limite diário de transferências",
+          type: "Configuração de alçada",
+          doc: "Limite R$ 150.000 → R$ 250.000",
+          requester: "Mariana Alves",
+          date: "20/06/2026",
+          urgent: false,
+          approvals: 0,
+          required: 2,
+          amount: 0,
+          finalRecipient: "Conta Filial Sul",
+          originRecipient: "Governança Financeira",
+          selected: false
+        },
+        {
+          id: "op-8",
+          domain: "financeiras",
+          status: "historico",
+          outcome: "Aprovado",
+          accountId: "matriz",
+          accountName: "Alvorada Comércio (Matriz)",
+          accountCode: "Ag. 0412 · Cc. 48290-1",
+          payee: "Folha de Pagamento (Junho)",
+          type: "Pagamento em lote",
+          doc: "Lote #2026-0605",
+          requester: "Ana Paula Ribeiro",
+          date: "05/06/2026",
+          urgent: false,
+          approvals: 3,
+          required: 3,
+          amount: 318450.0,
+          finalRecipient: "Colaboradores Alvorada",
+          originRecipient: "Departamento Pessoal",
+          selected: false
+        },
+        {
+          id: "op-9",
+          domain: "nao-financeiras",
+          status: "historico",
+          outcome: "Aprovado",
+          accountId: "matriz",
+          accountName: "Alvorada Comércio (Matriz)",
+          accountCode: "Ag. 0412 · Cc. 48290-1",
+          payee: "Renovação de certificado digital",
+          type: "Segurança e acessos",
+          doc: "e-CNPJ A3 · Válido 2027",
+          requester: "Carlos Henrique",
+          date: "02/06/2026",
+          urgent: false,
+          approvals: 2,
+          required: 2,
+          amount: 0,
+          finalRecipient: "Alvorada Comércio (Matriz)",
+          originRecipient: "Governança TI",
+          selected: false
+        }
+      ];
+
+      function cloneInitial() {
+        return INITIAL_ITEMS.map(function (item) {
+          return Object.assign({}, item);
+        });
+      }
+
+      var state = {
+        items: cloneInitial(),
+        domain: "financeiras",
+        status: "pendentes",
+        query: "",
+        collapsed: { filial: false, matriz: false },
+        activeDrawerId: "op-1",
+        drawerApprovedIds: {}
+      };
+
+      function formatBRL(val) {
+        if (!val) return "Sem valor";
+        return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      var groupsContainer = document.getElementById("wl-groups-container");
+      var batchBar = document.getElementById("wl-batch-bar");
+      var batchLabel = document.getElementById("wl-batch-label");
+      var batchTotal = document.getElementById("wl-batch-total");
+      var clearBtn = document.getElementById("wl-clear-selection");
+      var rejectBtn = document.getElementById("wl-batch-reject");
+      var approveBtn = document.getElementById("wl-batch-approve");
+      var feedbackBanner = document.getElementById("wl-feedback-banner");
+      var feedbackText = document.getElementById("wl-feedback-text");
+      var resetDemoBtn = document.getElementById("wl-reset-demo");
+      var searchInput = document.getElementById("wl-search-input");
+
+      function updateDomainCounts() {
+        ["financeiras", "nao-financeiras"].forEach(function (dom) {
+          var count = state.items.filter(function (t) {
+            return t.domain === dom && t.status === "pendentes";
+          }).length;
+          var badge = document.querySelector('[data-wl-count="' + dom + '"]');
+          if (badge) badge.textContent = String(count);
+        });
+      }
+
+      function getVisibleItems() {
+        var q = state.query.trim().toLowerCase();
+        return state.items.filter(function (t) {
+          if (t.domain !== state.domain || t.status !== state.status) return false;
+          if (!q) return true;
+          return (
+            t.payee.toLowerCase().indexOf(q) !== -1 ||
+            t.type.toLowerCase().indexOf(q) !== -1 ||
+            t.requester.toLowerCase().indexOf(q) !== -1 ||
+            t.accountName.toLowerCase().indexOf(q) !== -1
+          );
+        });
+      }
+
+      function updateBatchBar() {
+        var selected = state.items.filter(function (t) {
+          return t.status === "pendentes" && t.domain === state.domain && t.selected;
+        });
+        var count = selected.length;
+        var sum = selected.reduce(function (acc, t) {
+          return acc + (t.amount || 0);
+        }, 0);
+
+        batchLabel.textContent =
+          "Total selecionado (" + count + (count === 1 ? " item)" : " itens)");
+        batchTotal.textContent =
+          state.domain === "nao-financeiras"
+            ? count + (count === 1 ? " pendência administrativa" : " pendências administrativas")
+            : sum.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+        var disabled = count === 0 || state.status !== "pendentes";
+        batchBar.classList.toggle("is-idle", disabled);
+        clearBtn.disabled = disabled;
+        rejectBtn.disabled = disabled;
+        approveBtn.disabled = disabled;
+      }
+
+      function syncDrawer(item) {
+        if (!item) return;
+        state.activeDrawerId = item.id;
+        var isApprovedByUser = Boolean(state.drawerApprovedIds[item.id]);
+        var currentApprovals = Math.min(item.required, item.approvals + (isApprovedByUser ? 1 : 0));
+
+        document.getElementById("wl-drawer-fraction").textContent =
+          currentApprovals + "/" + item.required;
+        document.getElementById("wl-d-type").textContent = item.type;
+        document.getElementById("wl-d-date").textContent = item.date;
+        document.getElementById("wl-d-payee").textContent = item.payee;
+        document.getElementById("wl-d-doc").textContent = item.doc;
+        document.getElementById("wl-d-account").textContent = item.accountCode;
+        document.getElementById("wl-d-requester").textContent = item.requester;
+        document.getElementById("wl-d-final").textContent = item.finalRecipient;
+        document.getElementById("wl-d-origin").textContent = item.originRecipient;
+        document.getElementById("wl-d-amount").textContent = formatBRL(item.amount);
+        document.getElementById("wl-policy-text").innerHTML =
+          "São necessárias <strong>" +
+          item.required +
+          " autorizações</strong> para concluir esta operação. Prazo previsto: <strong>" +
+          item.date +
+          "</strong>.";
+
+        var userAvatar = document.getElementById("wl-user-avatar");
+        var userStatus = document.getElementById("wl-user-status");
+        var approveDrawerBtn = document.getElementById("wl-drawer-approve");
+
+        if (isApprovedByUser) {
+          userAvatar.classList.add("is-done");
+          userStatus.classList.add("is-done");
+          userStatus.textContent = "Aprovado por você · agora";
+          approveDrawerBtn.textContent = "Aprovado";
+        } else {
+          userAvatar.classList.remove("is-done");
+          userStatus.classList.remove("is-done");
+          userStatus.textContent = "Aguardando sua autorização";
+          approveDrawerBtn.textContent = "Aprovar";
+        }
+      }
+
+      function renderGroups() {
+        updateDomainCounts();
+        var visible = getVisibleItems();
+        groupsContainer.innerHTML = "";
+
+        if (!visible.length) {
+          var empty = document.createElement("div");
+          empty.className = "wl-account-group";
+          empty.innerHTML =
+            '<div class="wl-empty-row">Nenhuma pendência encontrada para os filtros aplicados.</div>';
+          groupsContainer.appendChild(empty);
+          updateBatchBar();
+          return;
+        }
+
+        var accountOrder = ["matriz", "filial"];
+        accountOrder.forEach(function (accId) {
+          var rows = visible.filter(function (t) {
+            return t.accountId === accId;
+          });
+          if (!rows.length) return;
+
+          var allSelected = rows.every(function (r) {
+            return r.selected;
+          });
+          var selectedCount = rows.filter(function (r) {
+            return r.selected;
+          }).length;
+          var subtotal = rows.reduce(function (sum, r) {
+            return sum + (r.amount || 0);
+          }, 0);
+
+          var groupEl = document.createElement("div");
+          groupEl.className = "wl-account-group" + (state.collapsed[accId] ? " is-collapsed" : "");
+          groupEl.style.marginBottom = "12px";
+
+          var headerHtml =
+            '<div class="wl-account-header">' +
+            '<div class="wl-account-left">' +
+            (state.status === "pendentes"
+              ? '<input type="checkbox" class="wl-check" data-group-check="' +
+                accId +
+                '" aria-label="Selecionar todas de ' +
+                rows[0].accountName +
+                '" ' +
+                (allSelected ? "checked" : "") +
+                " />"
+              : "") +
+            "<div>" +
+            '<span class="wl-account-title">' +
+            rows[0].accountName +
+            "</span>" +
+            '<span class="wl-account-sub">' +
+            rows[0].accountCode +
+            (state.status === "pendentes"
+              ? " · " + selectedCount + " selecionada" + (selectedCount === 1 ? "" : "s")
+              : " · " + rows.length + " registro" + (rows.length === 1 ? "" : "s")) +
+            "</span>" +
+            "</div>" +
+            "</div>" +
+            '<div class="wl-account-right">' +
+            (state.domain === "financeiras"
+              ? '<div class="wl-subtotal"><span class="wl-subtotal-label">Subtotal da conta</span><span class="wl-subtotal-value">' +
+                subtotal.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) +
+                "</span></div>"
+              : "") +
+            '<button type="button" class="wl-accordion-toggle" data-toggle-acc="' +
+            accId +
+            '" aria-label="Expandir ou recolher conta">' +
+            '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>' +
+            "</button>" +
+            "</div>" +
+            "</div>";
+
+          var tableRowsHtml = rows
+            .map(function (r) {
+              var isPend = state.status === "pendentes";
+              var statusCell = isPend
+                ? '<span class="wl-approval-fraction">' + r.approvals + "/" + r.required + "</span>"
+                : '<span class="' +
+                  (r.outcome === "Reprovado" ? "wl-status-rejected" : "wl-status-approved") +
+                  '">' +
+                  (r.outcome || "Aprovado") +
+                  "</span>";
+
+              return (
+                '<tr class="' +
+                (isPend && r.selected ? "is-selected" : "") +
+                '">' +
+                (isPend
+                  ? '<td><input type="checkbox" class="wl-check" data-row-check="' +
+                    r.id +
+                    '" aria-label="Selecionar ' +
+                    r.payee +
+                    '" ' +
+                    (r.selected ? "checked" : "") +
+                    " /></td>"
+                  : "") +
+                '<td><span class="wl-payee-name">' +
+                r.payee +
+                '</span><span class="wl-payee-meta">' +
+                r.type +
+                " · " +
+                r.requester +
+                "</span></td>" +
+                '<td><span class="wl-mono-val ' +
+                (r.urgent && isPend ? "wl-deadline-urgent" : "") +
+                '">' +
+                r.date +
+                "</span></td>" +
+                "<td>" +
+                statusCell +
+                "</td>" +
+                '<td class="is-right"><span class="wl-mono-val">' +
+                formatBRL(r.amount) +
+                "</span></td>" +
+                '<td class="is-right"><button type="button" class="wl-detail-btn" data-open-detail="' +
+                r.id +
+                '">Detalhes</button></td>' +
+                "</tr>"
+              );
+            })
+            .join("");
+
+          var tableHtml =
+            '<div class="wl-table-wrap"><table class="wl-table"><thead><tr>' +
+            (state.status === "pendentes" ? '<th style="width: 42px;"></th>' : "") +
+            "<th>Favorecido / Operação</th>" +
+            "<th>Débito em</th>" +
+            "<th>" +
+            (state.status === "pendentes" ? "Alçada" : "Status") +
+            "</th>" +
+            '<th class="is-right">Valor</th>' +
+            '<th class="is-right">Ação</th>' +
+            "</tr></thead><tbody>" +
+            tableRowsHtml +
+            "</tbody></table></div>";
+
+          groupEl.innerHTML = headerHtml + tableHtml;
+          groupsContainer.appendChild(groupEl);
+        });
+
+        updateBatchBar();
+      }
+
+      // Tabs: Pagamentos / Solicitações
+      document.querySelectorAll("[data-wl-domain]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.domain = btn.getAttribute("data-wl-domain");
+          document.querySelectorAll("[data-wl-domain]").forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          renderGroups();
+        });
+      });
+
+      // Segmented: Pendentes / Histórico
+      document.querySelectorAll("[data-wl-status]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.status = btn.getAttribute("data-wl-status");
+          document.querySelectorAll("[data-wl-status]").forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          renderGroups();
+        });
+      });
+
+      // Live search
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          state.query = searchInput.value;
+          renderGroups();
+        });
+      }
+
+      // Delegated clicks inside groups container
+      groupsContainer.addEventListener("click", function (e) {
+        var toggleBtn = e.target.closest("[data-toggle-acc]");
+        if (toggleBtn) {
+          var acc = toggleBtn.getAttribute("data-toggle-acc");
+          state.collapsed[acc] = !state.collapsed[acc];
+          renderGroups();
+          return;
+        }
+
+        var detailBtn = e.target.closest("[data-open-detail]");
+        if (detailBtn) {
+          var opId = detailBtn.getAttribute("data-open-detail");
+          var found = state.items.find(function (t) {
+            return t.id === opId;
+          });
+          if (found) {
+            syncDrawer(found);
+            var drawerEl = document.getElementById("wl-drawer-proto");
+            if (drawerEl) {
+              drawerEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          }
+        }
+      });
+
+      groupsContainer.addEventListener("change", function (e) {
+        var rowCb = e.target.closest("[data-row-check]");
+        if (rowCb) {
+          var id = rowCb.getAttribute("data-row-check");
+          var item = state.items.find(function (t) {
+            return t.id === id;
+          });
+          if (item) {
+            item.selected = rowCb.checked;
+            renderGroups();
+          }
+          return;
+        }
+
+        var groupCb = e.target.closest("[data-group-check]");
+        if (groupCb) {
+          var accId = groupCb.getAttribute("data-group-check");
+          var checked = groupCb.checked;
+          getVisibleItems().forEach(function (t) {
+            if (t.accountId === accId) t.selected = checked;
+          });
+          renderGroups();
+        }
+      });
+
+      // Batch actions
+      clearBtn.addEventListener("click", function () {
+        state.items.forEach(function (t) {
+          if (t.domain === state.domain && t.status === "pendentes") t.selected = false;
+        });
+        renderGroups();
+      });
+
+      function processBatch(outcomeLabel) {
+        var targets = state.items.filter(function (t) {
+          return t.domain === state.domain && t.status === "pendentes" && t.selected;
+        });
+        if (!targets.length) return;
+        targets.forEach(function (t) {
+          t.status = "historico";
+          t.outcome = outcomeLabel;
+          t.selected = false;
+        });
+        feedbackText.textContent =
+          targets.length +
+          (targets.length === 1 ? " operação movida " : " operações movidas ") +
+          'para o Histórico como "' +
+          outcomeLabel +
+          '".';
+        feedbackBanner.hidden = false;
+        renderGroups();
+      }
+
+      approveBtn.addEventListener("click", function () {
+        processBatch("Aprovado");
+      });
+
+      rejectBtn.addEventListener("click", function () {
+        processBatch("Reprovado");
+      });
+
+      resetDemoBtn.addEventListener("click", function () {
+        state.items = cloneInitial();
+        state.drawerApprovedIds = {};
+        feedbackBanner.hidden = true;
+        renderGroups();
+        syncDrawer(state.items[0]);
+      });
+
+      // Drawer tabs & actions
+      document.querySelectorAll("[data-drawer-tab]").forEach(function (tabBtn) {
+        tabBtn.addEventListener("click", function () {
+          var target = tabBtn.getAttribute("data-drawer-tab");
+          document.querySelectorAll("[data-drawer-tab]").forEach(function (b) {
+            var active = b === tabBtn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.querySelectorAll("[data-drawer-panel]").forEach(function (panel) {
+            panel.hidden = panel.getAttribute("data-drawer-panel") !== target;
+          });
+        });
+      });
+
+      document.getElementById("wl-drawer-approve").addEventListener("click", function () {
+        state.drawerApprovedIds[state.activeDrawerId] = true;
+        var current = state.items.find(function (t) {
+          return t.id === state.activeDrawerId;
+        });
+        syncDrawer(current);
+      });
+
+      document.getElementById("wl-drawer-reject").addEventListener("click", function () {
+        delete state.drawerApprovedIds[state.activeDrawerId];
+        var current = state.items.find(function (t) {
+          return t.id === state.activeDrawerId;
+        });
+        syncDrawer(current);
+      });
+
+      // Receipts PDF Export Modal interactions
+      var emailSwitch = document.getElementById("wl-email-switch");
+      var emailPreview = document.getElementById("wl-email-preview");
+      var filenameInput = document.getElementById("wl-filename-input");
+      var downloadStatus = document.getElementById("wl-download-status");
+      var exportMode = "single";
+
+      emailSwitch.addEventListener("click", function () {
+        var next = emailSwitch.getAttribute("aria-checked") !== "true";
+        emailSwitch.setAttribute("aria-checked", next ? "true" : "false");
+        emailPreview.hidden = !next;
+        downloadStatus.textContent = "";
+      });
+
+      document.querySelectorAll("[data-export-mode]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          exportMode = card.getAttribute("data-export-mode");
+          document.querySelectorAll("[data-export-mode]").forEach(function (c) {
+            var selected = c === card;
+            c.classList.toggle("is-selected", selected);
+            c.setAttribute("aria-checked", selected ? "true" : "false");
+          });
+          var base = (filenameInput.value || "Pagamentos_junho_2026").replace(/\.(pdf|zip)$/i, "");
+          filenameInput.value = base + (exportMode === "single" ? ".pdf" : ".zip");
+          downloadStatus.textContent = "";
+        });
+      });
+
+      document.getElementById("wl-modal-download").addEventListener("click", function () {
+        var viaEmail = emailSwitch.getAttribute("aria-checked") === "true";
+        var file = filenameInput.value.trim() || "Comprovantes.pdf";
+        downloadStatus.textContent = viaEmail
+          ? "Pronto: " + file + " gerado e enviado por e-mail."
+          : "Pronto: " + file + " preparado para download.";
+      });
+
+      var drawerStage = document.getElementById("wl-drawer-stage");
+      var drawerReopenBar = document.getElementById("wl-drawer-reopen-bar");
+      var modalStage = document.getElementById("wl-modal-stage");
+      var modalReopenBar = document.getElementById("wl-modal-reopen-bar");
+
+      function setOverlayState(stageEl, reopenEl, isOpen) {
+        if (!stageEl || !reopenEl) return;
+        stageEl.classList.toggle("is-dismissed", !isOpen);
+        reopenEl.hidden = isOpen;
+      }
+
+      document.getElementById("wl-drawer-close").addEventListener("click", function () {
+        setOverlayState(drawerStage, drawerReopenBar, false);
+      });
+      document.getElementById("wl-drawer-scrim").addEventListener("click", function () {
+        setOverlayState(drawerStage, drawerReopenBar, false);
+      });
+      document.getElementById("wl-drawer-reopen").addEventListener("click", function () {
+        setOverlayState(drawerStage, drawerReopenBar, true);
+      });
+
+      document.getElementById("wl-modal-close").addEventListener("click", function () {
+        setOverlayState(modalStage, modalReopenBar, false);
+      });
+      document.getElementById("wl-modal-scrim").addEventListener("click", function () {
+        setOverlayState(modalStage, modalReopenBar, false);
+      });
+      document.getElementById("wl-modal-reopen").addEventListener("click", function () {
+        setOverlayState(modalStage, modalReopenBar, true);
+      });
+
+      document.getElementById("wl-modal-reset").addEventListener("click", function () {
+        setOverlayState(modalStage, modalReopenBar, false);
+      });
+
+      // Ensure clicking "Detalhes" in Prototype 01 also opens the Drawer if it was closed
+      groupsContainer.addEventListener("click", function (e) {
+        if (e.target.closest("[data-open-detail]")) {
+          setOverlayState(drawerStage, drawerReopenBar, true);
+        }
+      });
+
+      // Initial render
+      renderGroups();
+      syncDrawer(state.items[0]);
+    })();
+  </script>
+</body>
+
+</html>

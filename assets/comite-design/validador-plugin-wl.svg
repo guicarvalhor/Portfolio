@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 740" width="500" height="740" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Interface white-label do Plugin Validador de DS no Figma</title>
+  <desc id="d1">Representação white-label do plugin Figma de auditoria automatizada de diretrizes e saúde do Design System, com abas Configurar, IA opcional e Apontamentos.</desc>
+  <defs>
+    <filter id="cardSh" x="-6%" y="-6%" width="112%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Figma plugin window -->
+  <rect x="0" y="0" width="500" height="740" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top window bar -->
+  <rect x="1" y="1" width="498" height="44" rx="13" fill="#FFFFFF"/>
+  <rect x="1" y="28" width="498" height="17" fill="#FFFFFF"/>
+  <line x1="1" y1="45" x2="499" y2="45" stroke="#E2E8F0"/>
+  <rect x="18" y="12" width="22" height="22" rx="6" fill="#2563EB"/>
+  <path d="M24 23 l3.5 3.5 l7 -7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="28" font-family="'Google Sans', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Plugin Validador de DS</text>
+  <text x="206" y="28" font-family="'JetBrains Mono', monospace" font-size="11" fill="#64748B">v2.0</text>
+  <text x="412" y="27" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">500 × 740</text>
+  <text x="476" y="28" font-family="'Google Sans', sans-serif" font-size="14" fill="#94A3B8">×</text>
+
+  <!-- Plugin Header (100% white-label, neutral blue accent line) -->
+  <rect x="1" y="46" width="498" height="72" fill="#FFFFFF"/>
+  <rect x="20" y="62" width="40" height="40" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <path d="M33 82 l5 5 l10 -11" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="79" font-family="'Google Sans', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Validador de DS</text>
+  <text x="198" y="79" font-family="'JetBrains Mono', monospace" font-size="11" fill="#64748B">v2.0</text>
+  <text x="72" y="97" font-family="'Roboto', sans-serif" font-size="12" fill="#64748B">Auditoria de Conformidade · Plataforma Web (White-Label)</text>
+  <rect x="444" y="66" width="32" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="460" y="86" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="13" font-weight="700" fill="#64748B">i</text>
+  <line x1="1" y1="118" x2="499" y2="118" stroke="#E2E8F0" stroke-width="2"/>
+  <line x1="1" y1="118" x2="180" y2="118" stroke="#2563EB" stroke-width="2.5"/>
+
+  <!-- Stepper bar -->
+  <rect x="1" y="119" width="498" height="50" fill="#FFFFFF"/>
+  <line x1="1" y1="169" x2="499" y2="169" stroke="#E2E8F0"/>
+  <circle cx="46" cy="144" r="11" fill="#2563EB"/>
+  <text x="46" y="148" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="64" y="148" font-family="'Google Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Configurar</text>
+
+  <circle cx="196" cy="144" r="11" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="196" y="148" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="11" font-weight="600" fill="#64748B">2</text>
+  <text x="214" y="148" font-family="'Roboto', sans-serif" font-size="12.5" fill="#64748B">IA (Opcional)</text>
+
+  <circle cx="348" cy="144" r="11" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="348" y="148" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="11" font-weight="600" fill="#64748B">3</text>
+  <text x="366" y="148" font-family="'Roboto', sans-serif" font-size="12.5" fill="#64748B">Apontamentos</text>
+
+  <!-- Main Card: Preparar auditoria -->
+  <rect x="20" y="186" width="460" height="404" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardSh)"/>
+  <text x="40" y="218" font-family="'Google Sans', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Preparar auditoria</text>
+  <text x="40" y="238" font-family="'Roboto', sans-serif" font-size="12" fill="#64748B">Informe o responsável e selecione os frames no Figma para iniciar.</text>
+
+  <!-- Input: Responsável -->
+  <text x="40" y="268" font-family="'Google Sans', sans-serif" font-size="12" font-weight="600" fill="#334155">Responsável pelo parecer</text>
+  <rect x="40" y="278" width="420" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="54" y="302" font-family="'Roboto', sans-serif" font-size="13" fill="#0F172A">Guilherme Rodrigues</text>
+
+  <!-- Toggle 1 -->
+  <text x="40" y="344" font-family="'Google Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Auditar saúde do Design System</text>
+  <text x="40" y="361" font-family="'Roboto', sans-serif" font-size="11.2" fill="#64748B">Detachados, depreciados, tokens, contraste e texto fictício</text>
+  <rect x="418" y="334" width="42" height="24" rx="12" fill="#2563EB"/>
+  <circle cx="448" cy="346" r="9" fill="#FFFFFF"/>
+
+  <!-- Toggle 2 -->
+  <text x="40" y="396" font-family="'Google Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Buscar comentários da página</text>
+  <text x="40" y="413" font-family="'Roboto', sans-serif" font-size="11.2" fill="#64748B">Filtra estritamente pelos frames selecionados na página atual</text>
+  <rect x="418" y="386" width="42" height="24" rx="12" fill="#2563EB"/>
+  <circle cx="448" cy="398" r="9" fill="#FFFFFF"/>
+
+  <!-- Select: Página -->
+  <text x="40" y="446" font-family="'Google Sans', sans-serif" font-size="12" font-weight="600" fill="#334155">Escopo da análise</text>
+  <rect x="40" y="456" width="420" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="54" y="479" font-family="'Roboto', sans-serif" font-size="12.5" fill="#0F172A">Página atual (Fluxo de Exemplo · White-Label)</text>
+  <path d="M440 472 l5 5 l5 -5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Primary CTA -->
+  <rect x="40" y="508" width="420" height="42" rx="10" fill="#2563EB"/>
+  <text x="250" y="534" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Analisar Telas Selecionadas</text>
+
+  <!-- Secondary buttons -->
+  <rect x="40" y="560" width="204" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="142" y="582" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="12" font-weight="600" fill="#334155">+ Apontamento Manual</text>
+  <rect x="256" y="560" width="204" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="358" y="582" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="12" font-weight="600" fill="#334155">Exportar Parecer PDF</text>
+
+  <!-- Bottom Card: Rodadas Salvas -->
+  <rect x="20" y="606" width="460" height="114" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardSh)"/>
+  <text x="40" y="634" font-family="'Google Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Rodadas Salvas do Comitê</text>
+  <text x="460" y="634" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="11" fill="#64748B">4 salvas</text>
+  <text x="40" y="652" font-family="'Roboto', sans-serif" font-size="11.5" fill="#64748B">Reabra um parecer anterior ou use como base de revalidação</text>
+
+  <rect x="40" y="666" width="420" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="54" y="690" font-family="'Roboto', sans-serif" font-size="12" font-weight="500" fill="#1E293B">Rodada 4 · Módulo Web (Amostra)</text>
+  <rect x="342" y="674" width="50" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="367" y="690" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="11" font-weight="600" fill="#2563EB">Abrir</text>
+  <rect x="398" y="674" width="52" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="424" y="690" text-anchor="middle" font-family="'Google Sans', sans-serif" font-size="11" font-weight="500" fill="#64748B">Excluir</text>
+</svg>
